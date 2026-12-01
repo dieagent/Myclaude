@@ -50,6 +50,7 @@
     initContact(false);
     initFaq(false);
     initDeck(false);
+    initLightbox(false);
     return;
   }
 
@@ -69,7 +70,7 @@
     if (page === "home") {
       placeServices();
       setupHero();
-    } else {
+    } else if ($(".ab-hero")) {
       setupAboutHero();
     }
     runLoader();
@@ -83,13 +84,17 @@
       initServices();
       initDeck(true);
       initFaq(true);
+      initPricing();
     } else {
+      if ($(".project")) { initProjects(); }
+      if (page === "case") initCase();
       initStory();
       initTeam();
       initTeamPopup();
       initRules();
       initCaps();
     }
+    initLightbox(true);
     initSlider();
     initFooter();
     initKineticLinks();
@@ -1039,6 +1044,108 @@
       scrollTrigger: { trigger: ".cap-list", start: "top 85%", once: true }
     });
     gsap.from(".caps-cta .talk", { scale: 0, duration: 0.6, ease: "back.out(2.5)", scrollTrigger: { trigger: ".caps-cta", start: "top 95%", once: true } });
+  }
+
+
+  /* Pricing: tilted plan cards pop up and settle into their tilt */
+  function initPricing() {
+    var plans = $$(".plan");
+    if (!plans.length) return;
+    plans.forEach(function (pl) { gsap.set(pl, { rotation: readRot(pl) }); });
+    ScrollTrigger.batch(".plan", {
+      start: "top 88%", once: true,
+      onEnter: function (els) { gsap.from(els, { y: 140, scale: 0.8, opacity: 0, rotation: 0, duration: 1, ease: "back.out(1.6)", stagger: 0.1 }); }
+    });
+    gsap.from(".plans-note", { opacity: 0, y: 20, duration: 0.8, scrollTrigger: { trigger: ".plans-note", start: "top 95%", once: true } });
+    if (!canHover) return;
+    plans.forEach(function (pl) {
+      var r = readRot(pl);
+      pl.addEventListener("mouseenter", function () { gsap.to(pl, { rotation: 0, y: -10, duration: 0.5, ease: "back.out(2)" }); });
+      pl.addEventListener("mouseleave", function () { gsap.to(pl, { rotation: r, y: 0, duration: 0.8, ease: "elastic.out(1, 0.4)" }); });
+    });
+  }
+
+  /* Case study: hero image scales down into place, title letters bounce,
+     text rises line by line, stats count up, gallery shots pop in */
+  function initCase() {
+    var img = $(".cs-hero-img"), title = $(".cs-title"), back = $(".cs-back");
+    var chars = SplitText.create(title, { type: "words,chars", charsClass: "ch", mask: "chars" }).chars;
+    gsap.set(img, { scale: 1.25 });
+    gsap.set(chars, { yPercent: 110 });
+    gsap.set(back, { scale: 0 });
+    var tl = gsap.timeline({ paused: true })
+      .to(img, { scale: 1, duration: 1.6, ease: "power3.out" }, 0)
+      .to(chars, { yPercent: 0, duration: 0.9, ease: "back.out(1.7)", stagger: 0.03 }, 0.2)
+      .to(back, { scale: 1, duration: 0.6, ease: "back.out(2.5)" }, 0.5);
+    onLoaderDone(function () { tl.play(); });
+    gsap.to(img, { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".cs-hero", start: "top top", end: "bottom top", scrub: true } });
+
+    $$(".cs-h, .cs-p").forEach(function (el) {
+      var lines = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "ln" }).lines;
+      gsap.from(lines, { yPercent: 110, duration: 0.9, ease: el.classList.contains("cs-h") ? "back.out(1.6)" : "power3.out", stagger: 0.06, scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+    });
+    gsap.from(".cs-tags li", { scale: 0, rotation: function () { return gsap.utils.random(-10, 10); }, duration: 0.6, ease: "back.out(2.5)", stagger: 0.06, scrollTrigger: { trigger: ".cs-tags", start: "top 90%", once: true } });
+    gsap.from(".cs-side > *", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, scrollTrigger: { trigger: ".cs-info", start: "top 80%", once: true } });
+
+    $$(".cs-stat b").forEach(function (b) {
+      var txt = b.textContent, m = txt.match(/^([+]?)([\d.,]+)(.*)$/);
+      gsap.from(b.parentNode, { y: 50, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 90%", once: true } });
+      if (!m) return;
+      var target = parseFloat(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] || "").length, comma = m[2].indexOf(",") > -1, o = { v: 0 };
+      b.textContent = m[1] + "0" + m[3];
+      gsap.to(o, { v: target, duration: 1.6, ease: "power2.out", scrollTrigger: { trigger: b, start: "top 90%", once: true },
+        onUpdate: function () {
+          var n = dec ? o.v.toFixed(dec) : Math.round(o.v).toString();
+          if (comma) n = Number(n).toLocaleString("en-US");
+          b.textContent = m[1] + n + m[3];
+        },
+        onComplete: function () { b.textContent = txt; } });
+    });
+    gsap.from([".cs-value", ".cs-quote", ".cs-note"], { y: 40, opacity: 0, duration: 0.9, ease: "back.out(1.4)", stagger: 0.12, scrollTrigger: { trigger: ".cs-stats", start: "top 70%", once: true } });
+    gsap.from(".cs-shot, .cs-wide", { y: 120, rotation: function (i) { return [-4, 4, 0][i % 3]; }, opacity: 0, duration: 1.1, ease: "back.out(1.4)", stagger: 0.12, scrollTrigger: { trigger: ".cs-gallery", start: "top 80%", once: true } });
+  }
+
+  /* Before/after lightbox for work cards without their own page */
+  function initLightbox(anim) {
+    var links = $$("[data-lightbox]");
+    if (!links.length) return;
+    var lb = document.createElement("div");
+    lb.className = "lb"; lb.hidden = true;
+    lb.innerHTML = '<div class="lb-card" role="dialog" aria-modal="true" aria-labelledby="lb-title">' +
+      '<button class="lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+      '<h3 class="lb-title" id="lb-title"></h3><div class="lb-grid">' +
+      '<figure><span class="cs-shot-tag">Before</span><img alt="" /></figure>' +
+      '<figure><span class="cs-shot-tag cs-shot-tag--c">After</span><img alt="" /></figure></div></div>';
+    document.body.appendChild(lb);
+    var card = $(".lb-card", lb), title = $(".lb-title", lb), imgs = $$(".lb-grid img", lb), closeBtn = $(".lb-close", lb);
+    var open = false, last = null;
+    function show(a) {
+      var slug = a.getAttribute("data-lightbox"), name = a.getAttribute("data-name");
+      open = true; last = document.activeElement;
+      title.textContent = name;
+      card.style.setProperty("--c", getComputedStyle(a).getPropertyValue("--c"));
+      imgs[0].src = "assets/clients/" + slug + "-before.jpg"; imgs[0].alt = name + " channel before the campaign";
+      imgs[1].src = "assets/clients/" + slug + "-after.jpg"; imgs[1].alt = name + " channel after the campaign";
+      lb.hidden = false;
+      if (lenis) lenis.stop();
+      if (anim) {
+        gsap.fromTo(lb, { backgroundColor: "rgba(12,12,13,0)" }, { backgroundColor: "rgba(12,12,13,0.7)", duration: 0.3 });
+        gsap.fromTo(card, { y: 120, scale: 0.85, rotation: -4, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.5)" });
+        gsap.fromTo($$(".lb-grid figure", lb), { y: 60, opacity: 0, rotation: function (i) { return i ? 6 : -6; } }, { y: 0, opacity: 1, rotation: 0, duration: 0.7, ease: "back.out(1.6)", stagger: 0.1, delay: 0.15 });
+      }
+      setTimeout(function () { closeBtn.focus(); }, 200);
+    }
+    function hide() {
+      if (!open) return; open = false;
+      var done = function () { lb.hidden = true; if (lenis) lenis.start(); if (last) last.focus(); };
+      if (!anim) return done();
+      gsap.to(card, { y: 80, scale: 0.9, opacity: 0, duration: 0.35, ease: "power3.in", onComplete: done });
+      gsap.to(lb, { backgroundColor: "rgba(12,12,13,0)", duration: 0.35 });
+    }
+    links.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); show(a); }); });
+    closeBtn.addEventListener("click", hide);
+    lb.addEventListener("click", function (e) { if (e.target === lb) hide(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) hide(); });
   }
 
   /* ---------- Helpers ---------- */
