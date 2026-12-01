@@ -8,11 +8,15 @@ Static site for TELES ADS. Plain HTML, CSS and JS with no build step. Its layout
 | `work.html` | All work: 12 client channels |
 | `work-forex-advance.html`, `work-trading-signals.html`, `work-fxtradingvision.html`, `work-quotex.html` | Case studies |
 | `about.html` | About |
+| `services.html`, `sectors.html`, `contact.html` | Services, sectors, contact with the campaign brief form |
+| 11 landing pages (`telegram-advertising.html`, `forex-ads.html`, `quotex-ads.html`…) | SEO pages, same URLs as the old site |
+| `blog.html`, `blog/*.html` | Insights hub and 4 articles |
+| `404.html` | Not-found page |
 
 - `style.css`: fluid scaling (1rem tracks the viewport against 1440 / 834 / 390px designs), palette, layout
 - `main.js`: motion. GSAP 3.13 (ScrollTrigger, SplitText, DrawSVG) and Lenis, loaded from jsDelivr. Each page sets `data-page` on `<body>`.
 
-To preview, open `index.html` in a browser or run `npx serve telesads-site`. Every page stays usable without JavaScript, if the CDN fails, and with reduced motion turned on.
+To preview, run `npx serve telesads-site` and open http://localhost:3000. The site uses clean, root-relative URLs (`/forex-ads`, `/assets/...`), so it must be served from the root of a domain; opening the files directly from disk won't load styles on sub-pages. Every page stays usable without JavaScript, if the CDN fails, and with reduced motion turned on.
 
 ## Home
 
@@ -82,3 +86,21 @@ No paid licences are needed. Both fonts are free on Google Fonts:
 **Vercel or Cloudflare Pages:** import the repository with no build command, and set the output directory to the repository root.
 
 **Custom domain (telesads.com):** add the domain in your host's settings, then point your DNS at the host as it instructs.
+
+## SEO and AI discoverability
+
+- **Same URLs as the old site:** `/telegram-advertising`, `/forex-ads`, `/quotex-ads`, `/blog/...` and the rest keep their addresses, so existing rankings carry over. Hosts serve `page.html` at `/page` automatically.
+- **`robots.txt`:** allows all crawlers, and explicitly welcomes AI crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended and others.
+- **`sitemap.xml`:** all 26 indexable URLs.
+- **`llms.txt`:** a short, structured summary for AI assistants: who TELES ADS is, services, niches, packages, results and contacts, with links.
+- **`llms-full.txt`:** the full text of every key page in one file.
+- **Structured data (JSON-LD) on every page:**
+  - Organization and WebSite on every page.
+  - ProfessionalService with an OfferCatalog of the four packages on the home page.
+  - Service and FAQPage on the landing pages.
+  - BlogPosting on the articles, Article on the case studies.
+  - BreadcrumbList throughout.
+- **Every page also has:** a canonical URL, `robots` meta, Open Graph and Twitter cards (`assets/og-image.jpg`), and a favicon and logo (`assets/favicon.png`, `assets/logo-512.png`).
+- **`_redirects`:** sends the old `/agent` page to the home page (Netlify and Cloudflare Pages).
+
+After launch, submit `https://telesads.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.

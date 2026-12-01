@@ -51,6 +51,7 @@
     initFaq(false);
     initDeck(false);
     initLightbox(false);
+    initBrief();
     return;
   }
 
@@ -88,6 +89,9 @@
     } else {
       if ($(".project")) { initProjects(); }
       if (page === "case") initCase();
+      if (page === "seo") initSeoPage();
+      if ($(".faq-item")) initFaq(true);
+      if ($(".plan")) initPricing();
       initStory();
       initTeam();
       initTeamPopup();
@@ -95,6 +99,7 @@
       initCaps();
     }
     initLightbox(true);
+    initBrief();
     initSlider();
     initFooter();
     initKineticLinks();
@@ -121,7 +126,7 @@
     setTimeout(exit, 6000);   // hard safety: never lock the visitor out
 
     // Mark internal page-to-page navigation so the next page skips the loader.
-    $$('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+    $$('a[href^="/"]:not([href^="//"])').forEach(function (a) {
       a.addEventListener("click", function () { try { sessionStorage.setItem("teles-nav", "1"); } catch (e) {} });
     });
     var internal = false;
@@ -1124,8 +1129,8 @@
       open = true; last = document.activeElement;
       title.textContent = name;
       card.style.setProperty("--c", getComputedStyle(a).getPropertyValue("--c"));
-      imgs[0].src = "assets/clients/" + slug + "-before.jpg"; imgs[0].alt = name + " channel before the campaign";
-      imgs[1].src = "assets/clients/" + slug + "-after.jpg"; imgs[1].alt = name + " channel after the campaign";
+      imgs[0].src = "/assets/clients/" + slug + "-before.jpg"; imgs[0].alt = name + " channel before the campaign";
+      imgs[1].src = "/assets/clients/" + slug + "-after.jpg"; imgs[1].alt = name + " channel after the campaign";
       lb.hidden = false;
       if (lenis) lenis.stop();
       if (anim) {
@@ -1146,6 +1151,96 @@
     closeBtn.addEventListener("click", hide);
     lb.addEventListener("click", function (e) { if (e.target === lb) hide(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) hide(); });
+  }
+
+
+  /* =========================================================
+     CONTENT PAGES (landing pages, services, sectors, blog,
+     contact): hero builds in, text rises, stickers and cards pop
+     ========================================================= */
+  function initSeoPage() {
+    var title = $(".sp-title"), intro = $(".sp-intro");
+    var tLines = title ? SplitText.create(title, { type: "lines", mask: "lines", linesClass: "ln" }).lines : [];
+    var iLines = intro ? SplitText.create(intro, { type: "lines", mask: "lines", linesClass: "ln" }).lines : [];
+    var stats = $$(".sp-stat"), swirl = $(".sp-swirl path"), top = $$(".sp-crumbs, .sp-kicker, .sp-meta");
+    stats.forEach(function (st) { gsap.set(st, { rotation: readRot(st) }); });
+    gsap.set(tLines, { yPercent: 110 });
+    gsap.set(iLines, { yPercent: 110 });
+    gsap.set(stats, { scale: 0, y: 40 });
+    gsap.set(top, { opacity: 0, y: 16 });
+    if (swirl) gsap.set(swirl, { drawSVG: "0%", strokeWidth: 0 });
+    var tl = gsap.timeline({ paused: true })
+      .to(top, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, 0)
+      .to(tLines, { yPercent: 0, duration: 1, ease: "back.out(1.5)", stagger: 0.1 }, 0.1)
+      .to(iLines, { yPercent: 0, duration: 0.8, ease: "power3.out", stagger: 0.06 }, 0.45)
+      .to(stats, { scale: 1, y: 0, duration: 0.7, ease: "back.out(2.2)", stagger: 0.1 }, 0.6);
+    if (swirl) tl.to(swirl, { drawSVG: "100%", strokeWidth: isMobile() ? 22 : 28, duration: 1.4, ease: "power2.inOut" }, 0.2);
+    onLoaderDone(function () { tl.play(); });
+
+    $$(".sp-h2").forEach(function (h) {
+      gsap.from(h, { y: 40, opacity: 0, duration: 0.8, ease: "back.out(1.6)", scrollTrigger: { trigger: h, start: "top 88%", once: true } });
+      var n = $(".sp-n", h);
+      if (n) gsap.from(n, { scale: 0, rotation: -40, duration: 0.6, ease: "back.out(3)", delay: 0.15, scrollTrigger: { trigger: h, start: "top 88%", once: true } });
+    });
+    $$(".sp-p").forEach(function (el) {
+      gsap.from(el, { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+    });
+    $$(".sp-pills").forEach(function (ul) {
+      gsap.from(ul.children, { scale: 0, rotation: function () { return gsap.utils.random(-10, 10); }, duration: 0.55, ease: "back.out(2.5)", stagger: 0.04, scrollTrigger: { trigger: ul, start: "top 90%", once: true } });
+    });
+    $$(".sp-list").forEach(function (ul) {
+      gsap.from(ul.children, { x: -40, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: ul, start: "top 88%", once: true } });
+    });
+    $$(".sp-quote").forEach(function (q) {
+      gsap.from(q, { y: 80, rotation: 6, opacity: 0, duration: 1, ease: "back.out(1.6)", scrollTrigger: { trigger: q, start: "top 88%", once: true } });
+    });
+    ScrollTrigger.batch(".rel-card, .post-card", {
+      start: "top 92%", once: true,
+      onEnter: function (els) { gsap.from(els, { y: 100, scale: 0.85, opacity: 0, duration: 0.9, ease: "back.out(1.6)", stagger: 0.08 }); }
+    });
+    gsap.from(".sp-cta-btns .talk", { scale: 0, duration: 0.6, ease: "back.out(2.5)", stagger: 0.1, scrollTrigger: { trigger: ".sp-cta", start: "top 75%", once: true } });
+    if ($(".brief-form")) {
+      gsap.from(".brief-form", { y: 100, rotation: 3, opacity: 0, duration: 1, ease: "back.out(1.4)", scrollTrigger: { trigger: ".brief", start: "top 80%", once: true } });
+      gsap.from(".brief-side > *", { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, scrollTrigger: { trigger: ".brief", start: "top 80%", once: true } });
+    }
+
+    // table of contents: highlight the section in view
+    var toc = $$(".sp-toc a");
+    toc.forEach(function (a) {
+      var target = $(a.getAttribute("href"));
+      if (!target) return;
+      ScrollTrigger.create({ trigger: target, start: "top 45%", end: "bottom 45%", endTrigger: target.nextElementSibling ? target.nextElementSibling : target,
+        onToggle: function (st) { if (st.isActive) { toc.forEach(function (x) { x.classList.remove("is-active"); }); a.classList.add("is-active"); } } });
+    });
+  }
+
+  /* Contact brief: builds a message from the form and opens it in
+     Telegram (copied to clipboard) or the email app. Nothing is stored. */
+  function initBrief() {
+    var form = $("#brief");
+    if (!form) return;
+    var status = $(".brief-status", form), via = "telegram";
+    $$('button[type="submit"]', form).forEach(function (b) { b.addEventListener("click", function () { via = b.value; }); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(form), lines = [
+        "Campaign brief for TELES ADS", "",
+        "Name: " + (f.get("name") || "-"), "Niche: " + (f.get("niche") || "-"), "Destination: " + (f.get("destination") || "-"),
+        "Target countries: " + (f.get("countries") || "-"), "Objective: " + (f.get("goal") || "-"), "Budget (USD): " + (f.get("budget") || "-"),
+        "Duration: " + (f.get("duration") || "-"), "Creatives: " + (f.get("creatives") || "-"), "Notes: " + (f.get("notes") || "-")
+      ];
+      var text = lines.join("\n");
+      if (via === "email") {
+        window.location.href = "mailto:work@telesads.com?subject=" + encodeURIComponent("Campaign brief: " + (f.get("niche") || "new project")) + "&body=" + encodeURIComponent(text);
+        status.textContent = "Opening your email app…";
+        return;
+      }
+      var open = function () { window.open("https://t.me/TeIeAd", "_blank", "noopener"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { status.textContent = "Brief copied. Paste it into the Telegram chat that just opened."; open(); },
+          function () { status.textContent = "Opening Telegram. Copy your brief from the form if it doesn’t paste."; open(); });
+      } else { status.textContent = "Opening Telegram…"; open(); }
+    });
   }
 
   /* ---------- Helpers ---------- */
