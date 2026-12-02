@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  TELES ADS: CASE STUDIES PAGE (/case-studies)
+  =====================================================================
+  One self-contained page: HTML + CSS + JS. No build step, no framework.
+
+  HOW TO INTEGRATE (for the developer / agent)
+  1. Route: publish at https://telesads.org/case-studies
+  2. Images: every screenshot is referenced as /assets/clients/<name>-before.jpg
+     and /assets/clients/<name>-after.jpg. Upload the supplied
+     assets/clients/ folder to the site root so those paths resolve.
+  3. Into an existing layout (Next.js, React, WordPress…), copy three blocks:
+       a) everything inside <style id="tcs-styles">
+       b) the <main class="tcs-page"> … </main> element
+       c) the <script id="tcs-script"> block (place after the markup)
+     All CSS is scoped under .tcs-page and every class starts with "tcs-",
+     so it won't clash with the site's own styles. Keep the Google Fonts
+     link (or map --tcs-display / --tcs-body to fonts the site already loads).
+  4. Next.js: put the markup in app/case-studies/page.tsx (convert
+     class -> className, style strings -> objects), the CSS in a CSS
+     module or globals.css, and run the script from a "use client"
+     component inside useEffect. Keep the JSON-LD <script> in the page.
+  5. SEO: keep the <title>, meta description, canonical, Open Graph tags
+     and the JSON-LD block. Add https://telesads.org/case-studies to
+     the sitemap and link to it from the nav/footer ("Case studies").
+  6. Optional motion: GSAP is loaded from cdnjs for scroll reveals and
+     count-ups. Without it (or with reduced motion), everything still
+     shows instantly and the filters and screenshot viewer still work.
+
+  DATA: every number comes from before/after screenshots posted in the
+  TELES ADS Telegram channel and the Sep–Oct 2026 growth report.
+  Counts are rounded as the channel displayed them.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Studies | Telegram Channels Grown by TELES ADS</title>
+  <meta name="description" content="16 Telegram channels, 1.70M combined subscribers: before and after results for Binance Killers, FxTradingVision, GTmoFx and more." />
+  <link rel="canonical" href="https://telesads.org/case-studies" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:site_name" content="TELES ADS" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Case Studies | Telegram Channels Grown by TELES ADS" />
+  <meta property="og:description" content="16 Telegram channels, 1.70M combined subscribers: before and after results for Binance Killers, FxTradingVision, GTmoFx and more." />
+  <meta property="og:url" content="https://telesads.org/case-studies" />
+  <meta property="og:image" content="https://telesads.org/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Case Studies | Telegram Channels Grown by TELES ADS" />
+  <meta name="twitter:description" content="16 Telegram channels, 1.70M combined subscribers: before and after results for Binance Killers, FxTradingVision, GTmoFx and more." />
+  <meta name="twitter:image" content="https://telesads.org/assets/og-image.jpg" />
+  <meta name="theme-color" content="#FF5C00" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://telesads.org/case-studies#webpage", "url": "https://telesads.org/case-studies", "name": "TELES ADS case studies", "description": "Before and after results for 16 Telegram channels TELES ADS has grown, including Binance Killers, FxTradingVision, Forex Gold Analysis, GTmoFx and Trading Signals.", "isPartOf": {"@id": "https://telesads.org/#website"}, "about": {"@id": "https://telesads.org/#organization"}, "inLanguage": "en"}, {"@type": "ItemList", "name": "TELES ADS client results", "numberOfItems": 16, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://telesads.org/case-studies#bkc", "name": "Binance Killers: 369,600 → 384,400 subscribers"}, {"@type": "ListItem", "position": 2, "url": "https://telesads.org/case-studies#fxtradingvision", "name": "FxTradingVision: 331,700 → 343,778 subscribers"}, {"@type": "ListItem", "position": 3, "url": "https://telesads.org/case-studies#forex-gold-analysis", "name": "Forex Gold Analysis: 237,800 → 245,400 subscribers"}, {"@type": "ListItem", "position": 4, "url": "https://telesads.org/case-studies#gtmofx", "name": "GTmoFx: 177,924 → 181,724 subscribers"}, {"@type": "ListItem", "position": 5, "url": "https://telesads.org/case-studies#trading-signals", "name": "Trading Signals: 132,700 → 144,326 subscribers"}, {"@type": "ListItem", "position": 6, "url": "https://telesads.org/case-studies#trippatrading", "name": "TrippaTrading: 86,735 → 88,943 subscribers"}, {"@type": "ListItem", "position": 7, "url": "https://telesads.org/case-studies#flexx-trading", "name": "Flexx Trading: 67,000 → 70,000 subscribers"}, {"@type": "ListItem", "position": 8, "url": "https://telesads.org/case-studies#a2-trader", "name": "A2 Trader: 59,900 → 62,800 subscribers"}, {"@type": "ListItem", "position": 9, "url": "https://telesads.org/case-studies#gold-platinum", "name": "Gold Platinum Trader: 34,000 → 38,000 subscribers"}, {"@type": "ListItem", "position": 10, "url": "https://telesads.org/case-studies#forex-advance", "name": "Forex Advance: 30,130 → 34,800 subscribers"}, {"@type": "ListItem", "position": 11, "url": "https://telesads.org/case-studies#matematik", "name": "Matematik Trading: 27,400 → 29,800 subscribers"}, {"@type": "ListItem", "position": 12, "url": "https://telesads.org/case-studies#killerpips", "name": "Killerpips: 27,400 → 29,500 subscribers"}, {"@type": "ListItem", "position": 13, "url": "https://telesads.org/case-studies#x-trader-marco", "name": "X Trader Marco: 17,803 → 20,651 subscribers"}, {"@type": "ListItem", "position": 14, "url": "https://telesads.org/case-studies#lc-trader", "name": "LC Trader: 15,700 → 17,500 subscribers"}, {"@type": "ListItem", "position": 15, "url": "https://telesads.org/case-studies#metehan-salih", "name": "Metehan Salih Duymaz: 11,892 → 13,286 subscribers"}, {"@type": "ListItem", "position": 16, "url": "https://telesads.org/case-studies#quotex", "name": "Quotex: 1.3+ years of Telegram advertising"}]}, {"@type": "Review", "itemReviewed": {"@type": "Organization", "@id": "https://telesads.org/#organization", "name": "TELES ADS"}, "author": {"@type": "Person", "name": "Founder, @quotex"}, "reviewBody": "Excellent service from @telesads. The results exceeded our expectations, and @AiTelesAdBot made the entire advertising process smooth and transparent. Highly recommended."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://telesads.org/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://telesads.org/case-studies"}]}]}</script>
+
+<style id="tcs-styles">
+/* ===================== TELES ADS case studies (scoped) ===================== */
+.tcs-page {
+  --tcs-orange: #FF5C00; --tcs-pink: #F9E2E1; --tcs-cream: #F6EEE8; --tcs-cream-2: #EFE2D8; --tcs-card: #FCF8F5; --tcs-ink: #0C0C0D; --tcs-dim: #6e625b;
+  --tcs-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --tcs-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tcs-gutter: clamp(16px, 3vw, 40px);
+  display: block; background: var(--tcs-cream); color: var(--tcs-ink); font-family: var(--tcs-body); line-height: 1.45; overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.tcs-page *, .tcs-page *::before, .tcs-page *::after { box-sizing: border-box; }
+.tcs-page h1, .tcs-page h2, .tcs-page h3, .tcs-page p, .tcs-page blockquote, .tcs-page figure { margin: 0; }
+.tcs-page a { color: inherit; }
+.tcs-page button { font: inherit; color: inherit; }
+.tcs-page :focus-visible { outline: 2px solid var(--tcs-orange); outline-offset: 3px; }
+.tcs-display { font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.84; }
+
+/* ---------- Hero ---------- */
+.tcs-hero { position: relative; overflow: hidden; background: var(--tcs-pink); padding: clamp(96px, 12vw, 150px) var(--tcs-gutter) clamp(56px, 7vw, 90px); }
+.tcs-swirl { position: absolute; right: -80px; top: 40px; width: clamp(180px, 26vw, 400px); height: auto; pointer-events: none; }
+.tcs-swirl path { fill: none; stroke: var(--tcs-orange); stroke-width: 28; stroke-linecap: round; }
+.tcs-crumbs { position: relative; font-size: 14px; font-weight: 500; display: flex; gap: 8px; margin-bottom: 22px; }
+.tcs-crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+.tcs-crumbs span[aria-current] { color: var(--tcs-orange); }
+.tcs-kicker { position: relative; display: inline-block; background: var(--tcs-ink); color: #fff; border-radius: 999px; padding: 8px 20px; font-weight: 600; font-size: 15px; transform: rotate(-4deg); margin-bottom: 22px; }
+.tcs-title { position: relative; color: var(--tcs-orange); font-size: clamp(54px, 10.5vw, 168px); max-width: 1200px; }
+.tcs-intro { position: relative; max-width: 720px; font-size: clamp(17px, 1.6vw, 22px); margin-top: 26px; }
+.tcs-stats { position: relative; display: flex; flex-wrap: wrap; gap: 16px; margin-top: 34px; }
+.tcs-stat { background: var(--tcs-card); border: 2px solid var(--tcs-ink); border-radius: 20px; padding: 14px 20px; box-shadow: 6px 6px 0 var(--tcs-ink); transform: rotate(var(--r, 0deg)); min-width: 170px; display: flex; flex-direction: column; }
+.tcs-stat b { font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 48px); line-height: 0.9; color: var(--tcs-orange); }
+.tcs-stat span { font-size: 12.5px; font-weight: 600; text-transform: uppercase; margin-top: 6px; max-width: 180px; }
+
+/* ---------- Leaderboard strip ---------- */
+.tcs-top { background: var(--tcs-ink); color: #fff; padding: 22px var(--tcs-gutter); display: flex; align-items: center; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.tcs-top p { flex: none; font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--tcs-orange); }
+.tcs-top ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; counter-reset: top; }
+.tcs-top li { flex: none; display: flex; align-items: baseline; gap: 10px; counter-increment: top; }
+.tcs-top li::before { content: counter(top); font-weight: 700; color: var(--tcs-orange); }
+.tcs-top b { font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: 24px; }
+.tcs-top span { opacity: 0.7; font-weight: 600; }
+
+/* ---------- Filters ---------- */
+.tcs-bar-filters { position: sticky; top: 0; z-index: 5; background: rgba(246, 238, 232, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: 14px var(--tcs-gutter); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1px solid #e6d6cb; }
+.tcs-bar-filters p { font-size: 13px; font-weight: 600; text-transform: uppercase; margin-right: 6px; }
+.tcs-filter { border: 1.5px solid var(--tcs-ink); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.25s, color 0.25s; }
+.tcs-filter:hover { background: var(--tcs-pink); }
+.tcs-filter.is-on { background: var(--tcs-orange); border-color: var(--tcs-orange); color: #fff; }
+.tcs-count { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--tcs-dim); }
+
+/* ---------- Case list ---------- */
+.tcs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: clamp(36px, 5vw, 64px) var(--tcs-gutter); }
+.tcs-case { position: relative; background: var(--tcs-card); border: 2px solid var(--tcs-ink); border-radius: 28px; padding: clamp(20px, 2.4vw, 32px); box-shadow: 8px 8px 0 var(--tcs-ink);
+  display: flex; flex-direction: column; gap: 18px; transition: box-shadow 0.3s, transform 0.3s; }
+.tcs-case:hover { box-shadow: 12px 12px 0 var(--c); }
+.tcs-case--big { grid-column: 1 / -1; background: var(--bg); }
+.tcs-case[hidden] { display: none; }
+.tcs-case-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; }
+.tcs-rank { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: 15px; }
+.tcs-niche { font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--c); }
+.tcs-name { font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 52px); line-height: 0.9; margin-top: 4px; overflow-wrap: anywhere; }
+.tcs-case--big .tcs-name { font-size: clamp(40px, 5.4vw, 88px); }
+.tcs-handle { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--tcs-dim); }
+.tcs-size { text-align: right; display: flex; flex-direction: column; }
+.tcs-size b { font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; font-size: clamp(34px, 3.8vw, 64px); line-height: 0.85; color: var(--c); }
+.tcs-size span { font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.tcs-detail { font-size: 16.5px; max-width: 760px; }
+.tcs-results { display: grid; gap: 18px; }
+.tcs-case--big .tcs-results { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.tcs-result { background: #fff; border: 1.5px solid #e3d5ca; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.tcs-round { align-self: flex-start; background: var(--tcs-ink); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; transform: rotate(-3deg); }
+.tcs-nums { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; }
+.tcs-nums > div { display: flex; flex-direction: column; }
+.tcs-k { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--tcs-dim); }
+.tcs-nums b { font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; font-size: clamp(26px, 2.6vw, 40px); line-height: 0.95; }
+.tcs-arrow { font-size: 24px; font-weight: 700; color: var(--c); padding-bottom: 4px; }
+.tcs-add { margin-left: auto; text-align: right; }
+.tcs-add b { color: var(--c); }
+.tcs-add em { font-style: normal; font-weight: 700; font-size: 14px; color: var(--tcs-ink); background: var(--tcs-pink); border-radius: 999px; padding: 2px 10px; align-self: flex-end; margin-top: 4px; }
+.tcs-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--tcs-cream-2); }
+.tcs-bar i { width: var(--w); background: var(--tcs-ink); opacity: 0.85; }
+.tcs-bar s { width: var(--w); background: var(--c); text-decoration: none; transform-origin: 0 50%; }
+.tcs-when { font-size: 14px; font-weight: 600; }
+.tcs-spend { font-size: 14px; font-weight: 600; color: var(--c); }
+.tcs-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tcs-shot { position: relative; display: block; padding: 0; border: 0; background: var(--tcs-ink); border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 11; cursor: zoom-in; }
+.tcs-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.tcs-shot:hover img { transform: scale(1.04); }
+.tcs-shot span { position: absolute; z-index: 1; left: 10px; top: 10px; background: #fff; color: var(--tcs-ink); border: 2px solid var(--tcs-ink); border-radius: 999px; padding: 2px 12px; font-family: var(--tcs-display); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: 18px; transform: rotate(-5deg); }
+.tcs-shot--after span { background: var(--c); color: #fff; transform: rotate(5deg); }
+.tcs-case--big .tcs-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* featured client with one campaign: numbers left, screenshots right */
+.tcs-case--big .tcs-result:only-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; row-gap: 12px; align-content: start; }
+.tcs-case--big .tcs-result:only-child > * { grid-column: 1; }
+.tcs-case--big .tcs-result:only-child > .tcs-shots { grid-column: 2; grid-row: 1 / span 6; }
+.tcs-case--big .tcs-result:only-child .tcs-nums b { font-size: clamp(32px, 3.4vw, 54px); }
+.tcs-more { align-self: flex-start; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--c); }
+.tcs-case--quote { background: var(--bg); }
+.tcs-quote { background: #fff; border: 2px solid var(--tcs-ink); border-radius: 22px; padding: 22px 24px; box-shadow: 6px 6px 0 var(--c); transform: rotate(-1deg); }
+.tcs-quote p { font-family: var(--tcs-display); font-weight: 700; font-stretch: 87.5%; font-size: clamp(20px, 2vw, 28px); line-height: 1.08; letter-spacing: -0.03em; color: var(--tcs-orange); }
+.tcs-quote cite { display: block; margin-top: 12px; font-style: normal; font-weight: 600; }
+.tcs-shots--quote .tcs-shot { aspect-ratio: 9 / 13; }
+.tcs-empty { grid-column: 1 / -1; text-align: center; font-weight: 600; color: var(--tcs-dim); padding: 40px 0; }
+
+/* ---------- Method + CTA ---------- */
+.tcs-method { padding: clamp(40px, 6vw, 80px) var(--tcs-gutter); display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+.tcs-method h2 { font-size: clamp(40px, 5vw, 80px); }
+.tcs-method ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tcs-method li { background: var(--tcs-card); border: 1.5px solid #e3d5ca; border-radius: 18px; padding: 16px 18px 16px 50px; position: relative; font-size: 16px; }
+.tcs-method li::before { content: ""; position: absolute; left: 18px; top: 21px; width: 14px; height: 14px; border-radius: 50%; background: var(--tcs-orange); }
+.tcs-cta { background: var(--tcs-orange); color: #fff; text-align: center; padding: clamp(64px, 9vw, 130px) var(--tcs-gutter); border-radius: 32px 32px 0 0; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.tcs-cta h2 { font-size: clamp(44px, 7vw, 110px); max-width: 1100px; }
+.tcs-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tcs-btn { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 22px; border-radius: 999px; background: var(--tcs-ink); color: #fff; font-weight: 600; text-decoration: none; border: 2px solid var(--tcs-ink); transition: transform 0.25s; }
+.tcs-btn:hover { transform: translateY(-3px); }
+.tcs-btn i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tcs-orange); font-style: normal; }
+.tcs-btn--light { background: #fff; color: var(--tcs-ink); border-color: #fff; }
+
+/* ---------- Screenshot viewer ---------- */
+.tcs-lb { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(12, 12, 13, 0.82); }
+.tcs-lb[hidden] { display: none; }
+.tcs-lb img { max-width: min(520px, 100%); max-height: calc(100vh - 40px); border-radius: 22px; border: 3px solid #fff; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.tcs-lb button { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; font-size: 22px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .tcs-list { grid-template-columns: 1fr; }
+  .tcs-method { grid-template-columns: 1fr; }
+  .tcs-case--big .tcs-result:only-child { display: flex; }
+}
+@media (max-width: 560px) {
+  .tcs-case-head { grid-template-columns: auto 1fr; }
+  .tcs-size { grid-column: 1 / -1; text-align: left; flex-direction: row; align-items: baseline; gap: 8px; }
+  .tcs-add { margin-left: 0; text-align: left; }
+  .tcs-count { width: 100%; margin-left: 0; }
+  .tcs-stat { min-width: 0; padding: 12px 16px; }
+  .tcs-name, .tcs-case--big .tcs-name { font-size: 30px; overflow-wrap: normal; word-break: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .tcs-page * { transition: none !important; } }
+</style>
+</head>
+<body style="margin:0">
+
+<main class="tcs-page" id="case-studies">
+  <!-- ===================== HERO ===================== -->
+  <section class="tcs-hero">
+    <svg class="tcs-swirl" viewBox="0 0 400 700" aria-hidden="true"><path d="M420 40 C 240 40, 120 150, 140 300 C 160 450, 360 470, 380 330 C 400 190, 230 160, 160 290 C 90 420, 180 600, 420 640" /></svg>
+    <nav class="tcs-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Case studies</span></nav>
+    <span class="tcs-kicker">Case studies</span>
+    <h1 class="tcs-title tcs-display">Proof, channel by channel</h1>
+    <p class="tcs-intro">16 Telegram channels, from a 384K crypto community to brand-new signal groups. Every number on this page comes from the channel’s own before and after screenshots.</p>
+    <div class="tcs-stats"><div class="tcs-stat" style="--r:-4deg"><b>16</b><span>client channels</span></div><div class="tcs-stat" style="--r:3deg"><b>1.70M</b><span>combined subscribers</span></div><div class="tcs-stat" style="--r:-2deg"><b>+75K</b><span>members added in the campaigns shown</span></div><div class="tcs-stat" style="--r:5deg"><b>1.3+ yrs</b><span>longest partnership (Quotex)</span></div></div>
+  </section>
+
+  <!-- ===================== BIGGEST CHANNELS ===================== -->
+  <div class="tcs-top" aria-label="Biggest client channels">
+    <p>Biggest channels</p>
+    <ol><li><b>Binance Killers</b><span>384.4K</span></li><li><b>FxTradingVision</b><span>343.8K</span></li><li><b>Forex Gold Analysis</b><span>245.4K</span></li><li><b>GTmoFx</b><span>181.7K</span></li><li><b>Trading Signals</b><span>144.3K</span></li></ol>
+  </div>
+
+  <!-- ===================== FILTERS ===================== -->
+  <div class="tcs-bar-filters" role="group" aria-label="Filter case studies by niche">
+    <p>Filter</p>
+    <button type="button" class="tcs-filter is-on" data-filter="all" aria-pressed="true">All</button><button type="button" class="tcs-filter" data-filter="forex" aria-pressed="false">Forex &amp; gold</button><button type="button" class="tcs-filter" data-filter="crypto" aria-pressed="false">Crypto</button><button type="button" class="tcs-filter" data-filter="binary" aria-pressed="false">Binary &amp; Quotex</button><button type="button" class="tcs-filter" data-filter="signals" aria-pressed="false">Signals</button>
+    <span class="tcs-count" aria-live="polite"></span>
+  </div>
+
+  <!-- ===================== CASES ===================== -->
+  <section class="tcs-list" aria-label="Client results">
+    
+        <article class="tcs-case tcs-case--big" data-cat="crypto" id="bkc" style="--c:#D6266A; --bg:#FFE0EC">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">01</span>
+            <div>
+              <p class="tcs-niche">Crypto signals</p>
+              <h3 class="tcs-name">Binance Killers</h3>
+              <span class="tcs-handle">@binancekillers</span>
+            </div>
+            <p class="tcs-size"><b>384.4K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Close to nine packages completed for one of the largest crypto-signal communities on Telegram.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="369600">369,600</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="384400">384,400</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="14800">14,800</span></b><em>+4.0%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="369,600 before, 384,400 after"><i style="--w:96.1%"></i><s style="--w:3.9%"></s></div>
+            <p class="tcs-when">Results posted 29 Jan 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/bkc-before.jpg" aria-label="Open Binance Killers screenshot before the campaign"><span>Before</span><img src="/assets/clients/bkc-before.jpg" alt="Binance Killers channel before the campaign: 369,600 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/bkc-after.jpg" aria-label="Open Binance Killers screenshot after the campaign"><span>After</span><img src="/assets/clients/bkc-after.jpg" alt="Binance Killers channel after the campaign: 384,400 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case tcs-case--big" data-cat="forex" id="fxtradingvision" style="--c:#9B2FA8; --bg:#FDE1FD">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">02</span>
+            <div>
+              <p class="tcs-niche">Forex &amp; crypto signals</p>
+              <h3 class="tcs-name">FxTradingVision</h3>
+              
+            </div>
+            <p class="tcs-size"><b>343.8K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Came back for a second round after three Luxury packages. Steady growth on top of a 330K+ audience.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            <span class="tcs-round">Round 1</span>
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="331700">331,700</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="337300">337,300</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="5600">5,600</span></b><em>+1.7%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="331,700 before, 337,300 after"><i style="--w:98.3%"></i><s style="--w:1.7%"></s></div>
+            <p class="tcs-when">22 Sep – 13 Oct 2026</p><p class="tcs-spend">3 × Luxury package ($5,607)</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/fxtradingvision-before.jpg" aria-label="Open FxTradingVision screenshot before the campaign"><span>Before</span><img src="/assets/clients/fxtradingvision-before.jpg" alt="FxTradingVision channel before the campaign: 331,700 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/fxtradingvision-after.jpg" aria-label="Open FxTradingVision screenshot after the campaign"><span>After</span><img src="/assets/clients/fxtradingvision-after.jpg" alt="FxTradingVision channel after the campaign: 337,300 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          <div class="tcs-result">
+            <span class="tcs-round">Round 2</span>
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="339124">339,124</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="343778">343,778</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="4654">4,654</span></b><em>+1.4%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="339,124 before, 343,778 after"><i style="--w:98.6%"></i><s style="--w:1.4%"></s></div>
+            <p class="tcs-when">Results posted 28 Nov 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/fxtradingvision-r2-before.jpg" aria-label="Open FxTradingVision screenshot before the campaign"><span>Before</span><img src="/assets/clients/fxtradingvision-r2-before.jpg" alt="FxTradingVision channel before the campaign: 339,124 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/fxtradingvision-r2-after.jpg" aria-label="Open FxTradingVision screenshot after the campaign"><span>After</span><img src="/assets/clients/fxtradingvision-r2-after.jpg" alt="FxTradingVision channel after the campaign: 343,778 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          <a class="tcs-more" href="/work-fxtradingvision">Read the full case study →</a>
+        </article>
+        <article class="tcs-case tcs-case--big" data-cat="forex" id="forex-gold-analysis" style="--c:#B88A00; --bg:#FFF1B8">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">03</span>
+            <div>
+              <p class="tcs-niche">Forex &amp; gold</p>
+              <h3 class="tcs-name">Forex Gold Analysis</h3>
+              <span class="tcs-handle">Client: @FxSpaceGlobal</span>
+            </div>
+            <p class="tcs-size"><b>245.4K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">A gold and forex analysis channel that kept growing with each campaign.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="237800">237,800</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="245400">245,400</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="7600">7,600</span></b><em>+3.2%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="237,800 before, 245,400 after"><i style="--w:96.9%"></i><s style="--w:3.1%"></s></div>
+            <p class="tcs-when">Results posted 6 Jul 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/forex-gold-analysis-before.jpg" aria-label="Open Forex Gold Analysis screenshot before the campaign"><span>Before</span><img src="/assets/clients/forex-gold-analysis-before.jpg" alt="Forex Gold Analysis channel before the campaign: 237,800 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/forex-gold-analysis-after.jpg" aria-label="Open Forex Gold Analysis screenshot after the campaign"><span>After</span><img src="/assets/clients/forex-gold-analysis-after.jpg" alt="Forex Gold Analysis channel after the campaign: 245,400 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case tcs-case--big" data-cat="forex" id="gtmofx" style="--c:#FF5C00; --bg:#F9E2E1">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">04</span>
+            <div>
+              <p class="tcs-niche">Forex · regular client</p>
+              <h3 class="tcs-name">GTmoFx</h3>
+              
+            </div>
+            <p class="tcs-size"><b>181.7K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">A regular client, pushing toward 200K members.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="177924">177,924</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="181724">181,724</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="3800">3,800</span></b><em>+2.1%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="177,924 before, 181,724 after"><i style="--w:97.9%"></i><s style="--w:2.1%"></s></div>
+            <p class="tcs-when">Results posted 4 Nov 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/gtmofx-before.jpg" aria-label="Open GTmoFx screenshot before the campaign"><span>Before</span><img src="/assets/clients/gtmofx-before.jpg" alt="GTmoFx channel before the campaign: 177,924 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/gtmofx-after.jpg" aria-label="Open GTmoFx screenshot after the campaign"><span>After</span><img src="/assets/clients/gtmofx-after.jpg" alt="GTmoFx channel after the campaign: 181,724 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case tcs-case--big" data-cat="signals" id="trading-signals" style="--c:#1E9E5A; --bg:#DFF5E8">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">05</span>
+            <div>
+              <p class="tcs-niche">Trading signals</p>
+              <h3 class="tcs-name">Trading Signals</h3>
+              
+            </div>
+            <p class="tcs-size"><b>144.3K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Two rounds back to back: 7,800 members in the first 12 days, then another round straight after.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            <span class="tcs-round">Round 1</span>
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="132700">132,700</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="140500">140,500</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="7800">7,800</span></b><em>+5.9%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="132,700 before, 140,500 after"><i style="--w:94.4%"></i><s style="--w:5.6%"></s></div>
+            <p class="tcs-when">30 Sep – 11 Oct 2026</p><p class="tcs-spend">3 × Luxury package ($5,607)</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/trading-signals-before.jpg" aria-label="Open Trading Signals screenshot before the campaign"><span>Before</span><img src="/assets/clients/trading-signals-before.jpg" alt="Trading Signals channel before the campaign: 132,700 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/trading-signals-after.jpg" aria-label="Open Trading Signals screenshot after the campaign"><span>After</span><img src="/assets/clients/trading-signals-after.jpg" alt="Trading Signals channel after the campaign: 140,500 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          <div class="tcs-result">
+            <span class="tcs-round">Round 2</span>
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="140500">140,500</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="144326">144,326</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="3826">3,826</span></b><em>+2.7%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="140,500 before, 144,326 after"><i style="--w:97.3%"></i><s style="--w:2.7%"></s></div>
+            <p class="tcs-when">Results posted 19 Oct 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/trading-signals-r2-before.jpg" aria-label="Open Trading Signals screenshot before the campaign"><span>Before</span><img src="/assets/clients/trading-signals-r2-before.jpg" alt="Trading Signals channel before the campaign: 140,500 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/trading-signals-r2-after.jpg" aria-label="Open Trading Signals screenshot after the campaign"><span>After</span><img src="/assets/clients/trading-signals-r2-after.jpg" alt="Trading Signals channel after the campaign: 144,326 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          <a class="tcs-more" href="/work-trading-signals">Read the full case study →</a>
+        </article>
+        <article class="tcs-case" data-cat="signals" id="trippatrading" style="--c:#3E9E1E; --bg:#E4FBD4">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">06</span>
+            <div>
+              <p class="tcs-niche">AI trading bot · old client</p>
+              <h3 class="tcs-name">TrippaTrading</h3>
+              
+            </div>
+            <p class="tcs-size"><b>88.9K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">An old client returning for another growth round.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="86735">86,735</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="88943">88,943</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="2208">2,208</span></b><em>+2.5%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="86,735 before, 88,943 after"><i style="--w:97.5%"></i><s style="--w:2.5%"></s></div>
+            <p class="tcs-when">Results posted 24 Oct 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/trippatrading-before.jpg" aria-label="Open TrippaTrading screenshot before the campaign"><span>Before</span><img src="/assets/clients/trippatrading-before.jpg" alt="TrippaTrading channel before the campaign: 86,735 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/trippatrading-after.jpg" aria-label="Open TrippaTrading screenshot after the campaign"><span>After</span><img src="/assets/clients/trippatrading-after.jpg" alt="TrippaTrading channel after the campaign: 88,943 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="binary" id="flexx-trading" style="--c:#E0431A; --bg:#FFD9CC">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">07</span>
+            <div>
+              <p class="tcs-niche">Quotex trading · old client</p>
+              <h3 class="tcs-name">Flexx Trading</h3>
+              
+            </div>
+            <p class="tcs-size"><b>70K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">An old client. The channel closed at 70K, and another package was loaded straight away.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="67000">67,000</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="70000">70,000</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="3000">3,000</span></b><em>+4.5%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="67,000 before, 70,000 after"><i style="--w:95.7%"></i><s style="--w:4.3%"></s></div>
+            <p class="tcs-when">Results posted 1 Oct 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/flexx-trading-before.jpg" aria-label="Open Flexx Trading screenshot before the campaign"><span>Before</span><img src="/assets/clients/flexx-trading-before.jpg" alt="Flexx Trading channel before the campaign: 67,000 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/flexx-trading-after.jpg" aria-label="Open Flexx Trading screenshot after the campaign"><span>After</span><img src="/assets/clients/flexx-trading-after.jpg" alt="Flexx Trading channel after the campaign: 70,000 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="forex" id="a2-trader" style="--c:#334155; --bg:#E2E8F0">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">08</span>
+            <div>
+              <p class="tcs-niche">Forex education</p>
+              <h3 class="tcs-name">A2 Trader</h3>
+              
+            </div>
+            <p class="tcs-size"><b>62.8K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Forex education channel with live trading courses.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="59900">59,900</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="62800">62,800</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="2900">2,900</span></b><em>+4.8%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="59,900 before, 62,800 after"><i style="--w:95.4%"></i><s style="--w:4.6%"></s></div>
+            <p class="tcs-when">Results posted 17 Aug 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/a2-trader-before.jpg" aria-label="Open A2 Trader screenshot before the campaign"><span>Before</span><img src="/assets/clients/a2-trader-before.jpg" alt="A2 Trader channel before the campaign: 59,900 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/a2-trader-after.jpg" aria-label="Open A2 Trader screenshot after the campaign"><span>After</span><img src="/assets/clients/a2-trader-after.jpg" alt="A2 Trader channel after the campaign: 62,800 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="forex" id="gold-platinum" style="--c:#6A3FD6; --bg:#EDE4FF">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">09</span>
+            <div>
+              <p class="tcs-niche">Gold trading</p>
+              <h3 class="tcs-name">Gold Platinum Trader</h3>
+              
+            </div>
+            <p class="tcs-size"><b>38K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">A month-long run of campaigns for a gold trading channel.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="34000">34,000</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="38000">38,000</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="4000">4,000</span></b><em>+11.8%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="34,000 before, 38,000 after"><i style="--w:89.5%"></i><s style="--w:10.5%"></s></div>
+            <p class="tcs-when">One month of campaigns, posted 16 Oct 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/gold-platinum-before.jpg" aria-label="Open Gold Platinum Trader screenshot before the campaign"><span>Before</span><img src="/assets/clients/gold-platinum-before.jpg" alt="Gold Platinum Trader channel before the campaign: 34,000 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/gold-platinum-after.jpg" aria-label="Open Gold Platinum Trader screenshot after the campaign"><span>After</span><img src="/assets/clients/gold-platinum-after.jpg" alt="Gold Platinum Trader channel after the campaign: 38,000 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="forex" id="forex-advance" style="--c:#1A54E4; --bg:#DCE8FF">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">10</span>
+            <div>
+              <p class="tcs-niche">Forex</p>
+              <h3 class="tcs-name">Forex Advance</h3>
+              
+            </div>
+            <p class="tcs-size"><b>34.8K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Meta Ads and Telegram Ads together, over 13 days.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="30130">30,130</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="34800">34,800</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="4670">4,670</span></b><em>+15.5%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="30,130 before, 34,800 after"><i style="--w:86.6%"></i><s style="--w:13.4%"></s></div>
+            <p class="tcs-when">24 Sep – 6 Oct 2026</p><p class="tcs-spend">1 × Affordable + 2 × Expensive ($3,957)</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/forex-advance-before.jpg" aria-label="Open Forex Advance screenshot before the campaign"><span>Before</span><img src="/assets/clients/forex-advance-before.jpg" alt="Forex Advance channel before the campaign: 30,130 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/forex-advance-after.jpg" aria-label="Open Forex Advance screenshot after the campaign"><span>After</span><img src="/assets/clients/forex-advance-after.jpg" alt="Forex Advance channel after the campaign: 34,800 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          <a class="tcs-more" href="/work-forex-advance">Read the full case study →</a>
+        </article>
+        <article class="tcs-case" data-cat="forex" id="matematik" style="--c:#0E8FA8; --bg:#D9F2F7">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">11</span>
+            <div>
+              <p class="tcs-niche">Forex · Russia</p>
+              <h3 class="tcs-name">Matematik Trading</h3>
+              <span class="tcs-handle">Математик. Трейдинг</span>
+            </div>
+            <p class="tcs-size"><b>29.8K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">A Russian-language forex client that keeps working with us. Borders slow things down; trust doesn’t.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="27400">27,400</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="29800">29,800</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="2400">2,400</span></b><em>+8.8%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="27,400 before, 29,800 after"><i style="--w:91.9%"></i><s style="--w:8.1%"></s></div>
+            <p class="tcs-when">Results posted 3 Oct 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/matematik-before.jpg" aria-label="Open Matematik Trading screenshot before the campaign"><span>Before</span><img src="/assets/clients/matematik-before.jpg" alt="Matematik Trading channel before the campaign: 27,400 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/matematik-after.jpg" aria-label="Open Matematik Trading screenshot after the campaign"><span>After</span><img src="/assets/clients/matematik-after.jpg" alt="Matematik Trading channel after the campaign: 29,800 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="signals" id="killerpips" style="--c:#B88A00; --bg:#FFF1B8">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">12</span>
+            <div>
+              <p class="tcs-niche">Gold signals</p>
+              <h3 class="tcs-name">Killerpips</h3>
+              
+            </div>
+            <p class="tcs-size"><b>29.5K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Gold buy/sell signal channel.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="27400">27,400</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="29500">29,500</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="2100">2,100</span></b><em>+7.7%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="27,400 before, 29,500 after"><i style="--w:92.9%"></i><s style="--w:7.1%"></s></div>
+            <p class="tcs-when">Results posted 27 Sep 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/killerpips-before.jpg" aria-label="Open Killerpips screenshot before the campaign"><span>Before</span><img src="/assets/clients/killerpips-before.jpg" alt="Killerpips channel before the campaign: 27,400 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/killerpips-after.jpg" aria-label="Open Killerpips screenshot after the campaign"><span>After</span><img src="/assets/clients/killerpips-after.jpg" alt="Killerpips channel after the campaign: 29,500 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="signals" id="x-trader-marco" style="--c:#D6266A; --bg:#FFE0EC">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">13</span>
+            <div>
+              <p class="tcs-niche">Trading signals</p>
+              <h3 class="tcs-name">X Trader Marco</h3>
+              
+            </div>
+            <p class="tcs-size"><b>20.7K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Signals channel, run during one of our busiest weeks.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="17803">17,803</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="20651">20,651</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="2848">2,848</span></b><em>+16.0%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="17,803 before, 20,651 after"><i style="--w:86.2%"></i><s style="--w:13.8%"></s></div>
+            <p class="tcs-when">Results posted 23 Nov 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/x-trader-marco-before.jpg" aria-label="Open X Trader Marco screenshot before the campaign"><span>Before</span><img src="/assets/clients/x-trader-marco-before.jpg" alt="X Trader Marco channel before the campaign: 17,803 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/x-trader-marco-after.jpg" aria-label="Open X Trader Marco screenshot after the campaign"><span>After</span><img src="/assets/clients/x-trader-marco-after.jpg" alt="X Trader Marco channel after the campaign: 20,651 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="binary" id="lc-trader" style="--c:#0E8FA8; --bg:#D9F2F7">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">14</span>
+            <div>
+              <p class="tcs-niche">Binary trading</p>
+              <h3 class="tcs-name">LC Trader</h3>
+              
+            </div>
+            <p class="tcs-size"><b>17.5K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">Binary trading signals. The channel closed at 17.5K, and another package was loaded.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="15700">15,700</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="17500">17,500</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="1800">1,800</span></b><em>+11.5%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="15,700 before, 17,500 after"><i style="--w:89.7%"></i><s style="--w:10.3%"></s></div>
+            <p class="tcs-when">Results posted 29 Sep 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/lc-trader-before.jpg" aria-label="Open LC Trader screenshot before the campaign"><span>Before</span><img src="/assets/clients/lc-trader-before.jpg" alt="LC Trader channel before the campaign: 15,700 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/lc-trader-after.jpg" aria-label="Open LC Trader screenshot after the campaign"><span>After</span><img src="/assets/clients/lc-trader-after.jpg" alt="LC Trader channel after the campaign: 17,500 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+        <article class="tcs-case" data-cat="forex" id="metehan-salih" style="--c:#6A3FD6; --bg:#EDE4FF">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">15</span>
+            <div>
+              <p class="tcs-niche">Trading · Turkey</p>
+              <h3 class="tcs-name">Metehan Salih Duymaz</h3>
+              
+            </div>
+            <p class="tcs-size"><b>13.3K</b><span>subscribers now</span></p>
+          </header>
+          <p class="tcs-detail">A Turkish-language trading channel, our newest growth story.</p>
+          <div class="tcs-results">
+          <div class="tcs-result">
+            
+            <div class="tcs-nums">
+              <div><span class="tcs-k">Before</span><b data-count="11892">11,892</b></div>
+              <span class="tcs-arrow" aria-hidden="true">→</span>
+              <div><span class="tcs-k">After</span><b data-count="13286">13,286</b></div>
+              <div class="tcs-add"><span class="tcs-k">Added</span><b>+<span data-count="1394">1,394</span></b><em>+11.7%</em></div>
+            </div>
+            <div class="tcs-bar" role="img" aria-label="11,892 before, 13,286 after"><i style="--w:89.5%"></i><s style="--w:10.5%"></s></div>
+            <p class="tcs-when">Results posted 1 Dec 2026</p>
+            <div class="tcs-shots">
+              <button class="tcs-shot" type="button" data-full="/assets/clients/metehan-salih-before.jpg" aria-label="Open Metehan Salih Duymaz screenshot before the campaign"><span>Before</span><img src="/assets/clients/metehan-salih-before.jpg" alt="Metehan Salih Duymaz channel before the campaign: 11,892 subscribers" loading="lazy" width="720" height="1560" /></button>
+              <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/metehan-salih-after.jpg" aria-label="Open Metehan Salih Duymaz screenshot after the campaign"><span>After</span><img src="/assets/clients/metehan-salih-after.jpg" alt="Metehan Salih Duymaz channel after the campaign: 13,286 subscribers" loading="lazy" width="720" height="1560" /></button>
+            </div>
+          </div>
+          </div>
+          
+        </article>
+    
+        <article class="tcs-case tcs-case--quote" data-cat="binary" id="quotex" style="--c:#E07B00; --bg:#FFE9C7">
+          <header class="tcs-case-head">
+            <span class="tcs-rank">★</span>
+            <div><p class="tcs-niche">Binary trading · 1.3+ years</p><h3 class="tcs-name">Quotex</h3><span class="tcs-handle">@quotex</span></div>
+            <p class="tcs-size"><b>1.3+</b><span>years together</span></p>
+          </header>
+          <blockquote class="tcs-quote"><p>“Excellent service from @telesads. The results exceeded our expectations, and @AiTelesAdBot made the entire advertising process smooth and transparent. Highly recommended.”</p><cite>Founder, @quotex</cite></blockquote>
+          <div class="tcs-shots tcs-shots--quote">
+            <button class="tcs-shot" type="button" data-full="/assets/clients/quotex-before.jpg" aria-label="Open the Quotex feedback screenshot"><span>Feedback</span><img src="/assets/clients/quotex-before.jpg" alt="Quotex founder’s feedback message" loading="lazy" width="720" height="1560" /></button>
+            <button class="tcs-shot tcs-shot--after" type="button" data-full="/assets/clients/quotex-after.jpg" aria-label="Open the Quotex profile screenshot"><span>Channel</span><img src="/assets/clients/quotex-after.jpg" alt="Quotex Profit Telegram profile" loading="lazy" width="720" height="1560" /></button>
+          </div>
+          <a class="tcs-more" href="/work-quotex">Read the full case study →</a>
+        </article>
+    <p class="tcs-empty" hidden>No case studies in this niche yet.</p>
+  </section>
+
+  <!-- ===================== HOW TO READ THESE NUMBERS ===================== -->
+  <section class="tcs-method">
+    <h2 class="tcs-display">How to read<br />these numbers</h2>
+    <ul>
+      <li>Every before and after figure is the subscriber count shown in the channel’s own screenshots, posted in the TELES ADS Telegram channel. Click any screenshot to see it full size.</li>
+      <li>75,400 members added across 17 campaigns shown here. Channels keep their organic joins and leaves, so growth figures are approximate.</li>
+      <li>Telegram rounds large counts (for example 384.4K), so some figures are as precise as the app displays them.</li>
+      <li>Results depend on niche, offer, creative, audience, budget and platform conditions. Past results don’t guarantee future ones, and TELES ADS doesn’t give investment advice.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="tcs-cta">
+    <h2 class="tcs-display">Your channel could be next</h2>
+    <div class="tcs-btns">
+      <a class="tcs-btn" href="https://t.me/TeIeAd" target="_blank" rel="noopener">Message @TeIeAd <i aria-hidden="true">↗</i></a>
+      <a class="tcs-btn tcs-btn--light" href="/contact">Send a brief <i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+
+  <!-- ===================== SCREENSHOT VIEWER ===================== -->
+  <div class="tcs-lb" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
+    <img alt="" />
+    <button type="button" aria-label="Close">✕</button>
+  </div>
+</main>
+
+<!-- Optional motion (GSAP). The page works fully without it. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+<script id="tcs-script" defer>
+(function () {
+  function start() {
+    var page = document.querySelector(".tcs-page");
+    if (!page) return;
+    var $$ = function (s, c) { return Array.prototype.slice.call((c || page).querySelectorAll(s)); };
+
+    /* ---- filters ---- */
+    var cases = $$(".tcs-case"), filters = $$(".tcs-filter"), count = page.querySelector(".tcs-count"), empty = page.querySelector(".tcs-empty");
+    function apply(cat) {
+      var shown = 0;
+      cases.forEach(function (c) { var on = cat === "all" || c.dataset.cat === cat; c.hidden = !on; if (on) shown++; });
+      filters.forEach(function (f) { var on = f.dataset.filter === cat; f.classList.toggle("is-on", on); f.setAttribute("aria-pressed", String(on)); });
+      if (count) count.textContent = shown + (shown === 1 ? " client" : " clients");
+      if (empty) empty.hidden = shown > 0;
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+    filters.forEach(function (f) { f.addEventListener("click", function () { apply(f.dataset.filter); }); });
+    apply("all");
+
+    /* ---- screenshot viewer ---- */
+    var lb = page.querySelector(".tcs-lb"), lbImg = lb.querySelector("img"), lbClose = lb.querySelector("button"), last = null;
+    function open(btn) { last = btn; lbImg.src = btn.dataset.full; lbImg.alt = btn.querySelector("img").alt; lb.hidden = false; lbClose.focus(); }
+    function close() { lb.hidden = true; lbImg.src = ""; if (last) last.focus(); }
+    $$(".tcs-shot").forEach(function (b) { b.addEventListener("click", function () { open(b); }); });
+    lbClose.addEventListener("click", close);
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
+
+    /* ---- motion (only with GSAP and when motion is allowed) ---- */
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    if (!gsap || !ST || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ST);
+    gsap.from(".tcs-title, .tcs-intro, .tcs-kicker", { y: 50, opacity: 0, duration: 1, ease: "power4.out", stagger: 0.1 });
+    gsap.from(".tcs-stat", { y: 60, scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(2)", stagger: 0.1, delay: 0.3 });
+    gsap.from(".tcs-swirl path", { strokeDasharray: 2400, strokeDashoffset: 2400, duration: 1.6, ease: "power2.inOut" });
+    ST.batch(".tcs-case", { start: "top 90%", once: true, onEnter: function (els) {
+      gsap.from(els, { y: 90, rotation: function (i) { return i % 2 ? 2 : -2; }, opacity: 0, duration: 0.9, ease: "back.out(1.5)", stagger: 0.08 });
+    } });
+    $$(".tcs-bar s").forEach(function (s) {
+      gsap.from(s, { scaleX: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 90%", once: true } });
+    });
+    $$("[data-count]").forEach(function (el) {
+      var to = +el.dataset.count, o = { v: Math.round(to * 0.6) }, fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+      gsap.to(o, { v: to, duration: 1.4, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        onUpdate: function () { el.textContent = fmt(o.v); }, onComplete: function () { el.textContent = fmt(to); } });
+    });
+    gsap.from(".tcs-method li", { x: -40, opacity: 0, duration: 0.7, stagger: 0.08, scrollTrigger: { trigger: ".tcs-method", start: "top 80%", once: true } });
+    gsap.from(".tcs-cta h2, .tcs-btn", { y: 60, opacity: 0, duration: 0.9, ease: "back.out(1.6)", stagger: 0.1, scrollTrigger: { trigger: ".tcs-cta", start: "top 80%", once: true } });
+  }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
+</script>
+</body>
+</html>
