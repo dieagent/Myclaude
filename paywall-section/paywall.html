@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  TELES — "Get full access" paywall section (Telegram Mini App ready)
+  =====================================================================
+  One self-contained file: HTML + CSS + JS. No framework, no build step.
+
+  WHAT IT DOES
+  - Pro / Pro Max segmented switch with a sliding pill
+  - Title, mascot and background change per tier
+  - Horizontally scrolling plan cards (selected card gets a check badge,
+    LITE badge, discount badge), auto-scrolls the selected card into view
+  - Feature list changes per plan (e.g. LITE has its own list)
+  - Sticky "Subscribe for … ★ / period" button + "cancel anytime"
+  - Uses Telegram WebApp (theme, haptics, back button) when opened inside
+    Telegram; works in any normal browser too
+
+  HOW TO EDIT
+  Change only the CONFIG object below: tiers, plans, prices (Telegram Stars),
+  feature texts and icons. Everything on screen is generated from it.
+
+  HOW TO CONNECT PAYMENT
+  Fill in onSubscribe() at the bottom. It receives the selected plan
+  ({ tier, id, price, period … }). Typical flow: call your bot backend to
+  create a Stars invoice link, then Telegram.WebApp.openInvoice(link).
+
+  INTEGRATING INTO REACT / NEXT.JS
+  Keep the CSS as-is (everything is scoped under .pw), render the markup
+  from CONFIG with state for {tier, planId}, and port render() logic.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Get full access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+/* ============================ PAYWALL (scoped) ============================ */
+.pw, .pw * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { margin: 0; background: #0b0614; }
+.pw {
+  --violet: #8B5CF6; --violet-2: #A78BFA; --blue: #3B82F6; --text: #fff; --muted: rgba(255,255,255,.62);
+  --card: rgba(255,255,255,.08); --card-border: rgba(255,255,255,.14); --sel: #A78BFA;
+  --bg-top: #9A3BF0; --bg-mid: #6A2BD8; --bg-bot: #07050c;
+  position: relative; min-height: 100vh; min-height: 100dvh; color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+/* two stacked backgrounds that cross-fade between tiers */
+.pw-bg { position: fixed; inset: 0; z-index: 0; transition: opacity .45s ease; pointer-events: none; }
+.pw-bg--pro { background: linear-gradient(180deg, #9A3BF0 0%, #7A2EE0 28%, #4B1E9E 52%, #120a22 74%, #07050c 100%); }
+.pw-bg--max { background: radial-gradient(120% 60% at 50% 0%, #3A2A8C 0%, #23185A 40%, #0d0a22 70%, #07050c 100%); opacity: 0; }
+.pw[data-tier="max"] .pw-bg--pro { opacity: 0; }
+.pw[data-tier="max"] .pw-bg--max { opacity: 1; }
+
+.pw-scroll { position: relative; z-index: 1; padding: 14px 0 150px; }
+
+/* ---------- hero ---------- */
+.pw-hero { display: flex; flex-direction: column; align-items: center; padding: 18px 20px 0; }
+.pw-mascot { position: relative; width: 150px; height: 130px; }
+.pw-mascot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .35s ease, transform .5s cubic-bezier(.2,1.4,.4,1); }
+.pw-mascot .m-max { opacity: 0; transform: scale(.7) rotate(-10deg); }
+.pw[data-tier="max"] .pw-mascot .m-pro { opacity: 0; transform: scale(.7) rotate(10deg); }
+.pw[data-tier="max"] .pw-mascot .m-max { opacity: 1; transform: none; }
+.pw-mascot .float { animation: pwFloat 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
+.pw-mascot .spark { animation: pwTwinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pw-mascot .spark:nth-of-type(2) { animation-delay: .6s; } .pw-mascot .spark:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes pwFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes pwTwinkle { 0%,100% { transform: scale(1); opacity: 1 } 50% { transform: scale(.5); opacity: .5 } }
+.pw-title { margin-top: 10px; font-size: 27px; font-weight: 700; letter-spacing: -.01em; text-align: center; min-height: 34px; }
+.pw-title span { display: inline-block; animation: pwIn .35s ease both; }
+@keyframes pwIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+/* ---------- tier switch ---------- */
+.pw-switch { position: relative; display: inline-flex; margin: 22px auto 0; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.pw-hero > .pw-switch { align-self: center; }
+.pw-switch button { position: relative; z-index: 1; border: 0; background: none; color: var(--muted); font: 600 15px Inter, sans-serif; padding: 9px 22px; border-radius: 999px; cursor: pointer; transition: color .25s; }
+.pw-switch button[aria-pressed="true"] { color: #fff; }
+.pw-switch .pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: rgba(28,14,60,.75); box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  transition: transform .35s cubic-bezier(.3,1.3,.5,1), width .35s cubic-bezier(.3,1.3,.5,1); }
+
+/* ---------- plan cards ---------- */
+.pw-plans-wrap { margin: 18px 14px 0; padding: 8px; border-radius: 22px; background: rgba(255,255,255,.08); }
+.pw-plans { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 9px 9px 2px 2px; margin: -7px -2px 0 0; }
+.pw-plans::-webkit-scrollbar { display: none; }
+.pw-plan { position: relative; flex: 0 0 calc((100% - 16px) / 2.75); min-width: 112px; scroll-snap-align: start; text-align: left; cursor: pointer;
+  border: 1.5px solid var(--card-border); background: var(--card); color: #fff; border-radius: 16px; padding: 10px 11px 11px; font-family: inherit;
+  transition: border-color .2s, background .2s, transform .15s; }
+.pw-plan:active { transform: scale(.97); }
+.pw-plan[aria-checked="true"] { border-color: var(--sel); background: rgba(167,139,250,.16); box-shadow: inset 0 0 0 1px rgba(167,139,250,.4); }
+.pw-plan .len { font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pw-plan .daily { font-size: 16px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+.pw-plan .total { font-size: 13px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pw-badge { font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--blue); color: #fff; letter-spacing: .02em; }
+.pw-check { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: var(--violet-2); display: grid; place-items: center;
+  transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 3px rgba(20,10,40,.6); }
+.pw-check svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pw-plan[aria-checked="true"] .pw-check { transform: scale(1); }
+.star { width: .9em; height: .9em; vertical-align: -.08em; fill: currentColor; }
+
+/* ---------- features ---------- */
+.pw-feat { padding: 24px 22px 0; }
+.pw-feat h2 { font-size: 16.5px; font-weight: 600; color: var(--violet-2); line-height: 1.35; }
+.pw-feat h2 b { display: block; color: #fff; font-weight: 600; }
+.pw-feat h2 b + span { color: var(--violet-2); }
+.pw-list { list-style: none; margin-top: 18px; display: grid; gap: 20px; }
+.pw-list li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; font-size: 15.5px; line-height: 1.3; animation: pwIn .35s ease both; }
+.pw-list li:nth-child(2) { animation-delay: .04s } .pw-list li:nth-child(3) { animation-delay: .08s } .pw-list li:nth-child(4) { animation-delay: .12s } .pw-list li:nth-child(5) { animation-delay: .16s }
+.pw-list .ico { width: 34px; height: 34px; }
+.pw-list .big { display: block; font-size: 24px; font-weight: 600; color: var(--violet-2); line-height: 1.1; }
+
+/* ---------- sticky CTA ---------- */
+.pw-cta { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; padding: 26px 14px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(7,5,12,0) 0%, rgba(7,5,12,.85) 38%, #07050c 100%); text-align: center; }
+.pw-btn { width: 100%; border: 0; border-radius: 999px; padding: 15px 18px; font: 600 16px Inter, sans-serif; color: #fff; cursor: pointer;
+  background: linear-gradient(90deg, #9B6BFF, #8A5CF6); box-shadow: 0 8px 30px rgba(139,92,246,.35); transition: transform .15s, background .4s; }
+.pw[data-tier="max"] .pw-btn { background: linear-gradient(90deg, #6D7BFF, #7C6CF8); box-shadow: 0 8px 30px rgba(109,123,255,.35); }
+.pw-btn:active { transform: scale(.98); }
+.pw-btn span { display: inline-block; }
+.pw-cancel { margin-top: 10px; font-size: 13.5px; color: rgba(255,255,255,.5); }
+
+@media (min-width: 520px) { .pw { max-width: 480px; margin: 0 auto; } .pw-cta { max-width: 480px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .pw * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="pw" data-tier="pro">
+  <div class="pw-bg pw-bg--pro"></div>
+  <div class="pw-bg pw-bg--max"></div>
+
+  <div class="pw-scroll">
+    <section class="pw-hero">
+      <!-- Original TELES mascot: a paper-plane buddy with glasses (Pro) and with an orbit ring + sparkles (Pro Max) -->
+      <div class="pw-mascot" aria-hidden="true">
+        <svg class="m-pro" viewBox="0 0 160 140"><g class="float">
+          <path d="M18 70 L142 18 L108 122 L80 92 Z" fill="#fff"/>
+          <path d="M80 92 L142 18 L66 84 Z" fill="#E7DBFF"/>
+          <path d="M80 92 L74 120 L92 104" fill="#D7C6FF"/>
+          <g transform="translate(54 58) rotate(-18)">
+            <rect x="0" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
+            <rect x="28" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
+            <path d="M22 8 H28" stroke="#9FD0FF" stroke-width="3"/>
+            <circle cx="12" cy="9" r="3" fill="#2B1B5C"/><circle cx="40" cy="9" r="3" fill="#2B1B5C"/>
+          </g>
+        </g></svg>
+        <svg class="m-max" viewBox="0 0 160 140"><g class="float">
+          <ellipse cx="80" cy="76" rx="70" ry="20" fill="none" stroke="#F6C343" stroke-width="7" transform="rotate(-14 80 76)" opacity=".95"/>
+          <path d="M22 70 L142 22 L108 122 L80 92 Z" fill="#fff"/>
+          <path d="M80 92 L142 22 L66 84 Z" fill="#E7DBFF"/>
+          <g transform="translate(54 58) rotate(-18)">
+            <rect x="0" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
+            <rect x="28" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
+            <path d="M22 8 H28" stroke="#9FD0FF" stroke-width="3"/>
+            <circle cx="12" cy="9" r="3" fill="#2B1B5C"/><circle cx="40" cy="9" r="3" fill="#2B1B5C"/>
+          </g>
+          <path d="M48 52 a120 120 0 0 0 64 -6" fill="none" stroke="#F6C343" stroke-width="7" stroke-linecap="round" transform="rotate(-14 80 76)"/>
+        </g>
+          <path class="spark" d="M30 20 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#F6C343"/>
+          <path class="spark" d="M132 104 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F6C343"/>
+          <path class="spark" d="M44 8 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>
+        </svg>
+      </div>
+      <h1 class="pw-title"><span></span></h1>
+      <div class="pw-switch" role="group" aria-label="Plan tier">
+        <span class="pill" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <div class="pw-plans-wrap"><div class="pw-plans" role="radiogroup" aria-label="Billing period"></div></div>
+
+    <section class="pw-feat"><h2></h2><ul class="pw-list"></ul></section>
+  </div>
+
+  <div class="pw-cta">
+    <button class="pw-btn" type="button"><span></span></button>
+    <p class="pw-cancel">cancel anytime</p>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   CONFIG — edit prices, texts and icons here. Prices are in Telegram Stars.
+   icon: one of "ticket" | "gem" | "apps" | "wand" | "bolt" | "chart" | "rocket"
+   ========================================================================= */
+const CONFIG = {
+  currency: "★",
+  tiers: [
+    {
+      id: "pro", label: "Pro", title: "Get full access",
+      heading: "For everyday use:",
+      features: [
+        { icon: "ticket", text: "20x higher limits than the free plan" },
+        { icon: "gem",    text: "Launch Telegram ad campaigns in a few taps" },
+        { icon: "apps",   text: "Connect your channels, bots and ad accounts" },
+        { icon: "wand",   text: "AI-written ad copy and creatives, no watermarks" }
+      ],
+      plans: [
+        { id: "pro-lite", length: "1 month", badge: "LITE", daily: 12, price: 399, period: "month",
+          heading: "A light plan to get started",
+          features: [
+            { icon: "ticket", text: "5x higher limits than the free plan" },
+            { icon: "gem",    text: "All TELES campaign tools included" },
+            { icon: "apps",   text: "Connect one channel and one ad account" },
+            { icon: "wand",   text: "Up to 10 AI creatives and 2 videos a month" }
+          ] },
+        { id: "pro-1m",  length: "1 month",  daily: 45, price: 1299, period: "month", default: true },
+        { id: "pro-3m",  length: "3 months", daily: 30, price: 2699, period: "3 months", discount: "-33%" },
+        { id: "pro-12m", length: "1 year",   daily: 22, price: 7999, period: "year", discount: "-50%" }
+      ]
+    },
+    {
+      id: "max", label: "Pro Max", title: "When Pro isn’t enough",
+      heading: "<b>Built for heavy workloads:</b><span>Everything in Pro with</span>",
+      features: [
+        { icon: "bolt", big: "4x", text: "higher limits than Pro plan" },
+        { icon: "chart", text: "Advanced campaign analytics and reports" },
+        { icon: "rocket", text: "Priority support from the TELES team" }
+      ],
+      plans: [
+        { id: "max-1m",  length: "1 month",  daily: 160, price: 4799,  period: "month", default: true },
+        { id: "max-3m",  length: "3 months", daily: 107, price: 9599,  period: "3 months", discount: "-33%" },
+        { id: "max-12m", length: "1 year",   daily: 72,  price: 25999, period: "year", discount: "-55%" }
+      ]
+    }
+  ]
+};
+
+/* Called when the user taps Subscribe. Connect your payment flow here. */
+function onSubscribe(plan) {
+  // Example with a Telegram Stars invoice created by your bot backend:
+  // fetch("/api/invoice", { method: "POST", body: JSON.stringify({ plan: plan.id }) })
+  //   .then(r => r.json())
+  //   .then(({ link }) => Telegram.WebApp.openInvoice(link, status => { if (status === "paid") {/* unlock */} }));
+  console.log("Subscribe:", plan);
+  if (!window.Telegram || !Telegram.WebApp || !Telegram.WebApp.initData) alert("Subscribe: " + plan.tier + " · " + plan.length + " · " + plan.price + " " + CONFIG.currency);
+}
+
+/* =========================================================================
+   UI — no edits needed below
+   ========================================================================= */
+(function () {
+  const root = document.querySelector(".pw");
+  const tg = window.Telegram && Telegram.WebApp;
+  const haptic = (t) => { try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} };
+  if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor("#9A3BF0"); tg.setBackgroundColor && tg.setBackgroundColor("#07050c"); } catch (e) {} }
+
+  const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-4.9 4.5 1.4 6.6L12 17.2l-6 3.3 1.4-6.6L2.5 9.4l6.6-.7z"/></svg>';
+  const fmt = (n) => n.toLocaleString("en-US");
+  const ICONS = {
+    ticket: '<svg viewBox="0 0 34 34" class="ico"><defs><linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="4" y="9" width="26" height="17" rx="4" transform="rotate(-18 17 17)" fill="url(#gT)"/><path d="M18 11 13 18h4l-2 6 6-8h-4l1-5z" fill="#fff" transform="rotate(-18 17 17)"/></svg>',
+    gem: '<svg viewBox="0 0 34 34" class="ico"><defs><linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M9 7h16l6 8-14 14L3 15z" fill="url(#gG)"/><path d="M3 15h28M12 7l5 22M22 7l-5 22" stroke="#FCD34D" stroke-width="1.2" fill="none" opacity=".8"/></svg>',
+    apps: '<svg viewBox="0 0 34 34" class="ico"><rect x="4" y="5" width="11" height="11" rx="3" fill="#60A5FA"/><rect x="18" y="5" width="11" height="11" rx="3" fill="#E0F2FE"/><rect x="4" y="19" width="11" height="11" rx="3" fill="#3B82F6"/><rect x="18" y="19" width="11" height="11" rx="3" fill="#93C5FD"/></svg>',
+    wand: '<svg viewBox="0 0 34 34" class="ico"><path d="M7 27 25 9" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/><path d="M7 27 13 21" stroke="#F0ABFC" stroke-width="5" stroke-linecap="round"/><path d="M25 3l1.5 3.5L30 8l-3.5 1.5L25 13l-1.5-3.5L20 8l3.5-1.5z" fill="#FDE68A"/><path d="M12 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#fff"/></svg>',
+    bolt: '<svg viewBox="0 0 34 34" class="ico"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C7D2FE"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs><path d="M20 2 6 19h9l-3 13 16-19h-9z" fill="url(#gB)"/></svg>',
+    chart: '<svg viewBox="0 0 34 34" class="ico"><rect x="4" y="18" width="6" height="12" rx="2" fill="#93C5FD"/><rect x="14" y="11" width="6" height="19" rx="2" fill="#60A5FA"/><rect x="24" y="4" width="6" height="26" rx="2" fill="#A78BFA"/></svg>',
+    rocket: '<svg viewBox="0 0 34 34" class="ico"><path d="M20 4c6 0 10 4 10 10l-9 9-8-8z" fill="#E9D5FF"/><circle cx="22" cy="12" r="3" fill="#7C3AED"/><path d="M13 15l-6 1-3 5 7-1zM19 21l-1 6-5 3 1-7z" fill="#A78BFA"/><path d="M11 23c-3 1-5 4-5 5 1 0 4-2 5-5" fill="#FDBA74"/></svg>'
+  };
+
+  const state = { tier: CONFIG.tiers[0].id, plan: {} };
+  CONFIG.tiers.forEach((t) => { state.plan[t.id] = (t.plans.find((p) => p.default) || t.plans[0]).id; });
+
+  const $ = (s) => root.querySelector(s);
+  const sw = $(".pw-switch"), pill = $(".pw-switch .pill"), plansEl = $(".pw-plans"), titleEl = $(".pw-title span"),
+        featH = $(".pw-feat h2"), list = $(".pw-list"), btn = $(".pw-btn span");
+
+  // tier buttons
+  CONFIG.tiers.forEach((t) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = t.label; b.dataset.tier = t.id;
+    b.addEventListener("click", () => { if (state.tier !== t.id) { state.tier = t.id; haptic(); render(true); } });
+    sw.appendChild(b);
+  });
+
+  const tier = () => CONFIG.tiers.find((t) => t.id === state.tier);
+  const plan = () => tier().plans.find((p) => p.id === state.plan[state.tier]);
+
+  function movePill() {
+    const on = sw.querySelector('button[aria-pressed="true"]');
+    if (!on) return;
+    pill.style.width = on.offsetWidth + "px";
+    pill.style.transform = `translateX(${on.offsetLeft - 4}px)`;
+  }
+
+  function renderPlans(scroll) {
+    const t = tier();
+    plansEl.innerHTML = t.plans.map((p) => `
+      <button class="pw-plan" type="button" role="radio" aria-checked="${p.id === state.plan[t.id]}" data-id="${p.id}">
+        <span class="pw-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="len">${p.length}${p.badge ? `<span class="pw-badge">${p.badge}</span>` : ""}</span>
+        <span class="daily">${fmt(p.daily)}${STAR}/day</span>
+        <span class="total">${fmt(p.price)} ${STAR}${p.discount ? `<span class="pw-badge">${p.discount}</span>` : ""}</span>
+      </button>`).join("");
+    plansEl.querySelectorAll(".pw-plan").forEach((el) => el.addEventListener("click", () => {
+      state.plan[t.id] = el.dataset.id; haptic(); render(false, true);
+    }));
+    if (scroll) plansEl.scrollTo({ left: 0 });
+  }
+
+  function syncSelection(scrollIntoView) {
+    plansEl.querySelectorAll(".pw-plan").forEach((el) => el.setAttribute("aria-checked", String(el.dataset.id === state.plan[state.tier])));
+    if (scrollIntoView) {
+      const sel = plansEl.querySelector('[aria-checked="true"]');
+      if (sel) {
+        const left = sel.offsetLeft - (plansEl.clientWidth - sel.offsetWidth) / 2;
+        plansEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+    }
+  }
+
+  function renderFeatures() {
+    const t = tier(), p = plan();
+    const feats = p.features || t.features;
+    featH.innerHTML = p.heading || t.heading;
+    list.innerHTML = feats.map((f) => `<li>${ICONS[f.icon] || ""}<span>${f.big ? `<b class="big">${f.big}</b>` : ""}${f.text}</span></li>`).join("");
+  }
+
+  function renderButton() {
+    const p = plan();
+    btn.innerHTML = `Subscribe for ${fmt(p.price)} ${STAR} / ${p.period}`;
+    btn.style.animation = "none"; void btn.offsetWidth; btn.style.animation = "pwIn .3s ease both";
+  }
+
+  function render(tierChanged, planChanged) {
+    root.dataset.tier = state.tier;
+    sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tier === state.tier)));
+    movePill();
+    if (tierChanged || !plansEl.children.length) {
+      titleEl.textContent = tier().title;
+      titleEl.style.animation = "none"; void titleEl.offsetWidth; titleEl.style.animation = "";
+      renderPlans(true);
+      requestAnimationFrame(() => syncSelection(true));
+      if (tg && tg.setHeaderColor) { try { tg.setHeaderColor(state.tier === "max" ? "#3A2A8C" : "#9A3BF0"); } catch (e) {} }
+    } else {
+      syncSelection(planChanged);
+    }
+    renderFeatures();
+    renderButton();
+  }
+
+  $(".pw-btn").addEventListener("click", () => {
+    try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred("medium"); } catch (e) {}
+    onSubscribe({ tier: state.tier, ...plan() });
+  });
+  window.addEventListener("resize", movePill);
+  if (document.fonts) document.fonts.ready.then(movePill);
+  render(true);
+})();
+</script>
+</body>
+</html>
