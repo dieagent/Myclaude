@@ -62,11 +62,15 @@ html, body { margin: 0; background: #0b0614; }
 
 /* ---------- hero ---------- */
 .pw-hero { display: flex; flex-direction: column; align-items: center; padding: 18px 20px 0; }
-.pw-mascot { position: relative; width: 150px; height: 130px; }
+.pw-mascot { position: relative; width: 170px; height: 148px; }
 .pw-mascot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .35s ease, transform .5s cubic-bezier(.2,1.4,.4,1); }
 .pw-mascot .m-max { opacity: 0; transform: scale(.7) rotate(-10deg); }
 .pw[data-tier="max"] .pw-mascot .m-pro { opacity: 0; transform: scale(.7) rotate(10deg); }
 .pw[data-tier="max"] .pw-mascot .m-max { opacity: 1; transform: none; }
+.pw-mascot .m-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .35s ease, transform .5s cubic-bezier(.2,1.4,.4,1); animation: pwFloat 3.2s ease-in-out infinite; }
+.pw-mascot .m-img--max { opacity: 0; }
+.pw[data-tier="max"] .pw-mascot .m-img--pro { opacity: 0; }
+.pw[data-tier="max"] .pw-mascot .m-img--max { opacity: 1; }
 .pw-mascot .float { animation: pwFloat 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
 .pw-mascot .spark { animation: pwTwinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .pw-mascot .spark:nth-of-type(2) { animation-delay: .6s; } .pw-mascot .spark:nth-of-type(3) { animation-delay: 1.2s; }
@@ -136,35 +140,47 @@ html, body { margin: 0; background: #0b0614; }
 
   <div class="pw-scroll">
     <section class="pw-hero">
-      <!-- Original TELES mascot: a paper-plane buddy with glasses (Pro) and with an orbit ring + sparkles (Pro Max) -->
+      <!-- Original TELES mascot: glossy cloud buddy with goggles (Pro); with gold orbit ring + sparkles (Pro Max). Replace with your own image via CONFIG.mascot. -->
       <div class="pw-mascot" aria-hidden="true">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <radialGradient id="mBody" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#F3EEFF"/><stop offset="1" stop-color="#C9B8F5"/></radialGradient>
+        <linearGradient id="mShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#7C3AED" stop-opacity="0"/><stop offset="1" stop-color="#5B21B6" stop-opacity=".35"/></linearGradient>
+        <linearGradient id="mLens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DDF3FF"/><stop offset=".6" stop-color="#9FD3FF"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient>
+        <linearGradient id="mRing" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFB020"/><stop offset=".5" stop-color="#FFE38A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+      </defs></svg>
         <svg class="m-pro" viewBox="0 0 160 140"><g class="float">
-          <path d="M18 70 L142 18 L108 122 L80 92 Z" fill="#fff"/>
-          <path d="M80 92 L142 18 L66 84 Z" fill="#E7DBFF"/>
-          <path d="M80 92 L74 120 L92 104" fill="#D7C6FF"/>
-          <g transform="translate(54 58) rotate(-18)">
-            <rect x="0" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
-            <rect x="28" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
-            <path d="M22 8 H28" stroke="#9FD0FF" stroke-width="3"/>
-            <circle cx="12" cy="9" r="3" fill="#2B1B5C"/><circle cx="40" cy="9" r="3" fill="#2B1B5C"/>
-          </g>
+          <ellipse cx="80" cy="128" rx="34" ry="5" fill="#000" opacity=".18"/>
+          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mBody)"/>
+          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mShade)"/>
+          <ellipse cx="62" cy="40" rx="14" ry="7" fill="#fff" opacity=".9" transform="rotate(-25 62 40)"/>
+          <path d="M36 63c6-6 16-8 24-6h40c8-2 18 0 24 6" fill="none" stroke="#B9C6FF" stroke-width="6" stroke-linecap="round"/>
+          <rect x="44" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
+          <rect x="84" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
+          <path d="M76 66h8" stroke="#E8EEFF" stroke-width="4"/>
+          <ellipse cx="62" cy="70" rx="5" ry="6" fill="#2B1B5C"/><ellipse cx="98" cy="70" rx="5" ry="6" fill="#2B1B5C"/>
+          <circle cx="64" cy="68" r="1.8" fill="#fff"/><circle cx="100" cy="68" r="1.8" fill="#fff"/>
+          <path d="M50 61l8-3M90 61l8-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <path d="M73 92c4 4 10 4 14 0" fill="none" stroke="#2B1B5C" stroke-width="3" stroke-linecap="round"/>
         </g></svg>
-        <svg class="m-max" viewBox="0 0 160 140"><g class="float">
-          <ellipse cx="80" cy="76" rx="70" ry="20" fill="none" stroke="#F6C343" stroke-width="7" transform="rotate(-14 80 76)" opacity=".95"/>
-          <path d="M22 70 L142 22 L108 122 L80 92 Z" fill="#fff"/>
-          <path d="M80 92 L142 22 L66 84 Z" fill="#E7DBFF"/>
-          <g transform="translate(54 58) rotate(-18)">
-            <rect x="0" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
-            <rect x="28" y="0" width="22" height="16" rx="7" fill="#C9E6FF" stroke="#9FD0FF" stroke-width="3"/>
-            <path d="M22 8 H28" stroke="#9FD0FF" stroke-width="3"/>
-            <circle cx="12" cy="9" r="3" fill="#2B1B5C"/><circle cx="40" cy="9" r="3" fill="#2B1B5C"/>
-          </g>
-          <path d="M48 52 a120 120 0 0 0 64 -6" fill="none" stroke="#F6C343" stroke-width="7" stroke-linecap="round" transform="rotate(-14 80 76)"/>
-        </g>
-          <path class="spark" d="M30 20 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#F6C343"/>
-          <path class="spark" d="M132 104 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F6C343"/>
-          <path class="spark" d="M44 8 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>
+        <svg class="m-max" viewBox="0 0 160 140"><g class="float"><ellipse cx="80" cy="76" rx="74" ry="19" fill="none" stroke="url(#mRing)" stroke-width="8" transform="rotate(-12 80 76)"/><g>
+          <ellipse cx="80" cy="128" rx="34" ry="5" fill="#000" opacity=".18"/>
+          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mBody)"/>
+          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mShade)"/>
+          <ellipse cx="62" cy="40" rx="14" ry="7" fill="#fff" opacity=".9" transform="rotate(-25 62 40)"/>
+          <path d="M36 63c6-6 16-8 24-6h40c8-2 18 0 24 6" fill="none" stroke="#B9C6FF" stroke-width="6" stroke-linecap="round"/>
+          <rect x="44" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
+          <rect x="84" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
+          <path d="M76 66h8" stroke="#E8EEFF" stroke-width="4"/>
+          <ellipse cx="62" cy="70" rx="5" ry="6" fill="#2B1B5C"/><ellipse cx="98" cy="70" rx="5" ry="6" fill="#2B1B5C"/>
+          <circle cx="64" cy="68" r="1.8" fill="#fff"/><circle cx="100" cy="68" r="1.8" fill="#fff"/>
+          <path d="M50 61l8-3M90 61l8-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <path d="M73 92c4 4 10 4 14 0" fill="none" stroke="#2B1B5C" stroke-width="3" stroke-linecap="round"/>
+        </g><path d="M10 84a74 19 -12 0 0 142 -30" fill="none" stroke="url(#mRing)" stroke-width="8" stroke-linecap="round" transform="rotate(-12 80 76)" opacity="0"/><path d="M14 92 C 40 104, 120 92, 150 62" fill="none" stroke="url(#mRing)" stroke-width="8" stroke-linecap="round"/></g>
+          <path class="spark" d="M24 22 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFD25A"/>
+          <path class="spark" d="M138 108 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFD25A"/>
+          <path class="spark" d="M42 6 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>
         </svg>
+        <img class="m-img m-img--pro" alt="" hidden /><img class="m-img m-img--max" alt="" hidden />
       </div>
       <h1 class="pw-title"><span></span></h1>
       <div class="pw-switch" role="group" aria-label="Plan tier">
@@ -190,6 +206,8 @@ html, body { margin: 0; background: #0b0614; }
    ========================================================================= */
 const CONFIG = {
   currency: "★",
+  // Optional: your own mascot images (PNG/WebP with transparent background). Leave null to use the built-in drawing.
+  mascot: { pro: null, max: null },   // e.g. { pro: "/img/mascot.png", max: "/img/mascot-max.png" }
   tiers: [
     {
       id: "pro", label: "Pro", title: "Get full access",
@@ -266,6 +284,11 @@ function onSubscribe(plan) {
   CONFIG.tiers.forEach((t) => { state.plan[t.id] = (t.plans.find((p) => p.default) || t.plans[0]).id; });
 
   const $ = (s) => root.querySelector(s);
+  ["pro", "max"].forEach((k) => {
+    const url = CONFIG.mascot && CONFIG.mascot[k]; if (!url) return;
+    const img = $(".m-img--" + k); img.src = url; img.hidden = false;
+    $(".m-" + k).style.display = "none";
+  });
   const sw = $(".pw-switch"), pill = $(".pw-switch .pill"), plansEl = $(".pw-plans"), titleEl = $(".pw-title span"),
         featH = $(".pw-feat h2"), list = $(".pw-list"), btn = $(".pw-btn span");
 
