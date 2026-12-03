@@ -140,45 +140,37 @@ html, body { margin: 0; background: #0b0614; }
 
   <div class="pw-scroll">
     <section class="pw-hero">
-      <!-- Original TELES mascot: glossy cloud buddy with goggles (Pro); with gold orbit ring + sparkles (Pro Max). Replace with your own image via CONFIG.mascot. -->
+      <!-- TELES mascot: white spiky burst with two eyes (Pro); with gold orbit ring + sparkles (Pro Max). Can be replaced with image files via CONFIG.mascot. -->
       <div class="pw-mascot" aria-hidden="true">
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-        <radialGradient id="mBody" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#F3EEFF"/><stop offset="1" stop-color="#C9B8F5"/></radialGradient>
-        <linearGradient id="mShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#7C3AED" stop-opacity="0"/><stop offset="1" stop-color="#5B21B6" stop-opacity=".35"/></linearGradient>
+        <radialGradient id="mBody" cx="40%" cy="32%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#F1F4FF"/><stop offset="1" stop-color="#C8D2F7"/></radialGradient>
+        <linearGradient id="mShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#4F46E5" stop-opacity="0"/><stop offset="1" stop-color="#4338CA" stop-opacity=".28"/></linearGradient>
         <linearGradient id="mLens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DDF3FF"/><stop offset=".6" stop-color="#9FD3FF"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient>
         <linearGradient id="mRing" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFB020"/><stop offset=".5" stop-color="#FFE38A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
       </defs></svg>
         <svg class="m-pro" viewBox="0 0 160 140"><g class="float">
-          <ellipse cx="80" cy="128" rx="34" ry="5" fill="#000" opacity=".18"/>
-          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mBody)"/>
-          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mShade)"/>
-          <ellipse cx="62" cy="40" rx="14" ry="7" fill="#fff" opacity=".9" transform="rotate(-25 62 40)"/>
-          <path d="M36 63c6-6 16-8 24-6h40c8-2 18 0 24 6" fill="none" stroke="#B9C6FF" stroke-width="6" stroke-linecap="round"/>
-          <rect x="44" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
-          <rect x="84" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
-          <path d="M76 66h8" stroke="#E8EEFF" stroke-width="4"/>
-          <ellipse cx="62" cy="70" rx="5" ry="6" fill="#2B1B5C"/><ellipse cx="98" cy="70" rx="5" ry="6" fill="#2B1B5C"/>
-          <circle cx="64" cy="68" r="1.8" fill="#fff"/><circle cx="100" cy="68" r="1.8" fill="#fff"/>
-          <path d="M50 61l8-3M90 61l8-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-          <path d="M73 92c4 4 10 4 14 0" fill="none" stroke="#2B1B5C" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="80" cy="134" rx="32" ry="5" fill="#000" opacity=".18"/>
+          <path d="M79.0 18.9Q83.6 12.1 87.4 19.4L89.6 23.6Q93.6 31.2 100.7 28.5L104.6 27.0Q111.4 24.4 111.7 31.7L111.9 35.9Q112.2 43.5 120.8 44.2L125.5 44.5Q133.7 45.2 129.3 52.1L126.7 56.1Q122.1 63.4 128.0 68.2L131.3 70.8Q136.9 75.4 130.8 79.3L127.2 81.5Q120.8 85.6 124.5 93.4L126.5 97.7Q130.1 105.1 121.9 104.7L117.1 104.5Q108.5 104.2 107.3 111.7L106.6 115.8Q105.5 123.0 99.1 119.6L95.4 117.7Q88.6 114.1 83.7 121.2L81.0 125.1Q76.4 131.9 72.6 124.6L70.4 120.4Q66.4 112.8 59.3 115.5L55.4 117.0Q48.6 119.6 48.3 112.3L48.1 108.1Q47.8 100.5 39.2 99.8L34.5 99.5Q26.3 98.8 30.7 91.9L33.3 87.9Q37.9 80.6 32.0 75.8L28.7 73.2Q23.1 68.6 29.2 64.7L32.8 62.5Q39.2 58.4 35.5 50.6L33.5 46.3Q29.9 38.9 38.1 39.3L42.9 39.5Q51.5 39.8 52.7 32.3L53.4 28.2Q54.5 21.0 60.9 24.4L64.6 26.3Q71.4 29.9 76.3 22.8Z" fill="url(#mBody)"/>
+          <path d="M79.0 18.9Q83.6 12.1 87.4 19.4L89.6 23.6Q93.6 31.2 100.7 28.5L104.6 27.0Q111.4 24.4 111.7 31.7L111.9 35.9Q112.2 43.5 120.8 44.2L125.5 44.5Q133.7 45.2 129.3 52.1L126.7 56.1Q122.1 63.4 128.0 68.2L131.3 70.8Q136.9 75.4 130.8 79.3L127.2 81.5Q120.8 85.6 124.5 93.4L126.5 97.7Q130.1 105.1 121.9 104.7L117.1 104.5Q108.5 104.2 107.3 111.7L106.6 115.8Q105.5 123.0 99.1 119.6L95.4 117.7Q88.6 114.1 83.7 121.2L81.0 125.1Q76.4 131.9 72.6 124.6L70.4 120.4Q66.4 112.8 59.3 115.5L55.4 117.0Q48.6 119.6 48.3 112.3L48.1 108.1Q47.8 100.5 39.2 99.8L34.5 99.5Q26.3 98.8 30.7 91.9L33.3 87.9Q37.9 80.6 32.0 75.8L28.7 73.2Q23.1 68.6 29.2 64.7L32.8 62.5Q39.2 58.4 35.5 50.6L33.5 46.3Q29.9 38.9 38.1 39.3L42.9 39.5Q51.5 39.8 52.7 32.3L53.4 28.2Q54.5 21.0 60.9 24.4L64.6 26.3Q71.4 29.9 76.3 22.8Z" fill="url(#mShade)"/>
+          <ellipse cx="60" cy="44" rx="15" ry="7" fill="#fff" opacity=".85" transform="rotate(-28 60 44)"/>
+          <ellipse cx="70" cy="74" rx="6.2" ry="8.6" fill="#1E2A5A"/>
+          <ellipse cx="90" cy="74" rx="6.2" ry="8.6" fill="#1E2A5A"/>
+          <ellipse cx="68.4" cy="70.6" rx="2" ry="2.6" fill="#fff" opacity=".9"/>
+          <ellipse cx="88.4" cy="70.6" rx="2" ry="2.6" fill="#fff" opacity=".9"/>
         </g></svg>
         <svg class="m-max" viewBox="0 0 160 140"><g class="float"><ellipse cx="80" cy="76" rx="74" ry="19" fill="none" stroke="url(#mRing)" stroke-width="8" transform="rotate(-12 80 76)"/><g>
-          <ellipse cx="80" cy="128" rx="34" ry="5" fill="#000" opacity=".18"/>
-          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mBody)"/>
-          <path d="M80 18c11 0 17 9 19 18 8-6 21-6 27 3 5 9 0 18-6 22 9 3 15 12 12 22-3 11-14 14-22 12 1 10-6 20-17 21-10 1-16-5-19-11-4 7-11 12-20 10-11-2-16-12-14-21-9 1-19-5-20-15-1-11 7-18 15-20-6-5-9-15-3-23 6-9 18-10 26-4 3-9 10-14 22-14z" fill="url(#mShade)"/>
-          <ellipse cx="62" cy="40" rx="14" ry="7" fill="#fff" opacity=".9" transform="rotate(-25 62 40)"/>
-          <path d="M36 63c6-6 16-8 24-6h40c8-2 18 0 24 6" fill="none" stroke="#B9C6FF" stroke-width="6" stroke-linecap="round"/>
-          <rect x="44" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
-          <rect x="84" y="56" width="32" height="25" rx="11" fill="url(#mLens)" stroke="#E8EEFF" stroke-width="4"/>
-          <path d="M76 66h8" stroke="#E8EEFF" stroke-width="4"/>
-          <ellipse cx="62" cy="70" rx="5" ry="6" fill="#2B1B5C"/><ellipse cx="98" cy="70" rx="5" ry="6" fill="#2B1B5C"/>
-          <circle cx="64" cy="68" r="1.8" fill="#fff"/><circle cx="100" cy="68" r="1.8" fill="#fff"/>
-          <path d="M50 61l8-3M90 61l8-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-          <path d="M73 92c4 4 10 4 14 0" fill="none" stroke="#2B1B5C" stroke-width="3" stroke-linecap="round"/>
-        </g><path d="M10 84a74 19 -12 0 0 142 -30" fill="none" stroke="url(#mRing)" stroke-width="8" stroke-linecap="round" transform="rotate(-12 80 76)" opacity="0"/><path d="M14 92 C 40 104, 120 92, 150 62" fill="none" stroke="url(#mRing)" stroke-width="8" stroke-linecap="round"/></g>
-          <path class="spark" d="M24 22 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFD25A"/>
-          <path class="spark" d="M138 108 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFD25A"/>
-          <path class="spark" d="M42 6 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>
+          <ellipse cx="80" cy="134" rx="32" ry="5" fill="#000" opacity=".18"/>
+          <path d="M79.0 18.9Q83.6 12.1 87.4 19.4L89.6 23.6Q93.6 31.2 100.7 28.5L104.6 27.0Q111.4 24.4 111.7 31.7L111.9 35.9Q112.2 43.5 120.8 44.2L125.5 44.5Q133.7 45.2 129.3 52.1L126.7 56.1Q122.1 63.4 128.0 68.2L131.3 70.8Q136.9 75.4 130.8 79.3L127.2 81.5Q120.8 85.6 124.5 93.4L126.5 97.7Q130.1 105.1 121.9 104.7L117.1 104.5Q108.5 104.2 107.3 111.7L106.6 115.8Q105.5 123.0 99.1 119.6L95.4 117.7Q88.6 114.1 83.7 121.2L81.0 125.1Q76.4 131.9 72.6 124.6L70.4 120.4Q66.4 112.8 59.3 115.5L55.4 117.0Q48.6 119.6 48.3 112.3L48.1 108.1Q47.8 100.5 39.2 99.8L34.5 99.5Q26.3 98.8 30.7 91.9L33.3 87.9Q37.9 80.6 32.0 75.8L28.7 73.2Q23.1 68.6 29.2 64.7L32.8 62.5Q39.2 58.4 35.5 50.6L33.5 46.3Q29.9 38.9 38.1 39.3L42.9 39.5Q51.5 39.8 52.7 32.3L53.4 28.2Q54.5 21.0 60.9 24.4L64.6 26.3Q71.4 29.9 76.3 22.8Z" fill="url(#mBody)"/>
+          <path d="M79.0 18.9Q83.6 12.1 87.4 19.4L89.6 23.6Q93.6 31.2 100.7 28.5L104.6 27.0Q111.4 24.4 111.7 31.7L111.9 35.9Q112.2 43.5 120.8 44.2L125.5 44.5Q133.7 45.2 129.3 52.1L126.7 56.1Q122.1 63.4 128.0 68.2L131.3 70.8Q136.9 75.4 130.8 79.3L127.2 81.5Q120.8 85.6 124.5 93.4L126.5 97.7Q130.1 105.1 121.9 104.7L117.1 104.5Q108.5 104.2 107.3 111.7L106.6 115.8Q105.5 123.0 99.1 119.6L95.4 117.7Q88.6 114.1 83.7 121.2L81.0 125.1Q76.4 131.9 72.6 124.6L70.4 120.4Q66.4 112.8 59.3 115.5L55.4 117.0Q48.6 119.6 48.3 112.3L48.1 108.1Q47.8 100.5 39.2 99.8L34.5 99.5Q26.3 98.8 30.7 91.9L33.3 87.9Q37.9 80.6 32.0 75.8L28.7 73.2Q23.1 68.6 29.2 64.7L32.8 62.5Q39.2 58.4 35.5 50.6L33.5 46.3Q29.9 38.9 38.1 39.3L42.9 39.5Q51.5 39.8 52.7 32.3L53.4 28.2Q54.5 21.0 60.9 24.4L64.6 26.3Q71.4 29.9 76.3 22.8Z" fill="url(#mShade)"/>
+          <ellipse cx="60" cy="44" rx="15" ry="7" fill="#fff" opacity=".85" transform="rotate(-28 60 44)"/>
+          <ellipse cx="70" cy="74" rx="6.2" ry="8.6" fill="#1E2A5A"/>
+          <ellipse cx="90" cy="74" rx="6.2" ry="8.6" fill="#1E2A5A"/>
+          <ellipse cx="68.4" cy="70.6" rx="2" ry="2.6" fill="#fff" opacity=".9"/>
+          <ellipse cx="88.4" cy="70.6" rx="2" ry="2.6" fill="#fff" opacity=".9"/>
+        </g><path d="M14 92 C 40 104, 120 92, 150 62" fill="none" stroke="url(#mRing)" stroke-width="8" stroke-linecap="round"/></g>
+          <path class="spark" d="M22 22 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFD25A"/>
+          <path class="spark" d="M140 110 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFD25A"/>
+          <path class="spark" d="M40 6 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#fff"/>
         </svg>
         <img class="m-img m-img--pro" alt="" hidden /><img class="m-img m-img--max" alt="" hidden />
       </div>
