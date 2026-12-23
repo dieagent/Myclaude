@@ -91,6 +91,16 @@
     box.addEventListener('transitionend', function (e) { if (e.propertyName === 'height' && box.classList.contains('is-open')) box.style.height = 'auto'; });
   });
 
+  // Footer: the rest of the comparison links
+  all('.foot-btn').forEach(function (b) {
+    var list = document.getElementById('foot-more');
+    b.addEventListener('click', function () {
+      var open = list.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open);
+      b.firstElementChild.textContent = open ? 'Show less' : 'Show more';
+    });
+  });
+
   // Sections rise in; chat pictures play message by message
   all('.scene, .scene2, .talk, .chat__in').forEach(function (s) { all('.pop', s).forEach(function (p, n) { p.style.setProperty('--n', n); }); });
   if (calm || !('IntersectionObserver' in window)) { all('.art').forEach(function (a) { a.classList.add('play'); }); }

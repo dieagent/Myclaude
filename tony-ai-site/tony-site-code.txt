@@ -1,12 +1,12 @@
 Ton'y Ai website: full source code.
-The 33 pages are generated: put these files in the same folders, add the assets folder, and run python3 build/build.py.
+The 51 pages are generated: put these files in the same folders, add the assets folder, and run python3 build/build.py.
 
 
 ===== FILE: README.md =====
 
 # Ton'y Ai website
 
-33 pages for Ton'y Ai, the AI ads agent for Telegram. The finished site is plain HTML, CSS and JavaScript with no libraries.
+51 pages for Ton'y Ai, the AI ads agent for Telegram. The finished site is plain HTML, CSS and JavaScript with no libraries.
 All copy comes from `TONY-AI-INFO.md`. The chats are examples.
 
 ## Pages
@@ -17,7 +17,7 @@ All copy comes from `TONY-AI-INFO.md`. The chats are examples.
 | `product.html` | How Ton'y works |
 | `solutions.html`, `solutions/` | All solutions, plus channel owners, founders, traders, agencies, community managers, beginners |
 | `features.html`, `features/` | Feature catalogue with search, plus one page for each of the 12 features |
-| `compare.html` | Ton'y or on your own |
+| `compare.html`, `compare/` | Comparison hub, plus 18 pages: Ton'y vs ChatGPT, Claude, Gemini and so on |
 | `pricing.html` | Credits, TON, coming soon |
 | `guides.html`, `guides/` | All guides, plus six articles |
 | `privacy.html` | Privacy on this website only (not the app) |
@@ -30,10 +30,11 @@ The header, footer and shared sections are written once. Edit the files in `buil
 | File | What it holds |
 |---|---|
 | `build/content.py` | Text of the solutions, features and guides |
+| `build/compare.py` | Text, tables and prices of the comparison pages |
 | `build/build.py` | Page layouts, and the text of the other pages |
-| `build/lib.py` | Header, footer, shared sections, `SITE` address |
+| `build/lib.py` | Header, footer, shared sections, `SITE` address, `LIVE` switch |
 | `build/home.html` | Home page content |
-| `css/style.css`, `css/pages.css` | Styles. Brand colours are the variables at the top of `style.css` |
+| `css/style.css`, `css/pages.css` | Styles. Brand colours are at the top of `style.css` |
 | `js/main.js` | Menu, tabs, search, filters, sliders, FAQ, motion |
 | `assets/` | Logo, artwork (editable SVG in `assets/source/`), fonts with their licences |
 | `tony-site-code.txt` | All source code in one text file |
@@ -41,11 +42,18 @@ The header, footer and shared sections are written once. Edit the files in `buil
 ## Put it online
 
 1. Set `SITE` in `build/lib.py` to the address, for example `https://example.com`, and run the build. This adds full share-image addresses, canonical links, `sitemap.xml` and `robots.txt`.
-2. Upload the folder to any static host, with `index.html` at the root of the domain. `build/`, `assets/source/` and the `.txt` do not need to go online.
+2. Upload the folder to a static host, with `index.html` at the root of the domain. With `SITE` set, addresses have no `.html` (`/compare/tony-vs-chatgpt`), so the host must support that. `vercel.json` turns it on for Vercel. `build/`, `assets/source/` and the `.txt` do not need to go online.
 
 ## Update at launch
 
-Search `build/` for `coming soon`, `launching soon`, `in beta`, `In beta`, `in testing` and `December`, change the text, and run the build.
+1. Set `LIVE = True` in `build/lib.py`. The comparison pages change from "Get early access" and "at launch" to "Open Ton'y in Telegram" and the live wording.
+2. Search `build/` for `coming soon`, `launching soon`, `in beta`, `In beta`, `in testing` and `December`, change the text, and run the build.
+
+## Comparison pages
+
+- Facts were checked on 24 December 2026. Check them again every 3 months in `build/compare.py`, and change the `CHECKED` date only after a real check.
+- Each page opens the bot with its own tag, for example `https://t.me/TonyadAi?start=cmp_chatgpt`. Test one in Telegram: the bot must still answer, and record the tag if you want to count visits.
+- No logos of other companies. Names in plain text only.
 
 ## Still needed from the team
 
@@ -53,10 +61,19 @@ Search `build/` for `coming soon`, `launching soon`, `in beta`, `In beta`, `in t
 - Prices of the monthly plans, when they open
 
 
+===== FILE: vercel.json =====
+
+{
+  "cleanUrls": true,
+  "trailingSlash": false
+}
+
+
 ===== FILE: build/build.py =====
 
 """Builds every page of the Ton'y Ai website. Run: python3 build/build.py"""
 import re
+import compare
 import content
 from lib import *
 import lib
@@ -201,22 +218,79 @@ for f in F:
     page(f"features/{f['slug']}.html", f"{f['name']}: {f['benefit'][0].lower() + f['benefit'][1:]} | Ton'y Ai", re.sub(r"\s+", " ", f["text"]), main)
 
 # ---------- compare ----------
-own = f'<span class="app app_own" aria-hidden="true">{I("sliders")}</span>'
-ok, no, part = (f'<span class="mk mk_{c}">{I(i)}<span class="sr">{w}</span></span>' for c, i, w in (("ok", "check", "Yes"), ("no", "close", "No"), ("part", "minus", "Partly")))
-rows = [("Works inside a Telegram chat", "", ok, no), ("Suggests who to target", "Countries, languages, topics, channels, keywords", ok, no), ("Reads your public channel first", "To understand the topic", ok, no), ("Writes several ad texts", "Options in one conversation", ok, no),
-        ("Prepares one card with the whole campaign", "Ad, targeting, budget and days", ok, no), ("You approve before a launch", "", ok, ok), ("Sends a daily briefing", "At the time you choose", ok, no), ("Makes a report for you to export", "Ready for a client or team", ok, no), ("Full manual control of every setting", "You can ask Ton'y for changes", part, ok), ("No cost for an assistant", "Ton'y uses credits", no, ok)]
-main = light_hero("Ton'y vs on your own:<br>two ways to run Telegram Ads", "Running Telegram Ads yourself means choosing targeting, writing copy, setting a budget and reading reports. Ton'y brings that work into one conversation.",
-                  crumbs(("Ton'y vs on your own", "")), f'<div class="versus-logos">{APP}<b>vs</b>{own}</div>', note="No new app. No ads experience needed.")
-main += f'''<section class="section"><div class="container rise"><div class="vs2"><article class="vs2__us">{APP}<h2 class="sr">Ton'y</h2><p>Ton'y is an AI ads agent that works inside Telegram. You chat with it like a person. It learns about your channel, suggests who to target, writes the ad and prepares the campaign.</p><p>Everything lands on one card. Nothing launches until you approve it.</p><p><b>Choose Ton'y when you want help with the plan and the words, and one place to follow the results.</b></p><ul><li>{I("chat")}In your messenger</li><li>{I("shield")}You approve</li><li>{I("users")}Human support</li></ul></article>
-<b class="vs2__vs">vs</b><article>{own}<h2 class="sr">On your own</h2><p>You plan everything by hand. You decide on the countries, topics and channels, write the ad text, prepare the image, set the budget and read the reports.</p><p>It gives you direct control over every detail. It also takes knowledge and attention, for every new campaign.</p><p><b>Choose this way when you know Telegram Ads well and enjoy doing each step yourself.</b></p><ul><li>Direct control</li><li>Your own time</li><li>Every step by hand</li></ul></article></div></div></section>'''
-main += sec(head("", "Side by side", "What Ton'y does for you, and what stays with you when you work alone.") + f'<table class="cmp"><thead><tr><th scope="col">Feature</th><th scope="col">{APP}<span class="sr">Ton\'y</span></th><th scope="col">{own}<span class="sr">On your own</span></th></tr></thead><tbody>'
-            + "".join(f'<tr><th scope="row">{a}{f"<small>{b}</small>" if b else ""}</th><td>{x}</td><td>{y}</td></tr>' for a, b, x, y in rows) + "</tbody></table>")
-main += sec(head("", "What each way costs") + f'''<div class="snap"><div>{APP}<h3>Ton'y</h3><p class="snap__p"><span>Starter 299 Stars</span><span>Growth 999 Stars</span><span>Scale 2,499 Stars</span></p><ul><li>Credits pay for messages, from 1 credit each.</li><li>If Ton'y cannot answer, that message is not charged.</li><li>Your ad budget is separate: 1 TON in, 1 TON of ad budget.</li></ul></div>
-<div>{own}<h3>On your own</h3><p class="snap__p"><span>Your time</span><span>Your ad budget</span></p><ul><li>No credits for an assistant.</li><li>You pay with the hours you spend on planning and reports.</li><li>You still need a budget for the ads.</li></ul></div></div>
-<div class="choose"><article><h3>Choose Ton'y when you...</h3><ul><li>Already spend your day in Telegram.</li><li>Want suggestions and a second opinion.</li><li>Need several ad texts to choose from.</li><li>Prefer one message a day over checking reports.</li></ul></article><article><h3>Go on your own when you...</h3><ul><li>Know Telegram Ads well already.</li><li>Want to set every detail by hand.</li><li>Have the time for each step.</li><li>Do not need help with the text.</li></ul></article></div>''')
-main += faq([("What is the main difference?", "On your own, you do every step. With Ton'y, you talk it through, check one card and approve it."), ("Do I give up control with Ton'y?", "No. You can change anything on the card, and nothing launches until you approve it."), Q.Q_XP, Q.Q_FREE])
-main += cta_star("Try the easier way<br>in Telegram", "Your ads, on autopilot.")
-page("compare.html", "Ton'y vs running Telegram Ads on your own | Ton'y Ai", "A fair comparison: planning Telegram Ads by yourself or with Ton'y, the AI ads agent. Features, costs and when to choose each.", main, light=True)
+C = compare.P
+WAIT = "" if lib.LIVE else "Live campaigns open at launch, planned for <span class=nw>25-28 December</span> 2026."
+
+
+def go(tag, cls="button_primary"):
+    """Each page has its own link, so the bot can count where people come from."""
+    return btn("Open Ton'y in Telegram" if lib.LIVE else "Get early access", cls, f"{BOT}?start=cmp_{tag.replace('-', '_')}")
+
+
+def tile(name):
+    size = " app_name_s" if len(name) > 12 else " app_name_m" if len(name) > 8 else ""
+    return f'<span class="app app_name{size}" aria-hidden="true">{name}</span>'
+
+
+def cmp_card(slug, tag="h3"):
+    c = C[slug]
+    return (f'<article class="pairs__card"><div class="pairs__pic" aria-hidden="true">{APP}<i>vs</i>{tile(c["name"])}</div><{tag}><a class="cover" href="@/compare/tony-vs-{slug}.html">Ton\'y vs {c.get("link", c["name"])}</a></{tag}>'
+            f'<p>{c["card"]}</p><span class="chip" aria-hidden="true">Compare</span></article>')
+
+
+def cell(v):
+    icon = {"+": "check", "-": "close", "~": "minus"}.get(v[0])
+    if not icon:
+        return v
+    return f'<span class="mk{" mk_ok" if v[0] == "+" else ""}" aria-hidden="true">{I(icon)}</span>{v[1:]}'
+
+
+def table(col, rows, first="Feature"):
+    """Real table. The roles keep it a table for screen readers when phones show it as cards."""
+    return (f'<table class="cmp2" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{first}</th><th role="columnheader" scope="col">{APP}Ton\'y</th><th role="columnheader" scope="col">{col}</th></tr></thead><tbody role="rowgroup">'
+            + "".join(f'<tr role="row"><th role="rowheader" scope="row">{a}</th><td role="cell" data-l="Ton\'y"><div>{cell(live(x))}</div></td><td role="cell" data-l="{col}"><div>{cell(live(y))}</div></td></tr>' for a, x, y in rows) + "</tbody></table>")
+
+
+END = {"chatgpt": "Flexible copy for any channel. The campaign is set up by you, or through a connector.", "claude": "Careful copy in the style you asked for, ready to move into your ads tool.", "gemini": "A wide view of your options before you pick one platform.",
+       "mira": "Ideas, texts and answers in the chats where you already are.", "telegram-ads-manager": "A campaign where you chose every setting yourself.", "telegram-ads-agency": "A campaign made and managed by experienced people.",
+       "grok": "Ideas and angles, which you turn into an ad.", "jasper": "One brand voice across many formats.", "copilot": "Your numbers explained, next to your other office files.", "perplexity": "A researched answer with sources you can open.",
+       "deepseek": "A tool that is fully yours, and yours to maintain.", "higgsfield": "Product shots and videos for your social platforms.", "zapier": "Apps that pass information to each other.", "openclaw": "One flexible agent for many tasks, under your control.",
+       "poke": "The launch in your calendar, with reminders around it.", "lindy": "Enquiries, meetings and CRM records in one flow.", "viktor": "One shared assistant that many departments can use.", "folk": "Bookings and flight updates in your messages."}
+li = lambda items: "".join(f"<li>{live(x)}</li>" for x in items)
+checked = f'<p class="cmp-note">Checked {compare.CHECKED}. Products change, so see their website.</p>'
+
+for slug in compare.ORDER:
+    c = C[slug]
+    name, col, other = c["name"], c.get("col", c["name"]), c.get("other", c["name"])
+    label = f"Ton'y vs {c.get('link', name)}"
+    main = light_hero(c["h1"], live(c["short"]), crumbs(("Compare", "compare.html"), (label, "")), f'<div class="versus-logos">{APP}<b>vs</b>{tile(name)}</div>', go(slug), WAIT).replace('"hero3"', '"hero3 hero3_wide"')
+    main += (f'\n<section class="section"><div class="container rise">{head("", "The same task", f"“{c['task']}”")}<div class="vs2 vs2_task"><article class="vs2__us"><h3>{APP}Ton\'y</h3><ol>{li(c["us"])}</ol>{chat(c["chat"])}<ul>' + "".join(f"<li>{I('check')}{x}</li>" for x in c["us_tags"])
+             + f'</ul></article><b class="vs2__vs" aria-hidden="true">vs</b><article><h3>{col}</h3><ol>{li(c["them"])}</ol><div class="vs2__end"><b>What you end up with</b><p>{END[slug]}</p></div><ul>{li(c["them_tags"])}</ul></article></div><p class="cmp-note">Illustrative example. The chat shows how a conversation can look.</p>'
+             + (f'<div class="cmp-tip"><h3>{c["note"][0]}</h3><p>{c["note"][1]}</p></div>' if "note" in c else "") + "</div></section>")
+    main += sec(head("", "Side by side") + table(col, c["rows"]) + checked)
+    snap = ""
+    if "price" in c:
+        pills, notes = c["price"]
+        snap = (f'<div class="snap snap_text"><div><h3>Ton\'y</h3><p class="snap__p">{"".join(f"<span>{x}</span>" for x in compare.STARS)}</p><ul><li>Credits pay for messages: 1, 3 or 8 credits each.</li><li>The ad budget is separate and paid in TON.</li></ul></div>'
+                f'<div><h3>{col}</h3><p class="snap__p">{"".join(f"<span>{x}</span>" for x in pills)}</p><ul>{li(notes)}</ul></div></div>')
+        main += sec(head("", "Pricing snapshot") + snap + checked)
+    main += sec(head("", "Which one should you choose?") + f'<div class="choose"><article><h3>Choose Ton\'y if you...</h3><ul>{li(c["pick"])}</ul></article><article><h3>Choose {other} if you...</h3><ul>{li(c["pick_them"])}</ul></article></div>')
+    main += faq(c["faq"], "Questions", True)
+    main += sec(head("", "Related comparisons", left=True) + '<div class="pairs pairs_grey">' + "".join(map(cmp_card, c["related"])) + "</div>")
+    main += cta_star("Tell Ton'y what<br>you want to promote", WAIT, go(slug))
+    main += f'<aside class="container cmp-foot"><p>Checked on {compare.CHECKED}. Product names belong to their owners. Ton\'y Ai is not affiliated with or endorsed by them. Something out of date? Tell us at <a href="https://t.me/TelesAds">@TelesAds</a>.</p></aside>'
+    page(f"compare/tony-vs-{slug}.html", c["title"], live(c["meta"]), main, light=True, image=f"og-tony-vs-{slug}.jpg")
+
+main = light_hero("How Ton'y compares", "Most AI assistants can talk about advertising. Ton'y was built to do it, on one platform: Telegram. These pages show where Ton'y is the better pick, and where it isn't.",
+                  crumbs(("Compare", "")), button=go("hub"), note=WAIT).replace('"hero3"', '"hero3 hero3_wide"')
+for n, (title, text, slugs) in enumerate(compare.GROUPS):
+    main += sec(head("", title, text) + f'<div class="pairs{"" if n % 2 else " pairs_grey"}">' + "".join(map(cmp_card, slugs)) + "</div>", "section_grey pairs-sec" if n % 2 else "pairs-sec")
+main += sec(head("", "The short version", "Several assistants can manage Telegram Ads through connectors. This is what changes when the job is built in.") + table("A general assistant", [
+    ("Getting started", "Open @TonyadAi", "Find a connector, install it, sign in, get an ads account or API token"), ("Ad budget", "Add TON inside the app", "Fund your own ads account"),
+    ("What you say", "“Promote my channel”", "You need to know what to ask for"), ("Where you work", "Stay in Telegram", "Work in another app")], "Step") + checked)
+main += cta_star("Already know what<br>you want to promote?", "Tell Ton'y in one message.", go("hub"))
+main += f'<aside class="container cmp-foot"><p>Checked on {compare.CHECKED}. Product names belong to their owners. Ton\'y Ai is not affiliated with or endorsed by them. Something out of date? Tell us at <a href="https://t.me/TelesAds">@TelesAds</a>.</p></aside>'
+page("compare.html", "Compare Ton'y Ai with ChatGPT, Claude, Gemini and more", "See how Ton'y Ai compares with general AI assistants, ad tools and agencies for running Telegram Ads. Fair tables, checked in December 2026.", main, light=True, image="og-compare.jpg")
 
 # ---------- pricing ----------
 grab = lambda a, b: home[home.index(a):home.index(b, home.index(a))]
@@ -277,7 +351,8 @@ page("404.html", "Page not found | Ton'y Ai", "This page does not exist.",
      f'<section class="section star-cta lost"><img class="blur-star" src="@/assets/img/star-blur.webp" alt="" width="700" height="700"><div class="container">{APP}<h1>Page not found</h1><div class="btns">{btn("Home", "button_light", "@/index.html", "")}{btn()}</div></div></section>', light=True, prefix="/")
 
 if SITE:
-    urls = "".join(f"<url><loc>{SITE}/{'' if u == 'index.html' else u}</loc></url>" for u in written if u != "404.html")
+    day = lambda u: "2026-12-24" if u.startswith("compare") else "2026-12-23"  # change only when the page really changed
+    urls = "".join(f"<url><loc>{SITE}/{clean(u)}</loc><lastmod>{day(u)}</lastmod></url>" for u in written if u != "404.html")
     open(ROOT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(ROOT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 print(len(written), "pages")
@@ -288,10 +363,13 @@ print(len(written), "pages")
 """Shared parts of the Ton'y Ai website: header, footer and every reusable section."""
 import html, json, os, re
 
+import compare
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BOT = "https://t.me/TonyadAi"
 SITE = ""  # The final address, e.g. "https://example.com". When set, canonical links and sitemap.xml are added.
+LIVE = False  # Set to True when live campaign launch is open. Changes the button and the wording of the comparison pages.
 
 ICONS = json.load(open(HERE + "/icons.json"))
 LOGO = open(HERE + "/logo.svg").read()
@@ -299,6 +377,11 @@ LOGO = open(HERE + "/logo.svg").read()
 SOLUTIONS = []  # filled by content.py: (slug, icon, name, short, ...)
 FEATURES = []
 GUIDES = []
+
+
+def live(s):
+    """{before launch||after launch} in copy."""
+    return re.sub(r"\{([^{}]*?)\|\|([^{}]*?)\}", lambda m: m.group(2 if LIVE else 1), s)
 
 
 def I(name, cls=""):
@@ -385,14 +468,17 @@ def cta_star(title, text="", button=None):
             + (f"<p>{text}</p>" if text else "") + f"{button or btn()}</div></section>")
 
 
-def faq(items):
+def faq(items, title="FAQ", opened=False):
+    """opened=True shows the answers from the start; they can still be folded."""
     page_faq.extend(items)
-    return ('\n<section class="section section_faq" id="faq"><div class="container rise"><h2 class="left">FAQ</h2><div class="faq">' + "".join(
-        f'<div class="faq__item"><h3><button aria-expanded="false" aria-controls="a{i}">{q}{I("plus")}</button></h3><div class="faq__a" id="a{i}"><p>{a}</p></div></div>'
+    state, cls = ("true", " is-open") if opened else ("false", "")
+    return ('\n<section class="section section_faq" id="faq"><div class="container rise"><h2 class="left">' + title + '</h2><div class="faq">' + "".join(
+        f'<div class="faq__item"><h3><button aria-expanded="{state}" aria-controls="a{i}">{q}{I("plus")}</button></h3><div class="faq__a{cls}" id="a{i}"><p>{a}</p></div></div>'
         for i, (q, a) in enumerate(items)) + "</div></div></section>")
 
 
 page_faq = []
+page_crumbs = []
 
 
 def guide_card(g, tag="h3"):
@@ -423,6 +509,7 @@ def others(current=""):
 
 
 def crumbs(*items):
+    page_crumbs[:] = [("Home", "index.html"), *items]
     li = f'<li><a href="@/index.html">{I("star")}Home</a></li>' + "".join(
         f'<li><a href="@/{u}">{n}</a></li>' if u else f'<li aria-current="page">{n}</li>' for n, u in items)
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{li}</ol></nav>'
@@ -433,29 +520,35 @@ def nav():
     sol = "".join(f'<li><a href="@/solutions/{s["slug"]}.html">{s["name"]}</a></li>' for s in SOLUTIONS)
     fea = "".join(f'<li><a href="@/features/{f["slug"]}.html">{f["name"]}</a></li>' for f in FEATURES)
     drop = lambda name, inner, wide="": f'<li class="has-panel"><button class="site-nav__top" aria-expanded="false">{name}{I("chev")}</button><div class="panel{wide}"><ul>{inner}</ul></div></li>'
-    return ("<ul>" + drop("Product", '<li><a href="@/product.html">How Ton\'y works</a></li><li><a href="@/compare.html">Ton\'y vs on your own</a></li>')
+    return ("<ul>" + drop("Product", '<li><a href="@/product.html">How Ton\'y works</a></li><li><a href="@/compare.html">Compare</a></li>')
             + drop("Solutions", sol + '<li><a class="more" href="@/solutions.html">All solutions</a></li>')
             + drop("Features", fea + '<li><a class="more" href="@/features.html">All features</a></li>', " panel_wide")
             + '<li><a class="site-nav__top" href="@/pricing.html">Pricing</a></li><li><a class="site-nav__top" href="@/guides.html">Guides</a></li></ul>')
 
 
 def footer():
-    ul = lambda items: "<ul>" + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in items) + "</ul>"
+    ul = lambda items, cls="": f"<ul{cls}>" + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in items) + "</ul>"
     sol = [(s["name"], f'@/solutions/{s["slug"]}.html') for s in SOLUTIONS]
     fea = [(f["name"], f'@/features/{f["slug"]}.html') for f in FEATURES[:8]] + [("Show all", "@/features.html")]
+    com = [(f"Ton'y vs {compare.P[c].get('link', compare.P[c]['name'])}", f"@/compare/tony-vs-{c}.html") for c in compare.ORDER]
     return f'''<footer class="site-footer"><div class="container"><div class="site-footer__main">
 <div class="site-footer__brand"><a class="logo" href="@/index.html" aria-label="Ton'y Ai home">{LOGO.replace("eyes-h", "eyes-f").replace(" mark_live", "")}<span>Ton'y</span></a><p class="made">Made by <a href="https://telesads.org">Teles Ads</a></p><div class="social"><a href="{BOT}" aria-label="Open the Ton'y bot">{I("chat")}</a><a href="https://t.me/AiTeles">{I("tg")}Telegram channel</a></div></div>
 <nav class="site-footer__nav" aria-label="Footer">
-<div><h2>Product</h2>{ul([("How Ton'y works", "@/product.html"), ("Ton'y vs on your own", "@/compare.html"), ("Pricing", "@/pricing.html"), ("Guides", "@/guides.html")])}<h2>Teles Ads</h2>{ul([("telesads.org", "https://telesads.org"), ("@TelesAds", "https://t.me/TelesAds"), ("@AiTeles", "https://t.me/AiTeles")])}</div>
-<div><h2>Solutions</h2>{ul(sol)}<h2>Support</h2>{ul([("@Irugy", "https://t.me/Irugy"), ("@Teiead", "https://t.me/Teiead")])}</div>
+<div><h2>Product</h2>{ul([("How Ton'y works", "@/product.html"), ("Pricing", "@/pricing.html"), ("Guides", "@/guides.html")])}<h2><a href="@/compare.html">Compare</a></h2>{ul(com[:8])}{ul(com[8:], ' class="foot-more" id="foot-more"')}<button class="foot-btn" aria-expanded="false" aria-controls="foot-more"><span>Show more</span>{I("arrow")}</button></div>
+<div><h2>Solutions</h2>{ul(sol)}<h2>Support</h2>{ul([("@Irugy", "https://t.me/Irugy"), ("@Teiead", "https://t.me/Teiead")])}<h2>Teles Ads</h2>{ul([("telesads.org", "https://telesads.org"), ("@TelesAds", "https://t.me/TelesAds"), ("@AiTeles", "https://t.me/AiTeles")])}</div>
 <div><h2>Features</h2>{ul(fea)}</div></nav></div>
 <p class="site-footer__copy"><a href="@/privacy.html">Privacy</a><span>© 2026 Teles Ads. Founded by Shah Tosif. Ton'y is in beta.</span></p></div></footer>'''
+
+
+def clean(path):
+    """compare/x.html becomes compare/x, index.html becomes the root."""
+    return "" if path == "index.html" else re.sub(r"\.html$", "", path)
 
 
 written = []
 
 
-def page(path, title, desc, main, light=False, prefix=None):
+def page(path, title, desc, main, light=False, prefix=None, image="og.png"):
     p = prefix if prefix is not None else "../" * path.count("/")
     esc = lambda s: html.escape(s, quote=True).replace("&#x27;", "'")
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ton'y Ai", "applicationCategory": "BusinessApplication", "operatingSystem": "Telegram", "url": BOT, "inLanguage": ["en", "hi"],
@@ -463,6 +556,10 @@ def page(path, title, desc, main, light=False, prefix=None):
     if page_faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in page_faq]})
     page_faq.clear()
+    if page_crumbs:
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": re.sub("<[^>]+>", "", name), **({"item": f"{SITE}/{clean(u or path)}"} if SITE else {})} for n, (name, u) in enumerate(page_crumbs, 1)]})
+        page_crumbs.clear()
     body = f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header{" is-dark" if light else ""}" id="top"><div class="container site-header__bar"><a class="logo" href="@/index.html" aria-label="Ton'y Ai home">{LOGO}<span>Ton'y</span></a>
 <nav class="site-nav" id="site-nav" aria-label="Main">{nav()}</nav>
@@ -471,8 +568,8 @@ def page(path, title, desc, main, light=False, prefix=None):
 {footer()}'''
     used = sorted(set(re.findall(r"#i-(\w+)", body)))
     sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(ICONS[u] for u in used) + "</svg>"
-    og = (SITE or p.rstrip("/") or ".") + "/assets/img/og.png"
-    url = f"{SITE}/{'' if path == 'index.html' else path}"
+    og = (SITE or p.rstrip("/") or ".") + f"/assets/img/{image}"
+    url = f"{SITE}/{clean(path)}"
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -504,6 +601,8 @@ def page(path, title, desc, main, light=False, prefix=None):
 </html>
 '''
     out = out.replace('"@/', f'"{p}').replace("’", "'")
+    if SITE:  # links without .html, the same as the canonical addresses
+        out = re.sub(r'href="((?:\.\./)*|/)([\w/-]+)\.html(#[^"]*)?"', lambda m: f'href="{(m[1] or "") + ("" if m[2] == "index" else m[2]) or "./"}{m[3] or ""}"', out)
     f = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w").write(out)
@@ -844,6 +943,296 @@ lib.GUIDES[:] = [
    ("h2", "Let the numbers come to you"), ("p", "Set a " + A("features/daily-briefing.html", "daily briefing") + " and get a summary at the time you choose. Need to show someone else? Export a " + A("features/reports.html", "report") + ".")],
   faq=[("What is a good number of clicks?", "It depends on your ad, audience and goal. Compare your campaigns with each other instead of with a promise."), ("Can I share the results?", "Yes. Ton'y creates campaign reports you can export."), Q_LIVE, Q_HELP]),
 ]
+
+
+===== FILE: build/compare.py =====
+
+"""Copy of the comparison pages. Source: tony-compare-pages.md (facts checked 24 December 2026).
+Text in {now||live} shows the first part until LIVE in lib.py is True, then the second part.
+Table values: "+" adds a check, "~" a dash, "-" a cross in front of the text."""
+
+CHECKED = "24 December 2026"
+STARS = ["Starter 299 Stars", "Growth 999 Stars", "Scale 2,499 Stars"]
+GROUPS = [("General assistants", "Good at almost everything. See when a specialist is the better pick.", ["chatgpt", "claude", "gemini", "grok", "copilot", "perplexity", "deepseek"]),
+          ("AI agents and automation", "They act for you too, each on a different kind of work.", ["mira", "zapier", "openclaw", "poke", "lindy", "viktor", "folk"]),
+          ("Ways to advertise", "Other ways to get your ad made, or in front of people.", ["telegram-ads-manager", "telegram-ads-agency", "jasper", "higgsfield"])]
+# Footer order. The first 8 show at once, the rest after "Show more".
+ORDER = ["chatgpt", "claude", "gemini", "mira", "telegram-ads-manager", "telegram-ads-agency", "grok", "jasper", "copilot", "perplexity", "deepseek", "higgsfield", "zapier", "openclaw", "poke", "lindy", "viktor", "folk"]
+
+P = {}
+
+
+def add(slug, **k):
+    P[slug] = dict(slug=slug, **k)
+
+
+add("chatgpt", name="ChatGPT", card="The all-round assistant, next to an agent made for one job.",
+    title="Ton'y vs ChatGPT: which is better for Telegram Ads?", meta="ChatGPT is a great all-round assistant. Ton'y is built for Telegram Ads. Compare setup, keywords, budgets and approval.",
+    h1="Ton'y vs ChatGPT<br>for Telegram Ads",
+    short="ChatGPT is the better all-rounder for writing, research and everyday questions. Ton'y is the better pick when the job is a Telegram ad, because the audience, budget and approval are already part of the chat.",
+    rows=[("Built for", "Telegram Ads", "Almost anything"), ("Telegram Ads", "+Built in", "~Through a third-party connector"), ("Setup", "Open the bot", "Add a connector on the web and link an ads account. Access depends on your plan"),
+          ("Ad length", "+Written for Telegram's 160 characters", "~You state the limit in your prompt"), ("Before money is spent", "+Approval card, every time", "~Depends on the connector"), ("Outside advertising", "~Limited", "+Very strong")],
+    task="Promote my forex channel in India",
+    us=["Send that sentence and discuss the plan.", "Get one card with the ad, countries, days and budget.", "Tap Approve."],
+    them=["Ask for ad copy and check the length.", "Choose the keywords.", "Set up the campaign yourself, or through a connector."],
+    chat=["me:Promote my forex channel in India", "bot:Here is one card to check:|[pen] Ad  [globe] India|[calendar] Days  [gem] Budget", "buttons:[check] Approve|Change"],
+    us_tags=["Audience, budget and approval in one chat"], them_tags=["Writing", "Research", "Everyday questions"],
+    pick=["Want a Telegram campaign without setting up tools"], pick_them=["Need one assistant for many different tasks", "Run ads on several platforms"],
+    faq=[("Can ChatGPT run Telegram Ads?", "Yes, with a third-party connector and an ads account. Without one, it can write and plan, but it can't launch."), ("Can I use both?", "Yes. You can plan a brand in ChatGPT and run the Telegram campaign in Ton'y."), ("Does Ton'y need my ChatGPT account?", "No. You only need Telegram.")],
+    related=["claude", "gemini", "telegram-ads-manager"])
+
+add("claude", name="Claude", card="Careful writing and code, or an ad plan with approval built in.",
+    title="Ton'y vs Claude: Telegram Ads compared", meta="Claude is strong at writing, coding and long documents. Ton'y {plans||runs} Telegram Ads from a chat. See which fits your job.",
+    h1="Ton'y vs Claude<br>for Telegram Ads",
+    short="Claude is excellent for careful writing, code and long documents, and it can reach Telegram Ads through a custom connector. Ton'y needs no connector: the ad account, the approval step and the report are part of the product.",
+    rows=[("Built for", "Telegram Ads", "Writing, coding, analysis"), ("Telegram Ads", "+Built in", "~Through a custom connector"), ("Connector limit", "None needed", "The free plan allows one custom connector"), ("Works inside Telegram", "+Yes", "Separate app or website"),
+          ("Channel research", "+Paste a public channel link", "You provide the information, or connect a tool"), ("Long documents and code", "~Not its job", "+Very strong")],
+    task="Write three ads for my signals bot",
+    us=["Get three versions made for Telegram's limit.", "See a suggested audience and budget next to them.", "Approve the one you like."],
+    them=["Ask for three ads and get thoughtful copy in any style.", "Pick the one you like.", "Move it into your ads tool."],
+    chat=["me:Write three ads for my signals bot", "bot:Three versions, all within the limit:|**A.** **B.** **C.**|[target] An audience and [gem] a budget are ready to check too.", "buttons:Show A|Show B|Show C"],
+    us_tags=["Three versions", "Audience", "Budget"], them_tags=["Writing", "Code", "Long documents"],
+    pick=["Want to go from idea to campaign in one place"], pick_them=["Mostly do long writing, analysis or software", "Like building your own setup"],
+    faq=[("Can Claude launch Telegram Ads?", "Yes, with a third-party connector and access to an ads account."), ("Which one writes better ads?", "Claude is a very strong writer. Ton'y writes for one format and connects the ad to keywords, audience and budget."), ("Do I need technical skills for Ton'y?", "No. You write or speak normally.")],
+    related=["chatgpt", "openclaw", "jasper"])
+
+add("gemini", name="Gemini", card="Google's assistant, or the one that lives where your readers are.",
+    title="Ton'y vs Gemini: Telegram Ads or Google's assistant?", meta="Gemini fits people who live in Google's apps. Ton'y fits people who grow on Telegram. A simple comparison.",
+    h1="Ton'y vs Gemini<br>for Telegram Ads",
+    short="Gemini is the natural choice if your work lives in Google's products. If your customers are on Telegram, Ton'y is closer to the job: it works there and plans ads for it.",
+    rows=[("Home base", "Telegram", "Google's apps and services"), ("Built for", "Telegram Ads", "General help, text, images, audio and video"), ("Telegram Ads", "+Built in", "~Needs an outside tool. Support for custom connectors varies by product"),
+          ("Audience ideas", "Telegram countries, languages, interests, search words", "General marketing advice"), ("Before money is spent", "+Approval card", "~Depends on the tool")],
+    task="Where should I spend a small ad budget?",
+    us=["Say what you want to promote.", "Get a Telegram plan with an exact TON amount, countries and days.", "Check it and approve."],
+    them=["Ask the question.", "Get a broad answer across many platforms.", "Choose a platform and set up the ads there."],
+    chat=["me:I have a small budget. Where do I start?", "bot:With one Telegram campaign:|[gem] An exact TON amount|[globe] Countries  [calendar] Days", "me:Show me the card"],
+    us_tags=["Voice messages work too"], them_tags=["Google's apps", "Images and video"],
+    pick=["Want to grow on Telegram"], pick_them=["Want help across Google's apps", "Need images and video in one assistant"],
+    faq=[("Does Ton'y run Google Ads?", "No. Ton'y is for Telegram Ads only."), ("Should I use Google Ads or Telegram Ads?", "It depends on where your customers are. Telegram Ads fit channels, bots and communities well."), ("Can Ton'y work with my voice?", "Yes. You can send a voice message instead of typing.")],
+    related=["chatgpt", "copilot", "telegram-ads-manager"])
+
+add("mira", name="Mira", card="Two agents in Telegram: one for your chats, one for your ads.",
+    title="Ton'y vs Mira: two AI agents in Telegram compared", meta="Mira is a general AI agent for Telegram chats. Ton'y is an AI agent for Telegram Ads. See which one you need.",
+    h1="Ton'y vs Mira",
+    short="Both live inside Telegram, but they do different jobs. Mira is a general agent for personal and group chats. Ton'y is a specialist that plans {Telegram ad campaigns, and runs them from launch||and runs Telegram ad campaigns}.",
+    rows=[("Built for", "Telegram Ads", "Everyday help in Telegram"), ("Works in Telegram", "+Yes", "+Yes"), ("Group chats", "~Not the focus", "+Yes, with memory across personal and group chats"), ("Ad campaigns", "+Copy, keywords, audience, budget, approval, report", "~Not its main focus"), ("Ad budget in TON", "+Yes", "~Not its main focus")],
+    task="Help me grow my channel",
+    us=["Say which channel you want to grow.", "Get a paid campaign plan with a budget.", "Read a report on what it brought."],
+    them=["Ask for ideas, or for help with a post.", "Get answers in your personal or group chat.", "Keep running the channel yourself."],
+    chat=["me:Help me grow my channel", "bot:Let us plan a campaign for it.|[target] Who should see it?|[gem] What budget feels right?", "me:People who like travel. Start small"],
+    us_tags=["Paid campaigns", "Budget in TON"], them_tags=["Personal chats", "Group chats", "Memory"],
+    pick=["Want to advertise a channel, bot or group"], pick_them=["Want a general assistant in your chats or groups"],
+    faq=[("Is Ton'y a copy of Mira?", "No. They share a home, Telegram, and do different work."), ("Can I use both?", "Yes. They are separate bots."), ("Does Ton'y work in groups?", "Ton'y is made for a private chat, because it handles your budget.")],
+    related=["poke", "folk", "telegram-ads-manager"])
+
+add("telegram-ads-manager", name="Telegram Ads Manager", col="Telegram's ad platform", other="the ad platform", card="Every setting in your hands, or the preparation done for you.",
+    title="Ton'y vs Telegram Ads Manager: the easier way to advertise", meta="Run Telegram Ads yourself or let Ton'y prepare them. Compare control, setup, keywords, budgets and reports.",
+    h1="Ton'y vs doing it yourself<br>in Telegram Ads",
+    short="Telegram's own ad platform gives you full control and every setting. Ton'y uses that same ad platform and does the preparation for you: the text, the keywords, the audience and the daily numbers.",
+    rows=[("How you work", "Chat", "Forms and settings"), ("Ad text", "+Written for you", "You write it, up to 160 characters"), ("Search words", "+Researched for you", "You find them"), ("Your own ads account", "Not needed", "Needed, with your own funds"),
+          ("Control over every setting", "~The main ones", "+All of them"), ("Extra cost", "Credits for the AI", "None for the tool"), ("Review by Telegram", "+Yes", "+Yes")],
+    task="My first campaign",
+    us=["Say what to promote.", "Answer a question or two.", "Approve one card."],
+    them=["Open an account and fund it.", "Write the ad and choose the targeting.", "Set a bid and submit."],
+    chat=["me:I want to run my first campaign", "bot:Good. Two questions:|[tv] What are we promoting?|[globe] Where are your readers?", "me:My recipe channel. India"],
+    us_tags=["Ad text", "Search words", "Daily numbers"], them_tags=["Every setting", "Full control"],
+    pick=["Are new to Telegram Ads", "Are short on time"], pick_them=["Want every setting", "Manage large budgets", "Already have a working routine"],
+    faq=[("Does Ton'y get around Telegram's review?", "No. Telegram reviews every ad and can decline it."), ("Is there a minimum budget?", "Yes. Telegram sets it and it changes with the TON price. The app shows the current amount before you approve."), ("What happens to unused budget?", "After the campaign ends, it returns to your ad budget in Ton'y.")],
+    related=["telegram-ads-agency", "chatgpt", "mira"])
+
+add("telegram-ads-agency", name="Telegram ads agency", col="Agency", other="an agency", link="a Telegram ads agency", card="People who own the strategy, or a fast start you control.",
+    title="Ton'y vs a Telegram ads agency: which should you choose?", meta="An agency gives you people and strategy. Ton'y gives you a fast start at any hour. Compare cost, speed and control.",
+    h1="Ton'y or a Telegram<br>ads agency?",
+    short="An agency is right when you want people to own the strategy. Ton'y is right when you want to start small, start now and approve every step yourself.",
+    rows=[("Start", "Any time, in chat", "After a call or proposal"), ("Fees", "Credits for the AI", "Usually a fee or a share of spend"), ("Minimum budget", "Telegram's minimum", "Often higher, set by the agency"), ("Strategy and creative direction", "~Suggestions", "+Experienced people"), ("Approval", "+You, for each campaign", "Depends on the agreement")],
+    task="Advertise our new shop on Telegram",
+    us=["Tell Ton'y about the shop, at any hour.", "Go through its suggestions and pick a small budget.", "Approve the campaign yourself."],
+    them=["Have a call or ask for a proposal.", "Agree on the fee, the budget and the strategy.", "Let their team create and manage the campaign."],
+    chat=["me:It's late, but I want to start tonight", "bot:That works. Tell me about the shop first.|We can keep the budget small.", "me:Handmade candles, UAE"],
+    us_tags=["Any hour", "Small budgets"], them_tags=["Experienced people", "Custom creative"],
+    note=("Good to know", "Ton'y is built by Teles Ads, a Telegram ads agency serving India and the UAE. So we know both ways, and for some campaigns the agency is the better choice."),
+    pick=["Want to test with a small budget", "Want to keep control"], pick_them=["Have a large budget", "Need custom creative work", "Want someone to manage everything"],
+    faq=[("Can I move from Ton'y to the agency later?", 'Yes. Contact <a href="https://t.me/TelesAds">@TelesAds</a>.'), ("Will a person check my ad?", "Telegram reviews every ad. Teles Ads can help with larger campaigns."), ("Is Ton'y cheaper?", "You pay for credits rather than a management fee. The ad budget is separate in both cases.")],
+    related=["telegram-ads-manager", "jasper", "chatgpt"])
+
+add("grok", name="Grok", card="An assistant you connect to tools, or a tool that is ready.",
+    title="Ton'y vs Grok: which one helps you grow on Telegram?", meta="Grok is a general assistant with custom connectors. Ton'y is made for Telegram Ads. Compare them side by side.",
+    h1="Ton'y vs Grok<br>for Telegram Ads",
+    short="Grok is a general assistant that also accepts custom connectors, so a technical user can link ad tools to it. Ton'y skips that step and starts with the campaign.",
+    rows=[("Built for", "Telegram Ads", "General questions and tasks"), ("Telegram Ads", "+Built in", "~Through a custom connector"), ("Who can add a connector", "Not needed", "All users. Business plans need an admin first"), ("Public Telegram channel research", "+Yes, from a link", "~Not a dedicated feature"), ("Approval before spending", "+Always", "~Depends on the connector")],
+    task="What should my crypto channel's ad say?",
+    us=["Paste the link of your public channel.", "Get finished ads within the limit, with search words and countries.", "Change a word, then approve."],
+    them=["Ask the question.", "Get ideas and angles from a general assistant.", "Turn them into an ad and set up the campaign."],
+    chat=["me:What should my crypto channel's ad say?", "bot:I read your channel. Try this:|**A.** Crypto news in plain words. Every morning.|[plane] Search words and [globe] countries are on the card."],
+    us_tags=["Finished ads", "Search words", "Countries"], them_tags=["Ideas", "General questions", "Custom connectors"],
+    pick=["Want the ad and the campaign together"], pick_them=["Want a general assistant", "Don't mind connecting tools yourself"],
+    faq=[("Can Grok manage Telegram Ads?", "With a suitable third-party connector and an ads account, yes."), ("Does Ton'y give trading advice?", "No. Ton'y advertises channels and bots."), ("Can I promote a crypto or forex channel?", "You can submit it. Telegram's ad rules apply and Telegram makes the final decision.")],
+    related=["chatgpt", "perplexity", "deepseek"])
+
+add("jasper", name="Jasper", card="One brand voice for many formats, or one channel start to finish.",
+    title="Ton'y vs Jasper: marketing content or Telegram Ads?", meta="Jasper helps marketing teams create on-brand content. Ton'y plans {Telegram Ads||and runs Telegram Ads}. Compare features and pricing.",
+    h1="Ton'y vs Jasper",
+    short="Jasper is a content platform for marketing teams that need one brand voice across many formats. Ton'y is for one channel, Telegram, and continues past the text to audience, budget and reporting.",
+    rows=[("Built for", "Telegram Ads", "Marketing content for teams"), ("Brand voice tools", "~Your answers in chat", "+Strong: brand voices, knowledge, audiences"), ("Formats", "Telegram ads and posts", "Ads, emails, landing pages, social posts"), ("Audience and budget", "+Yes, for Telegram", "~Not a Telegram Ads tool"), ("Pricing", "Credits, no seat fee", "Pro: $69 per seat monthly, or $59 billed yearly")],
+    task="Tell people about our new course",
+    us=["Describe the course in the chat.", "Get the Telegram ad with an audience and a budget.", "Approve it, then follow the results."],
+    them=["Set up your brand voice and audience.", "Create the ad, email, landing page and social posts.", "Run the campaign in another tool."],
+    chat=["me:Tell people about our new course", "bot:Who is it for, and what will they be able to do after it?", "me:Shop owners. Take better product photos"],
+    us_tags=["Text", "Audience", "Budget", "Report"], them_tags=["Brand voice", "Emails", "Landing pages"],
+    price=(["$69 monthly", "$59 billed yearly"], ["Prices are per seat, for the Pro plan.", "Made for teams that create a lot of content."]),
+    pick=["Use Telegram as your main channel", "Prefer to pay by use"], pick_them=["Work in a team that needs consistent content across many channels"],
+    faq=[("Can Jasper write Telegram ads?", "It can write short ad copy. You would run the campaign elsewhere."), ("Does Ton'y write blog posts or emails?", "That isn't its focus."), ("Is there a monthly fee for Ton'y?", "No fee is needed to start. You buy credits when you need them.")],
+    related=["higgsfield", "chatgpt", "telegram-ads-agency"])
+
+add("copilot", name="Copilot", card="Documents and meetings, or channels and ad budgets.",
+    title="Ton'y vs Microsoft Copilot for Telegram Ads", meta="Copilot helps with Microsoft work. Ton'y helps you advertise on Telegram. See what each does best.",
+    h1="Ton'y vs Microsoft Copilot",
+    short="Copilot belongs with documents, spreadsheets and meetings. Ton'y belongs with channels, bots and ad budgets. They rarely compete for the same task.",
+    rows=[("Home base", "Telegram", "Microsoft's apps"), ("Built for", "Telegram Ads", "Office work and general help"), ("Custom connectors", "Not needed", "Not in the consumer app at our check. In Microsoft 365, an admin adds them"), ("Works for a solo channel owner", "+Yes", "+Yes, for general tasks"), ("Campaign report", "+In the Telegram chat", "You bring the data")],
+    task="How did my last campaign do?",
+    us=["Ask in the chat.", "See spend, views, joins and CTR.", "Export a CSV file if you want to keep the numbers."],
+    them=["Get the campaign data from your ads tool.", "Open it in Excel.", "Ask Copilot to help you read it."],
+    chat=["me:How did my last campaign do?", "bot:Here is your report:|[wallet] Spend  [eye] Views|[users] Joins  [chart] CTR", "buttons:[file] Export CSV"],
+    us_tags=["Report in the chat", "CSV export"], them_tags=["Word", "Excel", "Outlook", "Teams"],
+    pick=["Run a channel or bot and want to advertise it"], pick_them=["Spend your day in Word, Excel, Outlook and Teams"],
+    faq=[("Can Copilot launch Telegram Ads?", "We found no simple way in the consumer app when we checked."), ("Can I open Ton'y's numbers in Excel?", "Yes. Ton'y exports campaign data as CSV files, which Excel opens."), ("Is Ton'y for companies?", "Yes, for any business that wants to advertise on Telegram.")],
+    related=["gemini", "viktor", "zapier"])
+
+add("perplexity", name="Perplexity", card="Research the market first, then act on what you found.",
+    title="Ton'y vs Perplexity: research or run the campaign?", meta="Perplexity finds answers with sources. Ton'y turns a goal into a Telegram ad campaign. Compare the two.",
+    h1="Ton'y vs Perplexity",
+    short="Perplexity is the better tool for researching a market with sources. Ton'y is the better tool for acting on it with a Telegram campaign.",
+    rows=[("Built for", "Telegram Ads", "Answers from the web with sources"), ("Research", "Telegram channels and ad keywords", "+The whole web"), ("Telegram Ads", "+Built in", "~Custom connectors on paid plans"), ("Result", "A campaign ready for approval", "A researched answer")],
+    task="Who are my competitors, and how do I reach their readers?",
+    us=["Paste the links of their public channels.", "Get ad keywords and an audience to start with.", "Check the campaign and approve it."],
+    them=["Ask who your competitors are.", "Read the answer and open its sources.", "Write down the names and channels you found."],
+    chat=["me:These three channels are my competitors", "bot:I can read public channels. From these I would take:|[plane] Search words|[target] A first audience"],
+    us_tags=["Public channels", "Ad keywords"], them_tags=["The whole web", "Sources"],
+    note=("A good way to use both", "Ask Perplexity who your competitors are. Then paste their public channel links into Ton'y."),
+    pick=["Are ready to advertise"], pick_them=["Are still learning about a market"],
+    faq=[("Does Ton'y search the whole web like Perplexity?", "No. Its research is for Telegram advertising."), ("Can Ton'y study a competitor?", "It can look at public Telegram channels. It can't see private data."), ("Which should I start with?", "Research first if you don't know your audience. Otherwise, start with a small campaign.")],
+    related=["grok", "chatgpt", "deepseek"])
+
+add("deepseek", name="DeepSeek", card="Build your own ads tool, or open one that is finished.",
+    title="Ton'y vs DeepSeek: chat model or Telegram ads agent?", meta="DeepSeek offers a capable AI chat and API. Ton'y {plans||runs} Telegram Ads without code. A clear comparison.",
+    h1="Ton'y vs DeepSeek",
+    short="DeepSeek is popular with developers and people who want a capable general chat. Its app had no connector screen when we checked, so running ads from it means building something yourself. Ton'y is ready to use.",
+    rows=[("Built for", "Telegram Ads", "General chat and developer API"), ("Telegram Ads", "+Built in", "~You build it with the API and other tools"), ("Coding needed for ads", "No", "Yes"), ("Approval card and report", "+Included", "You create them")],
+    task="Advertise my bot without extra work",
+    us=["Open the bot and describe yours.", "Get the ad, the audience and the budget on one card.", "Approve it. No code anywhere."],
+    them=["Get access to the API.", "Write the code that connects it to Telegram's ads API.", "Build your own approval step and report, and keep them working."],
+    chat=["me:Do I need to code anything?", "bot:No. Tell me what your bot does.|I will prepare the card.", "me:It reminds people to drink water"],
+    us_tags=["No code", "Finished product"], them_tags=["Developer API", "General chat"],
+    pick=["Want a finished product"], pick_them=["Are a developer building your own tool", "Want a general chat"],
+    faq=[("Can I build my own Ton'y with DeepSeek?", "A developer could build an ads tool with an AI API and Telegram's ads API. It takes time and upkeep."), ("Do I need code for Ton'y?", "No."), ("Is Ton'y a chat model?", "No. It is an ads agent you talk to.")],
+    related=["openclaw", "claude", "grok"])
+
+add("higgsfield", name="Higgsfield", card="One makes the video. The other plans the campaign.",
+    title="Ton'y vs Higgsfield: Telegram Ads or AI video ads?", meta="Higgsfield makes AI video ads. Ton'y plans {Telegram Ads||and runs Telegram Ads}. Compare what you get and what it costs.",
+    h1="Ton'y vs Higgsfield",
+    short="Higgsfield makes the creative: product shots and video ads. Ton'y {plans||runs} the campaign: words, audience, budget and results on Telegram.",
+    rows=[("Built for", "Telegram ad campaigns", "AI video and images"), ("Video ads", "-No", "+Yes, including UGC-style ads from a product link"), ("Keywords and audience", "+Yes, for Telegram", "~Not its job"), ("Pricing", "Credits, no subscription needed", "Starter $19, Plus $59, Ultra from $129 a month. Yearly plans cost less")],
+    task="Get attention for my new product",
+    us=["Say what the product does.", "Get a short text ad, keywords and an audience.", "Approve the budget and the days."],
+    them=["Paste the product link.", "Create product shots or a video ad.", "Post it on your social platforms."],
+    chat=["me:Do I need a video for this?", "bot:No. A short text is enough for many campaigns.|Here is a first version to read."],
+    us_tags=["Words", "Audience", "Budget"], them_tags=["Product shots", "Video ads"],
+    price=(["Starter $19", "Plus $59", "Ultra from $129"], ["Prices are per month. Yearly plans cost less.", "You pay for making video and images."]),
+    pick=["Need people to see your channel or bot"], pick_them=["Need video for social platforms"],
+    faq=[("Can Ton'y make videos?", "No."), ("Do Telegram Ads need a video?", "No. A short text is enough for many campaigns."), ("Can I use both?", "Yes. Use Higgsfield for social videos and Ton'y for Telegram Ads.")],
+    related=["jasper", "telegram-ads-manager", "chatgpt"])
+
+add("zapier", name="Zapier", card="Moving information between apps, or making an ad decision.",
+    title="Ton'y vs Zapier: ads agent or automation tool?", meta="Zapier connects thousands of apps. Ton'y {plans||runs} Telegram Ads from one chat. Compare setup, pricing and best uses.",
+    h1="Ton'y vs Zapier",
+    short="Zapier moves information between apps when something happens. Ton'y makes the decisions inside one job: what the ad says, who sees it and what it costs.",
+    rows=[("Built for", "Telegram Ads", "Connecting apps"), ("How you set it up", "A message", "Triggers and actions"), ("Writes and plans ads", "+Yes", "~Only if you build it with AI steps"), ("Apps", "Telegram", "+Thousands"), ("Pricing", "Credits", "Free: 100 tasks a month. Professional from $19.99 a month billed yearly")],
+    task="Advertise my shop's channel",
+    us=["Send one message about the shop.", "Decide on the text, the audience and the cost together.", "Approve the card."],
+    them=["Choose a trigger and the actions after it.", "Add AI steps that write the ad.", "Build and connect the ads part yourself."],
+    chat=["me:Advertise my shop's channel", "bot:Three decisions, then we are done:|[pen] What the ad says|[target] Who sees it|[gem] What it costs"],
+    us_tags=["One message", "One job"], them_tags=["Thousands of apps", "Triggers and actions"],
+    price=(["Free: 100 tasks", "Professional from $19.99"], ["Tasks and prices are per month. Professional is billed yearly.", "You pay for tasks that run between your apps."]),
+    pick=["Need a Telegram campaign"], pick_them=["Want new leads copied to a sheet", "Want alerts sent between tools"],
+    faq=[("Can Zapier launch Telegram Ads?", "It is an automation tool, so you would need to build and connect that flow yourself."), ("Does Ton'y connect to Zapier?", "Not at this time."), ("Which is easier to start?", "Ton'y for ads, Zapier for moving data.")],
+    related=["lindy", "viktor", "openclaw"])
+
+add("openclaw", name="OpenClaw", card="An open-source agent you host, or one with nothing to host.",
+    title="Ton'y vs OpenClaw: ready-made or self-hosted agent?", meta="OpenClaw is a free, open-source agent you run yourself. Ton'y is a ready ads agent in Telegram. Compare both.",
+    h1="Ton'y vs OpenClaw",
+    short="OpenClaw is free, open source and very flexible, and it can also talk to you in Telegram. You host it and look after it. Ton'y does one job and there is nothing to host.",
+    rows=[("Works in Telegram", "+Yes", "+Yes, plus many other chat apps"), ("Setup", "Open the bot", "Install on your computer or server"), ("Cost", "Credits", "Free software. You pay for the AI model and any hosting"), ("Telegram Ads", "+Built in", "~You add and maintain the tools"), ("Data and access", "Only what you share in the chat", "You control it, and must secure it"), ("Freedom to customise", "~Low", "+Very high")],
+    task="Give me an agent that handles my ads",
+    us=["Open the bot. Nothing to install.", "Share what you want to promote.", "Approve each campaign on a card."],
+    them=["Install it on your computer or server.", "Add an AI model, the ads tools and an ads account.", "Keep it secure and up to date."],
+    chat=["me:Do I have to install something?", "bot:No. You are already here.|What should we promote?", "me:My podcast channel"],
+    us_tags=["Nothing to host", "One job"], them_tags=["Open source", "Very flexible", "You host it"],
+    price=(["Free software", "AI model", "Hosting"], ["The software itself costs nothing.", "You pay for the AI model and any hosting."]),
+    pick=["Want ads without managing software"], pick_them=["Are technical and want an agent for many tasks"],
+    faq=[("Is OpenClaw free?", "The software is. Model usage and servers can cost money."), ("Can OpenClaw run Telegram Ads?", "With extra tools and an ads account, a technical user could set it up."), ("Is Ton'y open source?", "No.")],
+    related=["deepseek", "poke", "zapier"])
+
+add("poke", name="Poke", card="One keeps your day in order. One fills your channel's ad plan.",
+    title="Ton'y vs Poke: personal assistant or ads agent?", meta="Poke helps with email, calendar and reminders by text. Ton'y {plans||runs} Telegram Ads. See which one fits you.",
+    h1="Ton'y vs Poke",
+    short="Poke is a personal assistant you text, including in Telegram. It helps with your inbox and calendar. Ton'y helps with your ad campaigns.",
+    rows=[("Built for", "Telegram Ads", "Email, calendar, reminders, web search"), ("Where", "Telegram", "Apple Messages, RCS, Telegram, WhatsApp in some regions"), ("Runs ad campaigns", "+Yes{, at launch||}", "~Not its job"), ("Pricing", "Credits", "Free, Pro $19, Ultra $199 a month")],
+    task="Help me get ready for launch day",
+    us=["Say what you are launching.", "Plan an ad for the day, with an audience and a budget.", "Approve it before the day comes."],
+    them=["Put the launch in your calendar.", "Set the reminders you need.", "Sort the emails that come in."],
+    chat=["me:We launch on Monday", "bot:Then let us prepare the ad now.|[calendar] I will put Monday on the card.", "me:Remind me to check it on Sunday"],
+    us_tags=["Ad campaigns"], them_tags=["Inbox", "Calendar", "Reminders"],
+    price=(["Free", "Pro $19", "Ultra $199"], ["Prices are per month.", "You pay for a personal assistant."]),
+    pick=["Want more people in your channel or bot"], pick_them=["Want help organising your day"],
+    faq=[("Do both work in Telegram?", "Yes."), ("Does Ton'y have reminders?", "Yes, for things like checking an ad. It doesn't manage your calendar."), ("Can I use both?", "Yes.")],
+    related=["folk", "mira", "lindy"])
+
+add("lindy", name="Lindy", card="Inboxes and meetings, or customers from Telegram.",
+    title="Ton'y vs Lindy: AI teammate or Telegram ads agent?", meta="Lindy handles inboxes, meetings and CRM updates. Ton'y handles Telegram Ads. Compare who each one suits.",
+    h1="Ton'y vs Lindy",
+    short="Lindy is a work assistant for teams in Slack, email and text messages. Ton'y is for people who grow on Telegram.",
+    rows=[("Built for", "Telegram Ads", "Inbox, meetings, scheduling, CRM updates"), ("Where", "Telegram", "Slack, iMessage, email, web"), ("Best for", "Channel and bot owners", "Founders and small teams"), ("Pricing", "Credits, no seat fee", "Per active user, with a short free trial credit. See their site for the current price")],
+    task="We need more customers this month",
+    us=["Say what you sell and to whom.", "Plan a Telegram campaign to reach new people.", "Approve it and watch the joins."],
+    them=["Answer the enquiries in your inbox.", "Schedule the meetings with them.", "Update the CRM after each one."],
+    chat=["me:We need more customers this month", "bot:I can help people find you on Telegram.|What do you sell, and in which countries?", "me:Accounting for freelancers. India"],
+    us_tags=["Reach new people"], them_tags=["Inbox", "Meetings", "CRM updates"],
+    price=(["Per active user"], ["It comes with a short free trial credit.", "See their site for the current price."]),
+    pick=["Want customers from Telegram"], pick_them=["Spend your day on email and meetings"],
+    faq=[("Does Lindy run Telegram Ads?", "It is made for office work, not for Telegram campaigns."), ("Can a team use Ton'y?", "Each person uses it from their own Telegram account."), ("Which one is for agencies?", "Lindy for internal work, Ton'y for Telegram campaigns.")],
+    related=["viktor", "zapier", "poke"])
+
+add("viktor", name="Viktor", card="A coworker for the whole company, or for one person's ads.",
+    title="Ton'y vs Viktor: AI coworker or Telegram ads agent?", meta="Viktor is an AI coworker for Slack and Teams. Ton'y {plans||runs} Telegram Ads. See the difference in one table.",
+    h1="Ton'y vs Viktor",
+    short="Viktor joins a company's Slack or Teams and helps many departments. Ton'y works with one person in Telegram on one job: ads.",
+    rows=[("Built for", "Telegram Ads", "Recurring company work"), ("Where", "Telegram", "Slack, Microsoft Teams and others"), ("Who it serves", "Owners, marketers, agencies", "Whole teams"), ("Pricing", "Credits per person", "Credits shared by a workspace. See their site for the current price")],
+    task="Help us with the product launch",
+    us=["One person opens the chat with Ton'y.", "They plan the Telegram campaign for the launch.", "The same person checks the card and approves."],
+    them=["Add it to your company's Slack or Teams.", "Let several departments ask for what they need.", "Give it the work that comes back every week."],
+    chat=["me:I handle ads for our launch", "bot:Then it is just the two of us.|Tell me about the product and who should hear about it."],
+    us_tags=["One person", "One job"], them_tags=["Slack", "Microsoft Teams", "Whole teams"],
+    price=(["Shared workspace credits"], ["The whole workspace uses the same credits.", "See their site for the current price."]),
+    pick=["Want to {plan||launch} Telegram campaigns yourself"], pick_them=["Work in a team that uses Slack or Teams", "Want a shared assistant"],
+    faq=[("Can I use Ton'y in Slack?", "No, only in Telegram."), ("Is Viktor a marketing tool?", "It can help with marketing among many other tasks."), ("Which one is right for a single channel owner?", "Ton'y.")],
+    related=["lindy", "copilot", "zapier"])
+
+add("folk", name="Folk", col="Folk (personal AI)", card="A personal helper for bookings, or a helper for your ads.",
+    title="Ton'y vs Folk: two Telegram AI agents compared", meta="Folk is a personal AI for bookings and tracking. Ton'y is an AI agent for Telegram Ads. Compare what each one does.",
+    h1="Ton'y vs Folk,<br>the personal AI",
+    short="Folk helps with personal tasks such as booking tables and tracking flights, in iMessage and Telegram. Ton'y helps you advertise a channel, bot or business on Telegram.",
+    rows=[("Built for", "Telegram Ads", "Personal tasks"), ("Where", "Telegram", "iMessage and Telegram"), ("Runs ad campaigns", "+Yes{, at launch||}", "~Not its job"), ("Pricing", "Credits", "Monthly subscription. See their site for the current price")],
+    task="Help me with my event on Friday",
+    us=["Describe the event and who it is for.", "Plan an ad that tells people about it.", "Approve the days, so it ends in time."],
+    them=["Ask it to book a table for your guests.", "Let it track the flight of your speaker.", "Get the updates in your messages."],
+    chat=["me:My event is on Friday", "bot:Then the ad should end on Friday too.|[calendar] I will set the days that way. Who is it for?", "me:Photographers in Dubai"],
+    us_tags=["Channels", "Bots", "Businesses"], them_tags=["Bookings", "Flight tracking"],
+    price=(["Monthly subscription"], ["You pay for a personal helper.", "See their site for the current price."]),
+    pick=["Have something to promote"], pick_them=["Want a personal helper"],
+    faq=[("Is this the folk CRM?", "No. The CRM at folk.app is a different product for managing contacts."), ("Do both work in Telegram?", "Yes."), ("Can Ton'y book things for me?", "No. It focuses on ads.")],
+    related=["poke", "mira", "lindy"])
+
+assert sorted(ORDER) == sorted(P) == sorted(s for g in GROUPS for s in g[2]) and all(r in P for c in P.values() for r in c["related"])
 
 
 ===== FILE: build/home.html =====
@@ -1538,7 +1927,7 @@ h3 { font: 600 1.5rem/1.1 var(--head); font-stretch: 93%; letter-spacing: -.012e
 .faq button[aria-expanded=true] .i { transform: rotate(135deg); }
 .faq__a { display: grid; grid-template-rows: 1fr; overflow: hidden; }
 .js .faq__a { height: 0; visibility: hidden; transition: height .35s cubic-bezier(.25, .1, .25, 1), visibility 0s .35s; }
-.js .faq__a.is-open { visibility: visible; transition: height .35s cubic-bezier(.25, .1, .25, 1); }
+.js .faq__a.is-open { height: auto; visibility: visible; transition: height .35s cubic-bezier(.25, .1, .25, 1); }
 .faq__a p { max-width: 45rem; padding-bottom: 1.5rem; font-size: 1rem; line-height: 1.45; font-weight: 500; color: var(--muted); }
 .faq__a a { color: var(--accent); }
 
@@ -2094,7 +2483,65 @@ h3 { font: 600 1.5rem/1.1 var(--head); font-stretch: 93%; letter-spacing: -.012e
 .legal .toc h2 { font-size: 1.25rem; }
 .legal .toc a { font-size: 1rem; text-decoration: underline; }
 
+/* Comparison pages */
+.hero3_wide .hero3__in > p { max-width: 51.4rem; }
+.app_name { padding: .4rem; border: 1px solid #1c0a4524; background: #fff; color: var(--ink); font: 600 1.5rem/1.1 var(--head); font-stretch: 90%; text-align: center; }
+.app_name_s { font-size: 1.25rem; }
+.vs2_task article > h3 { display: flex; align-items: center; gap: .9rem; min-height: 5rem; font-size: 2rem; }
+.vs2_task .app { margin: 0; }
+.vs2_task ol { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; counter-reset: n; font-weight: 500; }
+.vs2_task ol li { display: flex; gap: .75rem; padding: 0; border-radius: 0; background: none; font-size: 1.125rem; font-weight: 500; align-items: flex-start; counter-increment: n; }
+.vs2_task ol li::before { content: counter(n); flex: none; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #d8d5de; color: var(--ink); font-size: .9375rem; font-weight: 600; }
+.vs2_task .vs2__us ol li::before { background: var(--accent); color: #fff; }
+.vs2_task .chat { margin-top: .75rem; padding: 1.5rem 1rem; border-radius: 1.75rem; background: #ffffff8c; }
+.vs2__end { margin-top: .75rem; padding: 1.5rem; border-radius: 1.75rem; background: #fff; }
+.vs2__end p { margin-top: .35rem; font-weight: 500; color: #57515f; }
+.nw { white-space: nowrap; }
+.versus-logos .app_name { font-size: 1.75rem; }
+.versus-logos .app_name_m { font-size: 1.4375rem; }
+.versus-logos .app_name_s { font-size: 1.375rem; }
+.head.left:has(+ .pairs) { margin-bottom: 2.5rem; }
+.cmp-note { margin-top: 1.75rem; text-align: center; font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+.cmp-tip { max-width: 51.4rem; margin: 3rem auto 0; padding: 2rem 2.5rem; border-radius: 2.625rem; background: #f0ebfb; }
+.cmp-tip p { margin-top: .5rem; font-size: 1.125rem; line-height: 1.45; font-weight: 500; }
+.cmp2 { width: 100%; max-width: 62rem; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+.cmp2 th, .cmp2 td { padding: 1.15rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.cmp2 th:first-child { padding-left: 0; text-align: left; width: 30%; }
+.cmp2 tbody tr:last-child > * { border: 0; }
+.cmp2 thead th { font: 600 1.5rem/1.15 var(--head); font-stretch: 93%; }
+.cmp2 thead .app { width: 3rem; height: 3rem; margin-right: .7rem; vertical-align: middle; }
+.cmp2 tbody th { font-size: 1.125rem; line-height: 1.3; font-weight: 600; }
+.cmp2 td { text-align: center; font-size: 1.0625rem; line-height: 1.4; font-weight: 500; }
+.cmp2 td + td { color: #57515f; }
+.cmp2 .mk { display: grid; margin: 0 auto .4rem; }
+.snap_text h3 { margin-top: 0; }
+.snap_text > div { padding-bottom: 0; }
+.choose ul:not(:empty) { font-size: 1.125rem; }
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pairs__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem 1.5rem 1.75rem; border-radius: 2.625rem; background: #fff; transition: transform .3s; }
+.pairs__card:hover { transform: translateY(-3px); }
+.pairs_grey .pairs__card { background: var(--grey); }
+.pairs__pic { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; margin-bottom: 1.5rem; padding: 1.75rem 1rem; border-radius: 1.75rem; background: linear-gradient(150deg, #dcccff, #f4eeff); }
+.pairs__pic i { font: 600 1.25rem/1 var(--head); }
+.pairs__pic .app { width: 5.75rem; height: 5.75rem; }
+.pairs__pic .app_name { font-size: 1.0625rem; }
+.pairs__pic .app_name_s { font-size: .9375rem; }
+.pairs__card h3 { font-size: 1.5rem; }
+.pairs__card p { margin: .5rem 0 1.4rem; font-size: 1rem; line-height: 1.4; font-weight: 500; color: var(--muted); }
+.pairs__card:hover .chip { background: var(--accent); color: #fff; }
+.pairs-sec .pairs { justify-content: center; }
+.section_grey.pairs-sec .head { margin-bottom: 3rem; }
+.cmp-foot { padding-top: 1rem; padding-bottom: 2.5rem; text-align: center; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.cmp-foot p { max-width: 51.4rem; margin: 0 auto; }
+@media (min-width: 992px) { .pairs-sec .pairs { display: flex; flex-wrap: wrap; } .pairs-sec .pairs__card { flex: 0 0 calc((100% - 2rem) / 3); } }
+
 /* Footer */
+.site-footer h2 a { padding: 0; font-size: inherit; }
+.js .foot-more:not(.is-open), html:not(.js) .foot-btn { display: none; }
+.foot-btn { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.25rem; font-size: .875rem; font-weight: 600; color: var(--muted); }
+.foot-btn:hover { color: var(--ink); }
+.foot-btn .i { width: .9rem; height: .9rem; transform: rotate(90deg); }
+.foot-btn[aria-expanded=true] .i { transform: rotate(-90deg); }
 .site-footer__copy { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
 @media (prefers-reduced-motion: reduce) { .tiles { overflow-x: auto; } }
@@ -2113,6 +2560,7 @@ h3 { font: 600 1.5rem/1.1 var(--head); font-stretch: 93%; letter-spacing: -.012e
   .prompts { padding-inline: 2rem; scroll-padding: 2rem; }
 }
 @media (max-width: 991px) {
+  .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero2__row, .steps__in, .work, .remind, .media, .vs2, .article header { grid-template-columns: minmax(0, 1fr); }
   .hero2__row { gap: 3rem; padding-top: 2.5rem; }
   .hero2_split .hero2__in { text-align: center; }
@@ -2132,6 +2580,30 @@ h3 { font: 600 1.5rem/1.1 var(--head); font-stretch: 93%; letter-spacing: -.012e
   .choose { gap: 1rem; }
 }
 @media (max-width: 767px) {
+  .pairs { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .pairs__card { border-radius: 2rem; padding: 1rem 1rem 1.4rem; }
+  .head.left:has(+ .pairs) { margin-bottom: 1.5rem; }
+  .vs2__end { padding: 1.1rem; }
+  .pairs__card > :not(.pairs__pic, .cover) { margin-left: .4rem; }
+  .pairs__pic { padding: 1.25rem .75rem; margin-bottom: 1.1rem; }
+  .versus-logos .app_name { font-size: 1.125rem; }
+  .versus-logos .app_name_m { font-size: .9375rem; }
+  .versus-logos .app_name_s { font-size: .875rem; }
+  .vs2_task article > h3 { min-height: 0; font-size: 1.5rem; }
+  .vs2_task .app { width: 3.25rem; height: 3.25rem; }
+  .vs2_task ol li { font-size: 1.0625rem; }
+  .cmp-tip { padding: 1.5rem; border-radius: 2rem; }
+  .cmp2, .cmp2 tbody, .cmp2 tr, .cmp2 tbody th, .cmp2 td { display: block; width: auto; }
+  .cmp2 thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp2 tr { padding: 1.25rem; border-radius: 1.625rem; background: var(--grey); }
+  .cmp2 tr + tr { margin-top: .75rem; }
+  .cmp2 tbody th, .cmp2 tbody td { padding: 0; border: 0; text-align: left; }
+  .cmp2 tbody th:first-child { width: auto; font: 600 1.25rem/1.2 var(--head); }
+  .cmp2 td { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: .75rem; margin-top: .75rem; padding-top: .75rem !important; border-top: 1px solid var(--line) !important; }
+  .cmp2 td::before { content: attr(data-l); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .cmp2 td:nth-child(2)::before { color: var(--accent); }
+  .cmp2 .mk { display: inline-grid; width: 1.35rem; height: 1.35rem; margin: 0 .4rem 0 0; vertical-align: -.3rem; }
+  .cmp2 .mk .i { width: .8rem; height: .8rem; }
   .head { margin-bottom: 2rem; }
   .head.left, .steps__side .head { text-align: center; }
   .head.left .head__btn { text-align: center; }
@@ -2340,6 +2812,16 @@ h3 { font: 600 1.5rem/1.1 var(--head); font-stretch: 93%; letter-spacing: -.012e
       if (!open) { box.offsetHeight; box.style.height = '0px'; }
     });
     box.addEventListener('transitionend', function (e) { if (e.propertyName === 'height' && box.classList.contains('is-open')) box.style.height = 'auto'; });
+  });
+
+  // Footer: the rest of the comparison links
+  all('.foot-btn').forEach(function (b) {
+    var list = document.getElementById('foot-more');
+    b.addEventListener('click', function () {
+      var open = list.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open);
+      b.firstElementChild.textContent = open ? 'Show less' : 'Show more';
+    });
   });
 
   // Sections rise in; chat pictures play message by message

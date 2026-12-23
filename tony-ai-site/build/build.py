@@ -1,5 +1,6 @@
 """Builds every page of the Ton'y Ai website. Run: python3 build/build.py"""
 import re
+import compare
 import content
 from lib import *
 import lib
@@ -144,22 +145,79 @@ for f in F:
     page(f"features/{f['slug']}.html", f"{f['name']}: {f['benefit'][0].lower() + f['benefit'][1:]} | Ton'y Ai", re.sub(r"\s+", " ", f["text"]), main)
 
 # ---------- compare ----------
-own = f'<span class="app app_own" aria-hidden="true">{I("sliders")}</span>'
-ok, no, part = (f'<span class="mk mk_{c}">{I(i)}<span class="sr">{w}</span></span>' for c, i, w in (("ok", "check", "Yes"), ("no", "close", "No"), ("part", "minus", "Partly")))
-rows = [("Works inside a Telegram chat", "", ok, no), ("Suggests who to target", "Countries, languages, topics, channels, keywords", ok, no), ("Reads your public channel first", "To understand the topic", ok, no), ("Writes several ad texts", "Options in one conversation", ok, no),
-        ("Prepares one card with the whole campaign", "Ad, targeting, budget and days", ok, no), ("You approve before a launch", "", ok, ok), ("Sends a daily briefing", "At the time you choose", ok, no), ("Makes a report for you to export", "Ready for a client or team", ok, no), ("Full manual control of every setting", "You can ask Ton'y for changes", part, ok), ("No cost for an assistant", "Ton'y uses credits", no, ok)]
-main = light_hero("Ton'y vs on your own:<br>two ways to run Telegram Ads", "Running Telegram Ads yourself means choosing targeting, writing copy, setting a budget and reading reports. Ton'y brings that work into one conversation.",
-                  crumbs(("Ton'y vs on your own", "")), f'<div class="versus-logos">{APP}<b>vs</b>{own}</div>', note="No new app. No ads experience needed.")
-main += f'''<section class="section"><div class="container rise"><div class="vs2"><article class="vs2__us">{APP}<h2 class="sr">Ton'y</h2><p>Ton'y is an AI ads agent that works inside Telegram. You chat with it like a person. It learns about your channel, suggests who to target, writes the ad and prepares the campaign.</p><p>Everything lands on one card. Nothing launches until you approve it.</p><p><b>Choose Ton'y when you want help with the plan and the words, and one place to follow the results.</b></p><ul><li>{I("chat")}In your messenger</li><li>{I("shield")}You approve</li><li>{I("users")}Human support</li></ul></article>
-<b class="vs2__vs">vs</b><article>{own}<h2 class="sr">On your own</h2><p>You plan everything by hand. You decide on the countries, topics and channels, write the ad text, prepare the image, set the budget and read the reports.</p><p>It gives you direct control over every detail. It also takes knowledge and attention, for every new campaign.</p><p><b>Choose this way when you know Telegram Ads well and enjoy doing each step yourself.</b></p><ul><li>Direct control</li><li>Your own time</li><li>Every step by hand</li></ul></article></div></div></section>'''
-main += sec(head("", "Side by side", "What Ton'y does for you, and what stays with you when you work alone.") + f'<table class="cmp"><thead><tr><th scope="col">Feature</th><th scope="col">{APP}<span class="sr">Ton\'y</span></th><th scope="col">{own}<span class="sr">On your own</span></th></tr></thead><tbody>'
-            + "".join(f'<tr><th scope="row">{a}{f"<small>{b}</small>" if b else ""}</th><td>{x}</td><td>{y}</td></tr>' for a, b, x, y in rows) + "</tbody></table>")
-main += sec(head("", "What each way costs") + f'''<div class="snap"><div>{APP}<h3>Ton'y</h3><p class="snap__p"><span>Starter 299 Stars</span><span>Growth 999 Stars</span><span>Scale 2,499 Stars</span></p><ul><li>Credits pay for messages, from 1 credit each.</li><li>If Ton'y cannot answer, that message is not charged.</li><li>Your ad budget is separate: 1 TON in, 1 TON of ad budget.</li></ul></div>
-<div>{own}<h3>On your own</h3><p class="snap__p"><span>Your time</span><span>Your ad budget</span></p><ul><li>No credits for an assistant.</li><li>You pay with the hours you spend on planning and reports.</li><li>You still need a budget for the ads.</li></ul></div></div>
-<div class="choose"><article><h3>Choose Ton'y when you...</h3><ul><li>Already spend your day in Telegram.</li><li>Want suggestions and a second opinion.</li><li>Need several ad texts to choose from.</li><li>Prefer one message a day over checking reports.</li></ul></article><article><h3>Go on your own when you...</h3><ul><li>Know Telegram Ads well already.</li><li>Want to set every detail by hand.</li><li>Have the time for each step.</li><li>Do not need help with the text.</li></ul></article></div>''')
-main += faq([("What is the main difference?", "On your own, you do every step. With Ton'y, you talk it through, check one card and approve it."), ("Do I give up control with Ton'y?", "No. You can change anything on the card, and nothing launches until you approve it."), Q.Q_XP, Q.Q_FREE])
-main += cta_star("Try the easier way<br>in Telegram", "Your ads, on autopilot.")
-page("compare.html", "Ton'y vs running Telegram Ads on your own | Ton'y Ai", "A fair comparison: planning Telegram Ads by yourself or with Ton'y, the AI ads agent. Features, costs and when to choose each.", main, light=True)
+C = compare.P
+WAIT = "" if lib.LIVE else "Live campaigns open at launch, planned for <span class=nw>25-28 December</span> 2026."
+
+
+def go(tag, cls="button_primary"):
+    """Each page has its own link, so the bot can count where people come from."""
+    return btn("Open Ton'y in Telegram" if lib.LIVE else "Get early access", cls, f"{BOT}?start=cmp_{tag.replace('-', '_')}")
+
+
+def tile(name):
+    size = " app_name_s" if len(name) > 12 else " app_name_m" if len(name) > 8 else ""
+    return f'<span class="app app_name{size}" aria-hidden="true">{name}</span>'
+
+
+def cmp_card(slug, tag="h3"):
+    c = C[slug]
+    return (f'<article class="pairs__card"><div class="pairs__pic" aria-hidden="true">{APP}<i>vs</i>{tile(c["name"])}</div><{tag}><a class="cover" href="@/compare/tony-vs-{slug}.html">Ton\'y vs {c.get("link", c["name"])}</a></{tag}>'
+            f'<p>{c["card"]}</p><span class="chip" aria-hidden="true">Compare</span></article>')
+
+
+def cell(v):
+    icon = {"+": "check", "-": "close", "~": "minus"}.get(v[0])
+    if not icon:
+        return v
+    return f'<span class="mk{" mk_ok" if v[0] == "+" else ""}" aria-hidden="true">{I(icon)}</span>{v[1:]}'
+
+
+def table(col, rows, first="Feature"):
+    """Real table. The roles keep it a table for screen readers when phones show it as cards."""
+    return (f'<table class="cmp2" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{first}</th><th role="columnheader" scope="col">{APP}Ton\'y</th><th role="columnheader" scope="col">{col}</th></tr></thead><tbody role="rowgroup">'
+            + "".join(f'<tr role="row"><th role="rowheader" scope="row">{a}</th><td role="cell" data-l="Ton\'y"><div>{cell(live(x))}</div></td><td role="cell" data-l="{col}"><div>{cell(live(y))}</div></td></tr>' for a, x, y in rows) + "</tbody></table>")
+
+
+END = {"chatgpt": "Flexible copy for any channel. The campaign is set up by you, or through a connector.", "claude": "Careful copy in the style you asked for, ready to move into your ads tool.", "gemini": "A wide view of your options before you pick one platform.",
+       "mira": "Ideas, texts and answers in the chats where you already are.", "telegram-ads-manager": "A campaign where you chose every setting yourself.", "telegram-ads-agency": "A campaign made and managed by experienced people.",
+       "grok": "Ideas and angles, which you turn into an ad.", "jasper": "One brand voice across many formats.", "copilot": "Your numbers explained, next to your other office files.", "perplexity": "A researched answer with sources you can open.",
+       "deepseek": "A tool that is fully yours, and yours to maintain.", "higgsfield": "Product shots and videos for your social platforms.", "zapier": "Apps that pass information to each other.", "openclaw": "One flexible agent for many tasks, under your control.",
+       "poke": "The launch in your calendar, with reminders around it.", "lindy": "Enquiries, meetings and CRM records in one flow.", "viktor": "One shared assistant that many departments can use.", "folk": "Bookings and flight updates in your messages."}
+li = lambda items: "".join(f"<li>{live(x)}</li>" for x in items)
+checked = f'<p class="cmp-note">Checked {compare.CHECKED}. Products change, so see their website.</p>'
+
+for slug in compare.ORDER:
+    c = C[slug]
+    name, col, other = c["name"], c.get("col", c["name"]), c.get("other", c["name"])
+    label = f"Ton'y vs {c.get('link', name)}"
+    main = light_hero(c["h1"], live(c["short"]), crumbs(("Compare", "compare.html"), (label, "")), f'<div class="versus-logos">{APP}<b>vs</b>{tile(name)}</div>', go(slug), WAIT).replace('"hero3"', '"hero3 hero3_wide"')
+    main += (f'\n<section class="section"><div class="container rise">{head("", "The same task", f"“{c['task']}”")}<div class="vs2 vs2_task"><article class="vs2__us"><h3>{APP}Ton\'y</h3><ol>{li(c["us"])}</ol>{chat(c["chat"])}<ul>' + "".join(f"<li>{I('check')}{x}</li>" for x in c["us_tags"])
+             + f'</ul></article><b class="vs2__vs" aria-hidden="true">vs</b><article><h3>{col}</h3><ol>{li(c["them"])}</ol><div class="vs2__end"><b>What you end up with</b><p>{END[slug]}</p></div><ul>{li(c["them_tags"])}</ul></article></div><p class="cmp-note">Illustrative example. The chat shows how a conversation can look.</p>'
+             + (f'<div class="cmp-tip"><h3>{c["note"][0]}</h3><p>{c["note"][1]}</p></div>' if "note" in c else "") + "</div></section>")
+    main += sec(head("", "Side by side") + table(col, c["rows"]) + checked)
+    snap = ""
+    if "price" in c:
+        pills, notes = c["price"]
+        snap = (f'<div class="snap snap_text"><div><h3>Ton\'y</h3><p class="snap__p">{"".join(f"<span>{x}</span>" for x in compare.STARS)}</p><ul><li>Credits pay for messages: 1, 3 or 8 credits each.</li><li>The ad budget is separate and paid in TON.</li></ul></div>'
+                f'<div><h3>{col}</h3><p class="snap__p">{"".join(f"<span>{x}</span>" for x in pills)}</p><ul>{li(notes)}</ul></div></div>')
+        main += sec(head("", "Pricing snapshot") + snap + checked)
+    main += sec(head("", "Which one should you choose?") + f'<div class="choose"><article><h3>Choose Ton\'y if you...</h3><ul>{li(c["pick"])}</ul></article><article><h3>Choose {other} if you...</h3><ul>{li(c["pick_them"])}</ul></article></div>')
+    main += faq(c["faq"], "Questions", True)
+    main += sec(head("", "Related comparisons", left=True) + '<div class="pairs pairs_grey">' + "".join(map(cmp_card, c["related"])) + "</div>")
+    main += cta_star("Tell Ton'y what<br>you want to promote", WAIT, go(slug))
+    main += f'<aside class="container cmp-foot"><p>Checked on {compare.CHECKED}. Product names belong to their owners. Ton\'y Ai is not affiliated with or endorsed by them. Something out of date? Tell us at <a href="https://t.me/TelesAds">@TelesAds</a>.</p></aside>'
+    page(f"compare/tony-vs-{slug}.html", c["title"], live(c["meta"]), main, light=True, image=f"og-tony-vs-{slug}.jpg")
+
+main = light_hero("How Ton'y compares", "Most AI assistants can talk about advertising. Ton'y was built to do it, on one platform: Telegram. These pages show where Ton'y is the better pick, and where it isn't.",
+                  crumbs(("Compare", "")), button=go("hub"), note=WAIT).replace('"hero3"', '"hero3 hero3_wide"')
+for n, (title, text, slugs) in enumerate(compare.GROUPS):
+    main += sec(head("", title, text) + f'<div class="pairs{"" if n % 2 else " pairs_grey"}">' + "".join(map(cmp_card, slugs)) + "</div>", "section_grey pairs-sec" if n % 2 else "pairs-sec")
+main += sec(head("", "The short version", "Several assistants can manage Telegram Ads through connectors. This is what changes when the job is built in.") + table("A general assistant", [
+    ("Getting started", "Open @TonyadAi", "Find a connector, install it, sign in, get an ads account or API token"), ("Ad budget", "Add TON inside the app", "Fund your own ads account"),
+    ("What you say", "“Promote my channel”", "You need to know what to ask for"), ("Where you work", "Stay in Telegram", "Work in another app")], "Step") + checked)
+main += cta_star("Already know what<br>you want to promote?", "Tell Ton'y in one message.", go("hub"))
+main += f'<aside class="container cmp-foot"><p>Checked on {compare.CHECKED}. Product names belong to their owners. Ton\'y Ai is not affiliated with or endorsed by them. Something out of date? Tell us at <a href="https://t.me/TelesAds">@TelesAds</a>.</p></aside>'
+page("compare.html", "Compare Ton'y Ai with ChatGPT, Claude, Gemini and more", "See how Ton'y Ai compares with general AI assistants, ad tools and agencies for running Telegram Ads. Fair tables, checked in December 2026.", main, light=True, image="og-compare.jpg")
 
 # ---------- pricing ----------
 grab = lambda a, b: home[home.index(a):home.index(b, home.index(a))]
@@ -220,7 +278,8 @@ page("404.html", "Page not found | Ton'y Ai", "This page does not exist.",
      f'<section class="section star-cta lost"><img class="blur-star" src="@/assets/img/star-blur.webp" alt="" width="700" height="700"><div class="container">{APP}<h1>Page not found</h1><div class="btns">{btn("Home", "button_light", "@/index.html", "")}{btn()}</div></div></section>', light=True, prefix="/")
 
 if SITE:
-    urls = "".join(f"<url><loc>{SITE}/{'' if u == 'index.html' else u}</loc></url>" for u in written if u != "404.html")
+    day = lambda u: "2026-12-24" if u.startswith("compare") else "2026-12-23"  # change only when the page really changed
+    urls = "".join(f"<url><loc>{SITE}/{clean(u)}</loc><lastmod>{day(u)}</lastmod></url>" for u in written if u != "404.html")
     open(ROOT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(ROOT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 print(len(written), "pages")

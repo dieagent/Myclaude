@@ -1,10 +1,13 @@
 """Shared parts of the Ton'y Ai website: header, footer and every reusable section."""
 import html, json, os, re
 
+import compare
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BOT = "https://t.me/TonyadAi"
 SITE = ""  # The final address, e.g. "https://example.com". When set, canonical links and sitemap.xml are added.
+LIVE = False  # Set to True when live campaign launch is open. Changes the button and the wording of the comparison pages.
 
 ICONS = json.load(open(HERE + "/icons.json"))
 LOGO = open(HERE + "/logo.svg").read()
@@ -12,6 +15,11 @@ LOGO = open(HERE + "/logo.svg").read()
 SOLUTIONS = []  # filled by content.py: (slug, icon, name, short, ...)
 FEATURES = []
 GUIDES = []
+
+
+def live(s):
+    """{before launch||after launch} in copy."""
+    return re.sub(r"\{([^{}]*?)\|\|([^{}]*?)\}", lambda m: m.group(2 if LIVE else 1), s)
 
 
 def I(name, cls=""):
@@ -98,14 +106,17 @@ def cta_star(title, text="", button=None):
             + (f"<p>{text}</p>" if text else "") + f"{button or btn()}</div></section>")
 
 
-def faq(items):
+def faq(items, title="FAQ", opened=False):
+    """opened=True shows the answers from the start; they can still be folded."""
     page_faq.extend(items)
-    return ('\n<section class="section section_faq" id="faq"><div class="container rise"><h2 class="left">FAQ</h2><div class="faq">' + "".join(
-        f'<div class="faq__item"><h3><button aria-expanded="false" aria-controls="a{i}">{q}{I("plus")}</button></h3><div class="faq__a" id="a{i}"><p>{a}</p></div></div>'
+    state, cls = ("true", " is-open") if opened else ("false", "")
+    return ('\n<section class="section section_faq" id="faq"><div class="container rise"><h2 class="left">' + title + '</h2><div class="faq">' + "".join(
+        f'<div class="faq__item"><h3><button aria-expanded="{state}" aria-controls="a{i}">{q}{I("plus")}</button></h3><div class="faq__a{cls}" id="a{i}"><p>{a}</p></div></div>'
         for i, (q, a) in enumerate(items)) + "</div></div></section>")
 
 
 page_faq = []
+page_crumbs = []
 
 
 def guide_card(g, tag="h3"):
@@ -136,6 +147,7 @@ def others(current=""):
 
 
 def crumbs(*items):
+    page_crumbs[:] = [("Home", "index.html"), *items]
     li = f'<li><a href="@/index.html">{I("star")}Home</a></li>' + "".join(
         f'<li><a href="@/{u}">{n}</a></li>' if u else f'<li aria-current="page">{n}</li>' for n, u in items)
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{li}</ol></nav>'
@@ -146,29 +158,35 @@ def nav():
     sol = "".join(f'<li><a href="@/solutions/{s["slug"]}.html">{s["name"]}</a></li>' for s in SOLUTIONS)
     fea = "".join(f'<li><a href="@/features/{f["slug"]}.html">{f["name"]}</a></li>' for f in FEATURES)
     drop = lambda name, inner, wide="": f'<li class="has-panel"><button class="site-nav__top" aria-expanded="false">{name}{I("chev")}</button><div class="panel{wide}"><ul>{inner}</ul></div></li>'
-    return ("<ul>" + drop("Product", '<li><a href="@/product.html">How Ton\'y works</a></li><li><a href="@/compare.html">Ton\'y vs on your own</a></li>')
+    return ("<ul>" + drop("Product", '<li><a href="@/product.html">How Ton\'y works</a></li><li><a href="@/compare.html">Compare</a></li>')
             + drop("Solutions", sol + '<li><a class="more" href="@/solutions.html">All solutions</a></li>')
             + drop("Features", fea + '<li><a class="more" href="@/features.html">All features</a></li>', " panel_wide")
             + '<li><a class="site-nav__top" href="@/pricing.html">Pricing</a></li><li><a class="site-nav__top" href="@/guides.html">Guides</a></li></ul>')
 
 
 def footer():
-    ul = lambda items: "<ul>" + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in items) + "</ul>"
+    ul = lambda items, cls="": f"<ul{cls}>" + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in items) + "</ul>"
     sol = [(s["name"], f'@/solutions/{s["slug"]}.html') for s in SOLUTIONS]
     fea = [(f["name"], f'@/features/{f["slug"]}.html') for f in FEATURES[:8]] + [("Show all", "@/features.html")]
+    com = [(f"Ton'y vs {compare.P[c].get('link', compare.P[c]['name'])}", f"@/compare/tony-vs-{c}.html") for c in compare.ORDER]
     return f'''<footer class="site-footer"><div class="container"><div class="site-footer__main">
 <div class="site-footer__brand"><a class="logo" href="@/index.html" aria-label="Ton'y Ai home">{LOGO.replace("eyes-h", "eyes-f").replace(" mark_live", "")}<span>Ton'y</span></a><p class="made">Made by <a href="https://telesads.org">Teles Ads</a></p><div class="social"><a href="{BOT}" aria-label="Open the Ton'y bot">{I("chat")}</a><a href="https://t.me/AiTeles">{I("tg")}Telegram channel</a></div></div>
 <nav class="site-footer__nav" aria-label="Footer">
-<div><h2>Product</h2>{ul([("How Ton'y works", "@/product.html"), ("Ton'y vs on your own", "@/compare.html"), ("Pricing", "@/pricing.html"), ("Guides", "@/guides.html")])}<h2>Teles Ads</h2>{ul([("telesads.org", "https://telesads.org"), ("@TelesAds", "https://t.me/TelesAds"), ("@AiTeles", "https://t.me/AiTeles")])}</div>
-<div><h2>Solutions</h2>{ul(sol)}<h2>Support</h2>{ul([("@Irugy", "https://t.me/Irugy"), ("@Teiead", "https://t.me/Teiead")])}</div>
+<div><h2>Product</h2>{ul([("How Ton'y works", "@/product.html"), ("Pricing", "@/pricing.html"), ("Guides", "@/guides.html")])}<h2><a href="@/compare.html">Compare</a></h2>{ul(com[:8])}{ul(com[8:], ' class="foot-more" id="foot-more"')}<button class="foot-btn" aria-expanded="false" aria-controls="foot-more"><span>Show more</span>{I("arrow")}</button></div>
+<div><h2>Solutions</h2>{ul(sol)}<h2>Support</h2>{ul([("@Irugy", "https://t.me/Irugy"), ("@Teiead", "https://t.me/Teiead")])}<h2>Teles Ads</h2>{ul([("telesads.org", "https://telesads.org"), ("@TelesAds", "https://t.me/TelesAds"), ("@AiTeles", "https://t.me/AiTeles")])}</div>
 <div><h2>Features</h2>{ul(fea)}</div></nav></div>
 <p class="site-footer__copy"><a href="@/privacy.html">Privacy</a><span>© 2026 Teles Ads. Founded by Shah Tosif. Ton'y is in beta.</span></p></div></footer>'''
+
+
+def clean(path):
+    """compare/x.html becomes compare/x, index.html becomes the root."""
+    return "" if path == "index.html" else re.sub(r"\.html$", "", path)
 
 
 written = []
 
 
-def page(path, title, desc, main, light=False, prefix=None):
+def page(path, title, desc, main, light=False, prefix=None, image="og.png"):
     p = prefix if prefix is not None else "../" * path.count("/")
     esc = lambda s: html.escape(s, quote=True).replace("&#x27;", "'")
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ton'y Ai", "applicationCategory": "BusinessApplication", "operatingSystem": "Telegram", "url": BOT, "inLanguage": ["en", "hi"],
@@ -176,6 +194,10 @@ def page(path, title, desc, main, light=False, prefix=None):
     if page_faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in page_faq]})
     page_faq.clear()
+    if page_crumbs:
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": re.sub("<[^>]+>", "", name), **({"item": f"{SITE}/{clean(u or path)}"} if SITE else {})} for n, (name, u) in enumerate(page_crumbs, 1)]})
+        page_crumbs.clear()
     body = f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header{" is-dark" if light else ""}" id="top"><div class="container site-header__bar"><a class="logo" href="@/index.html" aria-label="Ton'y Ai home">{LOGO}<span>Ton'y</span></a>
 <nav class="site-nav" id="site-nav" aria-label="Main">{nav()}</nav>
@@ -184,8 +206,8 @@ def page(path, title, desc, main, light=False, prefix=None):
 {footer()}'''
     used = sorted(set(re.findall(r"#i-(\w+)", body)))
     sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(ICONS[u] for u in used) + "</svg>"
-    og = (SITE or p.rstrip("/") or ".") + "/assets/img/og.png"
-    url = f"{SITE}/{'' if path == 'index.html' else path}"
+    og = (SITE or p.rstrip("/") or ".") + f"/assets/img/{image}"
+    url = f"{SITE}/{clean(path)}"
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,6 +239,8 @@ def page(path, title, desc, main, light=False, prefix=None):
 </html>
 '''
     out = out.replace('"@/', f'"{p}').replace("’", "'")
+    if SITE:  # links without .html, the same as the canonical addresses
+        out = re.sub(r'href="((?:\.\./)*|/)([\w/-]+)\.html(#[^"]*)?"', lambda m: f'href="{(m[1] or "") + ("" if m[2] == "index" else m[2]) or "./"}{m[3] or ""}"', out)
     f = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w").write(out)

@@ -337,7 +337,7 @@ h3 { font: 600 1.5rem/1.1 var(--head); font-stretch: 93%; letter-spacing: -.012e
 .faq button[aria-expanded=true] .i { transform: rotate(135deg); }
 .faq__a { display: grid; grid-template-rows: 1fr; overflow: hidden; }
 .js .faq__a { height: 0; visibility: hidden; transition: height .35s cubic-bezier(.25, .1, .25, 1), visibility 0s .35s; }
-.js .faq__a.is-open { visibility: visible; transition: height .35s cubic-bezier(.25, .1, .25, 1); }
+.js .faq__a.is-open { height: auto; visibility: visible; transition: height .35s cubic-bezier(.25, .1, .25, 1); }
 .faq__a p { max-width: 45rem; padding-bottom: 1.5rem; font-size: 1rem; line-height: 1.45; font-weight: 500; color: var(--muted); }
 .faq__a a { color: var(--accent); }
 
