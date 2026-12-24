@@ -1,0 +1,227 @@
+=== what-are-telegram-ads | Basics | plane | What are Telegram Ads? A plain guide for first-time advertisers
+D: Telegram Ads are short sponsored messages. Learn what they look like, where people see them and what you need to start.
+Telegram Ads are short messages that a business or channel owner pays to show inside Telegram. They are marked as ads, they contain a small piece of text, and they have a button that takes people somewhere: a channel, a bot or another page.
+## What one ad is made of
+- **The text.** Up to 160 characters, including spaces.
+- **The button.** It opens the link you chose.
+- **The targeting.** The places and people you want to reach.
+- **The bid and the budget.** What you pay per thousand views, and the most you want to spend.
+There is no long landing page inside the ad and no room for a speech. One clear idea has to do the work.
+## What makes them different
+On many platforms, ads follow a person around because of what they did last week. Telegram describes its system differently: ads are based on the topic of the channel where they appear, not on a profile of the reader. [Telegram's own guide](https://ads.telegram.org/getting-started) explains how this works.
+For you, that means one thing. You think less about "who is this user" and more about "what is this person reading right now".
+## What you need before you start
+1. Something to promote, such as a public channel or a working bot.
+2. One action you want people to take.
+3. A budget you can afford to learn with.
+4. An idea of who would care.
+You do not need a designer or a website. You do need a channel that looks alive, because every click lands there.
+## Where Ton'y fits in
+You can set up Telegram Ads yourself on Telegram's ad platform. Ton'y does the preparation in a chat: it suggests the targeting, writes the text and puts everything on one card for you to check. Nothing launches until you approve it.
+> I have a channel about indoor plants. Explain what a Telegram ad for it could look like.
+Q: Do people know it is an ad?
+A: Yes. Sponsored messages are marked as ads in Telegram.
+Q: Can I promote a bot?
+A: Yes. A channel or a bot can both be promoted, as long as it follows Telegram's ad rules.
+
+=== telegram-ads-glossary | Basics | book | Telegram Ads words, explained: CPM, CTR, targeting and more
+D: A small dictionary of the words you meet when you advertise on Telegram, with an example for each one.
+Ad tools love short names. Here are the ones you will meet most often, in normal language. Keep this page open during your first campaign.
+## Words about money
+| Word | What it means |
+| Budget | The most this campaign may spend |
+| CPM | The price for one thousand views of your ad |
+| Bid | The CPM you offer to pay |
+| Spend | What the campaign has used so far |
+| TON | The currency of your ad budget in Ton'y |
+| Credits | What you use to talk to Ton'y. They do not pay for ads |
+## Words about people
+| Word | What it means |
+| Targeting | Choosing where and to whom the ad is shown |
+| Topic | The subject of a channel, such as travel or food |
+| Audience | Everyone your targeting could reach |
+| Exclusion | A place where you do not want the ad |
+## Words about results
+| Word | What it means |
+| View | The ad was shown once |
+| Click | Someone tapped the ad |
+| CTR | Clicks divided by views, as a percentage |
+| Join | Someone subscribed to your channel |
+| Start | Someone opened your bot and pressed Start |
+## An example that uses all of them
+Imagine an ad with 10,000 views, 80 clicks and 30 joins. The CTR is 80 divided by 10,000, which is 0.8%. If you spent 5 TON, each join cost about 0.17 TON. These numbers are made up to show the maths. They are not a forecast.
+## When a word still makes no sense
+Ask in the chat. Ton'y explains its suggestions in plain words, and no question is too small.
+> What does CPM mean, and why does mine matter for a small budget?
+Q: Is a view the same as a person?
+A: No. One person can see an ad more than once, so views are usually higher than the number of people.
+Q: What is a good CTR?
+A: It depends on the topic, the audience and the text. Compare your own ads with each other before you compare with strangers.
+
+=== telegram-ad-160-characters | Basics | pen | What fits in 160 characters? Getting to know the Telegram ad format
+D: A Telegram ad gives you 160 characters. See how much that really is, and how to divide the space.
+160 characters is about two short sentences. Spaces and punctuation count too. That sounds like very little until you see what other people waste it on.
+## How long is 160 characters?
+Here is an example with 111 characters:
+> Dinner in 20 minutes, with what you already have at home. One new recipe every evening. No strange ingredients.
+There is still room for one more short sentence. Most ads do not need it.
+## A simple way to divide the space
+1. **What they get** (60 to 80 characters). The reason to care.
+2. **What makes it yours** (40 to 60 characters). A detail that others cannot copy.
+3. **What happens next** (up to 20 characters). Often the button already says this.
+## Things that use space and add nothing
+- "Welcome to our channel"
+- "The best channel about..."
+- Your full brand name, when the ad already shows where it leads
+- Two exclamation marks in a row
+- A list of six topics
+## Rules about style
+Telegram's [ad guidelines](https://ads.telegram.org/guidelines) limit gimmicky capital letters, too many emoji, odd spacing and symbols. Lists and line breaks in the text are restricted too. Write one or two normal sentences and you stay far away from trouble.
+## Count before you fall in love
+Write the text first, then count. If it has 190 characters, do not remove letters. Remove an idea.
+> Make this text shorter than 160 characters. Keep the part about five minutes and drop the rest.
+Ton'y writes its versions for this format, so you can compare several at once and pick the one that sounds like you.
+Q: Do emoji count as characters?
+A: They take space, and too many can lead to a declined ad. One that fits the topic is usually enough, and none is fine too.
+Q: Should I use all 160 characters?
+A: No. If 90 characters say it, stop at 90.
+
+=== where-telegram-ads-appear | Basics | eye | Where do Telegram Ads appear?
+D: Channels, bots and search: the places where a sponsored message can show up, and what each one is good for.
+Before you choose an audience, it helps to picture the moment when someone meets your ad. On Telegram, that moment can look quite different.
+## In public channels
+This is the classic place. Someone reads a channel and sees a sponsored message there. Telegram's guide says ads run in public channels with at least 1,000 subscribers.
+**The moment:** the person is already reading about a subject. An ad on the same subject feels natural.
+## In bots
+Sponsored messages can also appear in bots.
+**The moment:** the person is in the middle of a task. Short and practical works better than poetic.
+## In search
+Ads can appear when someone searches in Telegram. Here the search word matters more than anything else.
+**The moment:** the person wants something right now. If your ad answers that wish, half the work is done. Read more in our article on [search keywords](blog/search-keywords-telegram-ads.html).
+## Match the text to the place
+| Place | What people are doing | What your text should do |
+| Channel | Reading about a topic | Offer the next interesting thing |
+| Bot | Getting something done | Promise one useful result |
+| Search | Looking for something | Name exactly what they typed |
+## Start with one place
+It is tempting to be everywhere at once. With a small budget, that makes it hard to learn anything, because each place gets a few views. Choose the place that fits your goal, look at the result, then add the next.
+> My bot converts voice messages to text. Would you start in channels or in search, and why?
+Q: Will my ad appear in private chats between friends?
+A: No. Think of public channels, bots and search, not private conversations.
+Q: Can I choose the exact channels?
+A: Yes, you can choose specific channels, and you can also exclude some.
+
+=== telegram-ads-or-paid-posts | Basics | layers | Telegram Ads or a paid post in a channel: which one should you buy?
+D: Two ways to pay for attention on Telegram. Compare control, trust, length and risk before you decide.
+There are two common ways to pay for new readers on Telegram. You can run an official ad, or you can pay a channel owner to publish a post about you. Both can work. They are simply different purchases.
+## The short comparison
+| | Telegram Ads | Paid post |
+| Length | Up to 160 characters | As long as the owner allows |
+| Who publishes it | Telegram | The channel owner |
+| Whose voice | Yours | Often the owner's |
+| Choice of places | Many channels at once | One channel per deal |
+| Price | A bid per thousand views | A price you negotiate |
+| Rules | Telegram reviews each ad | You and the owner agree |
+## When an ad makes more sense
+- You want to test several audiences without writing to twenty owners.
+- You want to change the text and compare versions.
+- You want a clear limit on what you spend.
+## When a post makes more sense
+- Your product needs an explanation, a photo or a story.
+- One specific channel has exactly your readers, and they trust its author.
+- You have time to check the channel and agree on the details.
+## Careful with paid posts
+Ask the owner for recent view numbers on normal posts, not only the subscriber count. Agree on the date, how long the post stays up and what it links to. Make sure readers can tell that it is advertising, because many countries require that.
+## You can combine them
+Use ads to find out which message people react to. Then use the winning message as the opening line of a paid post. You learn cheaply and spend with more confidence.
+> Help me decide: my product needs two sentences of explanation. Is an ad enough?
+Q: Does Ton'y arrange paid posts with channel owners?
+A: No. Ton'y works with Telegram Ads. For larger or custom campaigns you can talk to Teles Ads at @TelesAds.
+Q: Which is cheaper?
+A: There is no fixed answer. Prices for both change with the topic, the country and demand.
+
+=== is-your-channel-ready-for-ads | Basics | check | Is your channel ready for ads? A ten-point check
+D: An ad brings people to your door. Use this ten-point check so they find a reason to stay.
+An ad can bring the right person to your channel. What they see in the next five seconds decides the rest. Go through this list before you pay for a single view.
+## The first impression
+1. **The name says what it is.** "Lena's Kitchen: 20-minute dinners" beats "Lena's World".
+2. **The photo works when it is tiny.** One shape or one face, no small text.
+3. **The description answers "what do I get?"** One or two sentences.
+## The content
+4. **The last post is recent.** Telegram also expects activity from channels that are promoted.
+5. **The last five posts match the ad.** If the ad promises recipes, the top five posts should not be holiday photos.
+6. **One post is pinned.** It welcomes new people and shows your best work.
+7. **There is enough to scroll.** Around ten good posts give a feeling for the channel.
+## The practical part
+8. **The link works.** Open it from another account.
+9. **The channel is public.** Ton'y can read public channels, and new people can look around before joining.
+10. **You have posts planned for the campaign days.** New readers should meet a living channel.
+## What to do with your score
+Nine or ten: go ahead. Six to eight: fix the weak points this evening, it rarely takes longer. Below six: spend a week on the channel first. The ad budget will still be there.
+## Ask for a second opinion
+> Read my public channel. If you had never seen it before, what would confuse you?
+[Channel reading](features/channel-reading.html) helps Ton'y understand your topic, and the answer often shows what a stranger would miss.
+Q: How many subscribers do I need before I advertise?
+A: You can promote a small channel. What matters more is that it looks active and clear.
+Q: Can I fix the channel while the ad is running?
+A: Yes, but every visitor before the fix sees the old version. It is better to do it first.
+
+=== why-telegram-ads-get-declined | Basics | shield | Why Telegram Ads get declined, and what to fix first
+D: Telegram reviews every ad. These are the common reasons for a decline and a calm way to fix each one.
+Telegram checks ads before they run. A decline is not a punishment and it does not mean your project is bad. Usually one detail breaks a rule.
+## Reasons in the text
+- **Shouting.** Words in capital letters, strange spacing, rows of symbols.
+- **Too many emoji.** Especially when they replace words.
+- **Unclear wording.** The reader cannot tell what is being promoted.
+- **Strong language,** also when some letters are hidden.
+- **Claims you cannot prove.** "Guaranteed profit" is the classic example.
+## Reasons behind the link
+The review does not stop at your text. The place it leads to must follow the rules too.
+- The channel has no recent activity.
+- The bot does not answer.
+- The page shows something different from what the ad promised.
+- The content belongs to a prohibited category.
+Telegram lists its prohibited content in the [ad guidelines](https://ads.telegram.org/guidelines). Examples are adult content, hate, deception, gambling and weapons. The list can change, so read the original before you plan a campaign in a sensitive field.
+## A calm way to fix it
+1. Read the reason you were given.
+2. Change that one thing. Do not rewrite everything at once.
+3. Open the link yourself, on a phone.
+4. Compare the ad with the first screen people see. Do they tell the same story?
+5. Submit again.
+## What not to do
+Do not try to hide the real content behind a harmless page. Telegram names this as a violation, and it can cost you the account.
+## Check it before you send it
+> Look at this ad text and tell me what could be a problem in the review: ...
+Ton'y can point out risky wording. The final decision always belongs to Telegram.
+Q: Can Ton'y guarantee that my ad is accepted?
+A: No. Telegram reviews every ad and makes the decision.
+Q: Is my money lost if an ad is declined?
+A: A declined ad is not shown, so it does not collect views.
+
+=== telegram-ads-beginner-mistakes | Basics | sliders | Nine beginner mistakes in Telegram Ads, and how to avoid them
+D: Most first campaigns fail for simple reasons. Nine common mistakes with a quick fix for each.
+Nobody is born knowing how to run ads. The good news: beginners tend to make the same mistakes, so you can skip most of them.
+## Before the launch
+**1. No clear goal.** "More attention" cannot be measured. "People join my channel" can.
+**2. Advertising an empty channel.** Three posts from last spring do not convince anybody. Use our [ten-point check](blog/is-your-channel-ready-for-ads.html).
+**3. Everything in one ad.** Four topics, two offers and a slogan do not fit into 160 characters. Pick one.
+**4. Targeting everybody.** An ad for everyone is written for no one. Describe one real reader.
+## During the campaign
+**5. Checking every ten minutes.** Early numbers jump around. Decide in advance when you will look.
+**6. Changing five things at once.** If the result improves, you will not know why.
+**7. Forgetting to post.** New people arrive, and the channel is silent for four days.
+## After the campaign
+**8. Looking only at clicks.** A click is a visit. A join is a result. Read both.
+**9. Learning nothing.** Write down three lines: what you tried, what happened, what you will change.
+## A first campaign that avoids all nine
+- One goal: joins.
+- One audience: people who read about your topic in one country.
+- One text, plus a second version to compare.
+- One budget you would not lose sleep over.
+- One day in the calendar to look at the result.
+> This is my first campaign. Keep the plan simple and warn me if I am about to make a typical mistake.
+Q: Is it bad if my first campaign does not work well?
+A: No. A small first campaign is mainly for learning what your readers react to.
+Q: Do I need ads experience to use Ton'y?
+A: No. Ton'y guides you and explains its suggestions.
+

@@ -1,0 +1,227 @@
+=== choose-countries-for-ads | Targeting | globe | How to choose countries for a Telegram campaign
+D: Language, time zone, delivery and price: five questions that lead you to the right country, or two.
+"Everywhere" is not a country. The more places you add, the thinner your budget is spread and the harder it is to read the result.
+## Five questions
+1. **Where are your readers now?** If your channel has statistics, look there first.
+2. **Can they use what you offer?** A bakery needs people who can walk in. A language channel does not.
+3. **Do they read your language comfortably?** Not "a little".
+4. **When are they awake?** News at midnight is old by breakfast.
+5. **Can you afford to learn there?** Prices for ads differ between countries.
+## Three common situations
+**You are local.** Choose your country, and use topics or channels that are close to your city.
+**You are online and speak one language.** Choose the country where most of your current readers live. Add a second one only after the first works.
+**You speak a language that is used in many countries.** Do not add them all. Start with the one whose habits you know best, because jokes, prices and holidays differ.
+## One country or two?
+With a small budget, one. With two, keep them in separate campaigns so that you can compare them. A mixed campaign shows an average, and averages hide the interesting part.
+## Do not forget the text
+If you target India, a price in dollars feels far away. If you target the UAE, remember that many readers use English as a second language. Small changes make an ad feel local.
+> Most of my readers are in India, some are in the UAE. Should I start with one country or two? Explain why.
+Ton'y suggests countries as part of the [targeting](features/targeting.html), and you can ask for the reason behind each one.
+Q: Can I exclude a country?
+A: You decide which countries are in the plan. Check the targeting on the campaign card before you approve.
+Q: Which country is the cheapest?
+A: Prices change with demand. A cheap view is only useful if the person could really become your reader.
+
+=== choose-languages-for-ads | Targeting | chat | Which language should your Telegram ad be in?
+D: The language of the ad, the channel and the audience should match. How to choose when people speak more than one.
+There are three languages in every campaign: the one in your ad, the one in your channel and the one your audience reads. Trouble starts when they are not the same.
+## The simple rule
+Write the ad in the language of the channel it leads to. Someone who taps a Hindi ad and lands in an English channel feels tricked, even if they speak both.
+Telegram also expects the language of the ad to match the place where it is shown.
+## When your readers speak two languages
+In many countries people chat in one language and read news in another. Look at the comments under your posts. The language people choose when they write to you is a strong hint.
+| Your channel | Your ad |
+| English only | English |
+| Hindi only | Hindi |
+| Mixed | The language of your last ten posts |
+| Two separate channels | Two campaigns, one for each |
+## Do not translate word by word
+An ad is short, so a clumsy word stands out. Translate the idea. Then ask a native speaker one question: "Would you say it like this?"
+> Dinner idea, sorted.
+Try to translate that literally and you will see the problem. In another language, "One new dinner recipe every evening" may work much better.
+## Test languages like texts
+Two languages mean two campaigns with the same idea, days and budget. After that you know which readers react, not only which ones exist.
+## Talking to Ton'y
+The app is available in English and Hindi. You can discuss your campaign in either and ask for ad texts that fit your channel.
+> My channel is in Hindi, but many readers comment in English. Which language would you use for the ad?
+Q: Can I put two languages into one ad?
+A: It rarely works in 160 characters. Each half has too little space to convince anyone.
+Q: Should I use local slang?
+A: Only if your channel does. Slang that feels borrowed is worse than plain words.
+
+=== find-similar-channels | Targeting | search | How to find similar channels for your ad
+D: Your next readers already follow something. Where to look for channels like yours, and how to judge them.
+Your future subscribers are reading something right now. If you know which channels, you know where an ad could meet them.
+## Five places to look
+1. **Your own readers.** Ask them which other channels they like. A simple poll does it.
+2. **Telegram's similar channels.** When you join a public channel, Telegram can show others with a similar audience.
+3. **Search.** Type the words your readers would type, not the expert terms.
+4. **Forwarded posts.** Look at where the posts in your field come from.
+5. **Neighbour topics.** Marathon runners also read about food and sleep.
+## How to judge a channel
+Do not stop at the subscriber count. Scroll through the last two weeks.
+- Are there new posts?
+- Do views look normal compared with the number of subscribers?
+- Do people react or comment?
+- Would your ad feel like a natural next read?
+- Is it public, with at least 1,000 subscribers? Ads run in channels of that size.
+## Build a short list
+Ten good channels are better than a hundred random ones. Sort them into three groups:
+| Group | Example for a cooking channel |
+| Very close | Other quick-dinner channels |
+| Close | Healthy eating, meal planning |
+| Neighbour | Family life, saving money |
+Start with the first two. Keep the third for later tests.
+## Let Ton'y suggest, then edit
+> Read my channel and suggest ten similar public channels. Tell me in a few words why each one fits.
+Read the reasons. If one makes no sense, say so. You know your field better than anyone, and the list improves when you argue with it.
+Q: Is it unfair to advertise in a competitor's channel?
+A: Ads in public channels are a normal part of Telegram. Be respectful: talk about yourself, not about them.
+Q: Can Ton'y read private channels?
+A: No. Channel reading works with public Telegram channels.
+
+=== choose-ad-topics | Targeting | hash | Choosing topics for your Telegram ad: closer is not always better
+D: Topics put your ad next to the right content. Learn to pick the obvious one, the neighbour and the surprise.
+A topic is the subject of the channels where your ad may appear. It is the fastest way to describe an audience, and also the easiest one to get lazy with.
+## The obvious topic
+A channel about budget travel chooses "Travel". Correct, but everybody else in travel does the same, from airlines to hotels. Your small ad stands between big ones.
+## The neighbour topic
+Who else would love budget travel? Students. People who work remotely. Photographers. In those channels your ad may be the only one about travel, and it feels fresh.
+## The surprise topic
+Think about the problem you solve, not about your subject. A channel with five-minute English lessons solves "I have no time". Podcasts, commuting and career channels have the same readers.
+## A small exercise
+Write your subject in the middle of a page. Around it, write the answers to these questions:
+- What do my readers do in the evening?
+- What do they want to become better at?
+- What do they complain about?
+- What else do they spend money on?
+Every answer is a possible topic.
+## Start with two
+Take the obvious one and one neighbour. Run them separately, with the same text. After the test you know if the neighbour is a real friend.
+## Adapt one line
+The same ad can lose its magic in another topic. For students, "Asia for the price of a phone" works. For photographers, "Quiet temples, early light, cheap buses" is closer.
+> My channel is about budget travel in Asia. Suggest one obvious topic, two neighbours and one surprise, with reasons.
+Q: How many topics should I choose?
+A: For a first campaign one or two are enough. More topics make the result harder to read.
+Q: What if my niche has no matching topic?
+A: Use specific channels or search keywords instead. Ton'y can suggest both.
+
+=== search-keywords-telegram-ads | Targeting | search | Search keywords for Telegram Ads: think like someone typing with one thumb
+D: People who search want something now. How to collect short, real search words for your campaign.
+Search is different from reading. A person who types "learn guitar" into Telegram has just told you what they want. Your job is to be the obvious answer.
+## How people really search
+They type with one thumb, in lower case, with two or three words. They do not type "professional guitar education for adult beginners".
+| Expert words | Search words |
+| Culinary inspiration | easy dinner |
+| Language acquisition | learn english |
+| Personal finance | save money |
+| Fitness programme | home workout |
+## Four ways to collect them
+1. **Read your comments.** People describe their problem in their own words there.
+2. **Ask three friends.** "What would you type to find this?" Do not help them.
+3. **Use the search yourself.** See what comes up, and whether it fits.
+4. **Think of the moment before.** Someone who needs your packing list types "japan trip", not "packing list".
+## Sort them
+- **Direct:** they name what you offer. Start here.
+- **Problem:** they name what hurts. Often good, sometimes too wide.
+- **Brand names of others:** be careful. Do not pretend to be somebody else.
+## Make the ad repeat the word
+If the search was "easy dinner", an ad that begins with "Easy dinners" feels like an answer. An ad that begins with "Culinary moments" feels like a mistake.
+## Clean the list
+Remove words with a second meaning. "Python" brings programmers and people with snakes.
+> Suggest fifteen short search words for my channel about home workouts. Mark the ones that could mean something else.
+Q: How many keywords do I need?
+A: Begin with five to ten good ones. A long list of weak words spreads the budget.
+Q: Can I use the same keywords in two languages?
+A: Make a separate list for each language. People rarely search with a literal translation.
+
+=== exclude-channels-from-ads | Targeting | close | What to leave out: exclusions that save your ad budget
+D: Good targeting is also a list of places you do not want. How to choose exclusions without overdoing it.
+Everyone plans where an ad should appear. Fewer people plan where it should not. A short list of exclusions can protect both your budget and your name.
+## Who does not need to see your ad
+**People who already have you.** Your own channels are the first exclusion. Paying to reach your own subscribers is a sad way to spend money.
+**Places that do not fit your name.** A children's book shop does not want to stand next to horror stories, even if the readers are parents.
+**Places that confuse the subject.** You sell running shoes. "Running a business" is a different kind of running.
+## How to find them
+1. Look at the topics on your card and ask what else could hide behind each word.
+2. Search for your keywords and note the channels that clearly do not fit.
+3. After a few days, look at the result and remove what brings clicks but no joins.
+## Do not overdo it
+Each exclusion makes the audience smaller. If you remove everything that is not perfect, the ad may have nowhere to run. Exclude what is clearly wrong and leave the unknown for the test.
+| Exclude | Keep and test |
+| Your own channels | Neighbour topics |
+| Content that harms your name | Smaller channels you do not know |
+| Clear misunderstandings | A different age group |
+## Think about it early
+According to [Telegram's guide](https://ads.telegram.org/getting-started), the targeting of an ad cannot be changed after it is created. You would create a similar ad with new settings. So the best moment for exclusions is before you approve.
+> Look at the targeting we have. Which places could bring the wrong people? Suggest what to exclude.
+Q: Can I exclude specific channels?
+A: Yes. Telegram Ads allow you to name channels where an ad should not be shown.
+Q: Should I exclude competitors?
+A: Usually not. Their readers like your subject. Exclude them only if you have a good reason.
+
+=== narrow-or-broad-audience | Targeting | target | Narrow or broad audience? How to decide with a small budget
+D: A narrow audience teaches you faster. A broad one gives you more room. When to use which.
+Ask ten advertisers and you get ten opinions. The useful answer depends on two things: your budget, and how much you already know.
+## What narrow gives you
+- The text can be specific, because you know who reads it.
+- You see quickly if the idea works for these people.
+- Small budgets are enough for a clear answer.
+The price: there may be few people, and the ad may be shown slowly.
+## What broad gives you
+- More room to spend and more people to reach.
+- Surprises. Sometimes the best readers are not the ones you expected.
+The price: the text must work for everyone, and you need more budget to learn something.
+## A simple decision table
+| Your situation | Start |
+| First campaign | Narrow |
+| Small budget | Narrow |
+| A narrow test worked well | A little broader |
+| You do not know who your readers are | Two narrow tests, side by side |
+| The ad is hardly shown | Broader |
+## Widen in steps
+Do not jump from one topic to twenty. Change one thing: add a neighbour topic, or a second country. If the result stays good, take the next step.
+## Three sizes of the same audience
+**Narrow:** people in India who read channels about home workouts, in English.
+**Medium:** people in India who read about fitness and health, in English.
+**Broad:** people in India who read in English.
+You can feel how the ad text has to become more general with each step.
+> Give me a narrow, a medium and a broad version of my audience. Which one would you start with, and what would make you change your mind?
+Q: Can an audience be too narrow?
+A: Yes. If the ad gets almost no views after a while, the audience or the bid is probably too small.
+Q: Does better targeting guarantee results?
+A: No. It takes away some guesswork. The text and the channel still have to convince people.
+
+=== describe-your-ideal-reader | Targeting | users | Describe one reader, and the targeting gets easier
+D: A ten-minute exercise: turn "everyone interested in fitness" into a person you can write to.
+"Men and women, 18 to 55, interested in fitness." That sentence describes half a city. You cannot write to half a city. You can write to Priya.
+## Meet one reader
+Priya is 34. She works in an office, she used to run, and she has twenty minutes after the children are asleep. She does not want a gym. She wants to stop feeling guilty.
+She is invented, but every detail helps:
+| Detail | What it changes |
+| Twenty minutes | The promise in the ad |
+| After the children sleep | Quiet exercises, evening posts |
+| Used to run | She is not a beginner, do not talk down |
+| No gym | Topics like home and family, not bodybuilding |
+| Feels guilty | A kind tone |
+## How to build your own
+1. Think of someone who really wrote to you, or three people mixed together.
+2. Write what they did an hour before they saw your ad.
+3. Write what they are tired of.
+4. Write the sentence they would use to recommend you to a friend.
+The fourth line is often an excellent ad.
+## Use the description everywhere
+- **Topics and channels:** where does this person read?
+- **Search words:** what would they type?
+- **Text:** what would they answer yes to?
+- **Pinned post:** what do they need first?
+## Give it to Ton'y
+> My reader is Priya, 34, office job, two children, twenty minutes in the evening, no gym. Plan the audience and write two ads for her.
+This works better than a list of interests, because it carries the mood as well as the facts.
+## Then check with reality
+After the campaign, look at who joined and what they write. Update the person. Good descriptions get more precise every time.
+Q: What if I have two very different readers?
+A: Plan two campaigns. One text for two people usually convinces neither.
+Q: Is it a problem that the person is invented?
+A: No, as long as you base it on real messages and correct it when you learn more.
+

@@ -1,0 +1,241 @@
+=== how-to-write-a-telegram-ad | Ad copy | pen | How to write a Telegram ad people want to tap
+D: A step-by-step method for a short ad: find the reason, add a detail, cut the rest and read it aloud.
+Good ad copy rarely starts with clever words. It starts with a clear reason for one kind of person. Once you have that, the writing is short work.
+## Step 1. Finish this sentence
+"People join because..." Write five endings. Do not judge them yet. For a language channel it could be:
+- because lessons take five minutes
+- because the teacher explains mistakes kindly
+- because they can listen on the bus
+## Step 2. Choose the one that surprises
+Everybody says "useful" and "interesting". Look for the ending that a competitor could not copy without lying.
+## Step 3. Say it to one person
+Compare these two:
+> Learn English with our professional channel for all levels.
+> Forgot your school English? Five minutes a day, one small lesson, no homework.
+The second one talks to somebody. You can almost see who it is.
+## Step 4. Add one fact
+A fact makes the promise believable: a time, a frequency, a place, a format. "Every morning at eight" is stronger than "regularly".
+## Step 5. Cut
+Remove the greeting, the brand history and every word that ends in an exclamation mark. Stay inside [160 characters](blog/telegram-ad-160-characters.html).
+## Step 6. Read it aloud
+If you would feel silly saying it to a friend, change it.
+## Let Ton'y do the first draft
+Blank pages are the hardest part. Give Ton'y your five endings and ask for versions.
+> People join because lessons take five minutes and nobody laughs at mistakes. Write three short ads, all different.
+Then react like an editor: keep a word here, change the tone there. Your opinion makes the text yours. More about this on the [ad copy](features/ad-copy.html) page.
+Q: How many versions should I write?
+A: Two or three that are truly different. Ten versions with one changed word teach you little.
+Q: Should the ad mention the channel name?
+A: Only if people already know it. Otherwise use the space for the reason to join.
+
+=== first-words-of-an-ad | Ad copy | bolt | The first five words: how to open a Telegram ad
+D: Readers decide quickly. Seven ways to open a short ad, with examples you can adapt.
+Someone is scrolling. Your ad has the length of a breath. The first five words decide if the other twenty are read at all.
+## Seven openings that work in a small space
+**1. The question they already ask themselves**
+> Tired of cooking the same three dinners?
+**2. The result, first**
+> A packed suitcase in ten minutes.
+**3. The number**
+> One photo tip a day.
+**4. The person**
+> For parents who read on the train.
+**5. The honest contrast**
+> Finance news without the shouting.
+**6. The moment**
+> Sunday evening. Your week is not planned yet.
+**7. The plain fact**
+> Every new museum exhibition in Dubai, in one channel.
+## Openings to retire
+- "Welcome to..." The reader has not decided to come in yet.
+- "We are a team of..." They will care later, maybe.
+- "Did you know that..." Often followed by something they knew.
+- "Attention!" Real news does not need it.
+## How to find yours
+Look at the posts your readers forwarded most. The first line of a popular post is often a ready-made ad opening. You have tested it already without knowing.
+> Read my channel. Which topics would make a strong first line for an ad? Give me three openings.
+## Test the opening, not the whole ad
+Keep the second half the same and change only the first words. The comparison is clean, and you learn something you can use again. Here is how to [test two texts](blog/test-two-ad-texts.html).
+Q: Can I start with a question?
+A: Yes, if the honest answer from your reader is "yes, that's me". Avoid questions that anyone could say no to.
+Q: Is it fine to start with an emoji?
+A: One fitting emoji can be fine. Words usually say more, and Telegram limits excessive emoji.
+
+=== telegram-ad-examples | Ad copy | layers | 16 Telegram ad examples you can make your own
+D: Short ad texts for channels, bots, shops and communities. Take the pattern, change the facts.
+These are written examples, not ads from real customers. Use them as patterns. Replace the details with facts that are true for you.
+## For channels
+> Simple recipes for busy evenings. One idea a day, ready in 20 minutes.
+> Travel in Asia on a small budget. Routes, prices and honest mistakes.
+> One word of Turkish every morning. With a sentence you can really use.
+> The news about space, told calmly. Three minutes, every evening.
+## For bots
+> Send a voice message, get the text back. No more listening twice.
+> Split the restaurant bill without the awkward maths.
+> Forget birthdays? This bot does not.
+> Take a photo of your plant and ask what it needs.
+## For shops and local businesses
+> Handmade candles from Sharjah. New scents every month, shown here first.
+> Fresh bread in Andheri. See what comes out of the oven today.
+> Second-hand cameras, checked by hand. New arrivals every Friday.
+> Our repair shop answers questions here. Ask before you buy a new phone.
+## For communities and learning
+> Freelance designers share what they charge, and why. Come and compare.
+> Prepare for your first marathon with people who are just as nervous.
+> A quiet group for people who write. One exercise a week.
+> Learn to read a balance sheet, one small example at a time.
+## What they have in common
+- One idea each.
+- A detail you can picture.
+- No promise that depends on luck.
+- Normal sentences, no capitals, no pressure.
+## Make one yours
+> I like the pattern "Send X, get Y back". Write three ads like that for my bot, which turns receipts into a table.
+Q: Can I copy these texts?
+A: You can use the patterns. Change the facts so that the ad is true for your channel or product.
+Q: Do these texts always work?
+A: No text works for every audience. Test two versions and keep the better one.
+
+=== test-two-ad-texts | Ad copy | sliders | How to test two ad texts without fooling yourself
+D: A fair test needs one difference, the same conditions and some patience. A simple routine for small budgets.
+You have two texts and you like both. Good. Let readers decide, but give both a fair chance.
+## Change one thing
+Decide what question you are asking. "Does a question work better than a fact?" is a real question. "Which of these totally different ads is better?" gives you a winner and no lesson.
+| Test | Version A | Version B |
+| Opening | Tired of long lessons? | Lessons of five minutes |
+| Detail | Every morning | On your way to work |
+| Tone | Friendly and light | Calm and exact |
+## Keep everything else the same
+The same audience, the same days, the same budget for each version. If A runs on a Monday in India and B on a Saturday in Germany, you are testing the calendar.
+## Wait for enough numbers
+Ten clicks against seven clicks means nothing. Small numbers move by accident. Before you start, decide on a date or an amount of views at which you will look, and do not judge earlier.
+## Read more than one number
+Imagine this made-up result:
+| | Version A | Version B |
+| Views | 8,000 | 8,000 |
+| Clicks | 72 | 48 |
+| Joins | 18 | 24 |
+A was tapped more often. B brought more subscribers, probably because it described the channel better. If your goal is joins, B wins.
+## Write the lesson down
+One line is enough: "Our readers react to a time of day more than to a question." After five tests you own something no competitor has.
+> Compare these two texts. What exactly is different, and is it only one thing?
+Q: Can I test three texts at once?
+A: You can, but each one gets a smaller share of the budget and you wait longer for a clear answer.
+Q: What if both perform the same?
+A: Then that difference does not matter to your readers. Keep the one you prefer and test something bigger.
+
+=== ad-tone-of-voice | Ad copy | chat | Finding a tone of voice for your ads
+D: Friendly, calm, playful or exact? Choose a tone that fits your channel and describe it so that others can write in it.
+Two ads can say the same thing and feel like two different people. That feeling is the tone. It should match what readers find after the tap.
+## The same message in four tones
+**Friendly:** "Dinner again? We have an idea for tonight."
+**Calm:** "One dinner recipe a day. Simple and tested."
+**Playful:** "Your fridge has potential. We can prove it."
+**Exact:** "Dinner recipes with up to 7 ingredients and 20 minutes."
+None of them is wrong. A channel full of jokes should not have the calm ad, and a channel for accountants should probably not have the playful one.
+## Find your tone in three questions
+1. How would a regular reader describe your channel in one word?
+2. Which of your posts sounds most like you?
+3. What would you never say?
+The third question is the most useful one. "Never say cheap" or "never joke about money" keeps a tone together better than a page of rules.
+## Write a tiny guide
+- We sound like: a neighbour who cooks well.
+- We use: short sentences, everyday words.
+- We avoid: "best", "unique", exclamation marks.
+- We say "you", not "users".
+Send it to Ton'y once at the start of the conversation.
+> Our tone: a neighbour who cooks well. Short sentences, no superlatives. Write two ads in that tone.
+## When the tone is off
+Do not say "make it better". Say what you heard. "Too excited", "sounds like a bank", "a teenager would laugh at this". That kind of feedback gives a clear direction.
+Q: Should ads in another language keep the same tone?
+A: Keep the feeling, not the exact words. Jokes and politeness work differently in each language, so ask a native speaker to read it.
+Q: Can Ton'y match my channel's tone?
+A: It can read your public channel to understand the topic, and you can describe the tone in your own words.
+
+=== honest-ad-promises | Ad copy | heart | Ad promises you can keep
+D: Big promises bring clicks and quick goodbyes. How to write something strong that is still true.
+"Earn from day one." "Fluent in two weeks." "The only channel you need." Such lines get attention. Then people arrive, compare the promise with reality, and leave.
+## What a broken promise costs
+- You pay for the click and lose the reader.
+- The ad can be declined in the review.
+- People remember the feeling, even when they forget your name.
+## Swap the result for the experience
+You cannot promise what will happen in someone's life. You can promise what they will find.
+| Hard to keep | Easy to keep |
+| Speak fluently in two weeks | A five-minute lesson every morning |
+| Double your money | One chart explained every day |
+| Lose weight fast | Lunch ideas with calories listed |
+| Go viral | Three post ideas every Monday |
+The right column is also more concrete. It tells people what tomorrow looks like.
+## The three-post test
+Take your ad and open your last three posts. Does each one support the promise? If only one does, either change the ad or publish more of what you promise.
+## Careful topics
+Money, health and legal topics need extra care. Do not promise profits, cures or outcomes. Some subjects are restricted in Telegram's [ad guidelines](https://ads.telegram.org/guidelines), and local law may add more rules.
+## Confidence without exaggeration
+Being honest does not mean being shy. "We test every recipe twice" is a strong line, if you do.
+> Check this ad for promises I may not be able to keep, and suggest an honest version that is just as interesting.
+Q: Can I write "the best channel about..."?
+A: Avoid it. Nobody can check it, everybody says it, and it uses space you need for a real reason.
+Q: Can Ton'y promise me a number of subscribers?
+A: No. Nobody can honestly promise a number of clicks or subscribers.
+
+=== call-to-action-telegram | Ad copy | target | One ad, one action: calls to action for Telegram
+D: Join, open, try or read? Choose one next step and make sure the first screen after the tap continues it.
+An ad with two requests usually gets neither. Decide on one action, then build the text and the first screen around it.
+## Pick the action that matches your goal
+| You want | Ask people to | They should land on |
+| Subscribers | Look inside, join | The channel, with a good pinned post |
+| Bot users | Try one thing | The bot, with a clear first message |
+| Readers for one post | Read it | That exact post |
+| Customers | See the offer | The place where they can ask or buy |
+## Do you need the words at all?
+The ad has a button. Often it already tells people what to do, so "click here to join our channel now" repeats it and costs a quarter of your space. Use the text for the reason, and let the button do the asking.
+A few words can help when the next step is unusual:
+- "Send it a photo."
+- "Ask your first question."
+- "Start with the pinned list."
+## The step after the tap
+Most lost readers are lost here. The ad said "20-minute dinners" and the first thing they see is a birthday greeting. Continue the sentence you started:
+**Ad:** One dinner idea a day, ready in 20 minutes.
+**Pinned post:** New here? These are our five most-cooked 20-minute dinners.
+## No false hurry
+"Only today" works when it is true. If your channel is open every day, readers will notice.
+## Try it with Ton'y
+> My goal is that people send their first photo to my bot. Write an ad that makes that step feel easy.
+On the [campaign card](features/campaign-preview.html) you see the ad with the rest of the plan. Check that the text, the link and the goal still tell the same story.
+Q: Can I link to a single post?
+A: Yes, posts in public channels have their own links. Check how the page looks to someone who is not a member.
+Q: What is the best call to action?
+A: The one that describes the next real step in the fewest words.
+
+=== shorten-ad-text | Ad copy | minus | How to cut a long ad down to size
+D: Your draft has 250 characters and every word feels important. A cutting routine with a worked example.
+Everyone writes too long at first. Cutting is a separate job, and it is easier when you follow an order.
+## The draft
+> Welcome to our wonderful channel about travelling! Here you will find lots of interesting and useful information about budget trips in Asia, including routes, hotels, visas, food and much more, written by people who really live there. Join us today!
+That is about 250 characters. The limit is 160.
+## Cut 1: the greeting and the goodbye
+"Welcome to our wonderful channel" and "Join us today!" go first. The ad already leads there.
+## Cut 2: empty adjectives
+"Interesting and useful information" describes every channel on earth. Out.
+## Cut 3: the list
+Routes, hotels, visas, food and much more. Keep the two that people ask about most.
+## Cut 4: keep the treasure
+"Written by people who really live there" is the best part, and it was hiding at the end. Move it to the front.
+## The result
+> Budget trips in Asia, written by people who live there. Routes, visas and what things really cost.
+Under 100 characters, and it says more.
+## A checklist for your own text
+- Can the first word be a real word instead of "Welcome"?
+- Does every adjective tell me something new?
+- Are there more than three things in a list?
+- Is the best detail at the end? Move it.
+- Would the ad still be true for a competitor? Then add something only you can say.
+## Ask for cuts, not for a rewrite
+> Cut this text to 120 characters. Do not add new ideas. Tell me what you removed.
+The last sentence is useful. You see what was lost and can bring one thing back.
+Q: Is shorter always better?
+A: No. Short and vague is worse than a little longer and clear. Cut what says nothing, keep what helps someone decide.
+Q: Can I shorten words to save space?
+A: It is better not to. Odd abbreviations look careless and can be a problem in the review.
+

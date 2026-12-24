@@ -1,0 +1,236 @@
+=== advertise-travel-channel | Ideas by niche | globe | Telegram ads for a travel channel: ideas, words and audiences
+D: Travel is a crowded topic. How a small channel can stand out with one route, one price or one honest mistake.
+Everybody loves travel, which is exactly the problem. Airlines, hotels and thousands of channels talk about it. A small channel wins by being smaller still.
+## Find your corner
+"Travel" is a department store. These are corners:
+- Night trains in Europe
+- Asia for less than a student's rent
+- Weekend trips from Mumbai without a car
+- Travelling with a toddler
+- Museums that nobody queues for
+## Ads that show a corner
+> Weekend trips from Mumbai by train. One route every Thursday, with prices.
+> We missed the last ferry so you do not have to. Honest travel notes from Greece.
+> Night trains in Europe: which bed to book and which to avoid.
+## Who might read this
+| Idea | Topics to try | Search words |
+| Weekend trips | City life, photography | weekend trip |
+| Budget Asia | Students, remote work | cheap flights |
+| With a toddler | Family, parenting | travel with kids |
+## Think about the season
+People dream months before they pack. An ad for summer trips can start in spring. An ad for "what to do this weekend" should run on Wednesday and Thursday, not on Sunday evening.
+## Prepare the landing
+Pin the best route, not a map of all countries. Show one complete example with times, prices and a photo that you took yourself. Prices need a date, because old prices disappoint people.
+## Start the plan
+> My channel is about weekend trips by train from Mumbai. Suggest an audience of people who would really go, and three ads that name one route.
+Q: Should I show prices in the ad?
+A: A price is a strong detail, if it is true on the day people see it. "From" with a date in the post is safer.
+Q: Can I advertise bookings?
+A: You can promote a channel, product or bot. Check Telegram's ad rules and the travel laws that apply to you.
+
+=== advertise-food-channel | Ideas by niche | heart | Telegram ads for a food or recipe channel
+D: Hungry people decide fast. Angles, example ads and audiences for recipe channels.
+Nobody needs another "delicious recipes" channel. But almost everybody needs an answer to "what do I cook tonight with half an onion?"
+## Choose your angle
+**Time:** ready in 20 minutes.
+**Money:** dinner for four under a fixed price.
+**Things at home:** no special shopping.
+**People:** for students, for one person, for children who hate vegetables.
+**Place:** recipes from your grandmother's village.
+One angle per ad. "Fast, cheap, healthy and traditional" is four channels.
+## Example ads
+> Half an onion, two eggs, no plan? One simple dinner idea every evening.
+> Lunch for the office that still tastes good at noon. New idea every Sunday.
+> Recipes from Kerala, cooked in a small city kitchen.
+## Timing is half the recipe
+Think about when people are hungry or helpless. The hour before dinner is a better moment to publish than midnight. For meal plans, Sunday morning is natural.
+## Audiences
+- **Close:** cooking, healthy eating
+- **Neighbours:** family life, saving money, fitness
+- **Search words:** easy dinner, lunch ideas, what to cook
+## Before the ad starts
+Look at your last ten photos. Are they clear and bright? Then check that each recipe has the time, the number of ingredients and the steps in one post. New readers will test you with exactly one recipe. If it works, they stay.
+## Careful with health words
+"Healthy" is fine. "Cures", "detox" and "lose 5 kilos" are promises you cannot keep, and they can cause problems in the review.
+> Read my cooking channel. Which angle is strongest: time, money or ingredients? Write one ad for each.
+Q: Do I need a picture in the ad?
+A: Not necessarily. A short text that makes people picture a dish can be enough.
+Q: Which recipe should I pin?
+A: The one people cooked and wrote to you about. Easy beats impressive.
+
+=== advertise-news-channel | Ideas by niche | bell | Growing a news or topic channel with Telegram ads
+D: People have enough news. They look for less noise. How to advertise a channel that sorts and explains.
+Hardly anyone wakes up wishing for more news. Many people wish for less, but better. That wish is your ad.
+## Sell the filter, not the flood
+"All the latest news, 24 hours a day" describes a problem. These describe a solution:
+> Five things that happened in Dubai today. Every evening, two minutes.
+> Technology news without the shouting. One story a day, explained.
+> What the city council decided this week, in normal words.
+## Three questions before you plan
+1. **What do you leave out?** This is your real promise.
+2. **When do you publish?** A fixed time turns readers into regulars.
+3. **How do you check facts?** One line about it in the description builds trust.
+## Audiences
+Local news needs a place: choose the country and look for city channels. Topic news needs a subject: technology, science, football, law. Do not mix them in one campaign.
+## Handle sensitive subjects with care
+Politics, conflicts and accidents touch people's lives. Ads that use fear are unpleasant to read, and Telegram's rules limit some content. Advertise how you work, not the worst headline of the week.
+## Do not advertise yesterday's news
+An ad needs time for review and then runs for several days. A headline is old by then. Promote the format, because the format is still true next week.
+| Too short-lived | Lasts |
+| Storm hits the coast tonight | Weather warnings for the coast, checked twice |
+| Phone X is out today | New phones, tested for a week before we write |
+> My channel sums up city news every evening. Write three ads that promise less noise, without naming a single event.
+Q: Can I advertise a political channel?
+A: Read Telegram's current ad guidelines first. Political content can be restricted, and local law may apply.
+Q: How do I show that the channel is trustworthy?
+A: Name your sources in the posts, correct mistakes openly and say who runs the channel.
+
+=== advertise-education-channel | Ideas by niche | book | Telegram ads for teachers, courses and learning channels
+D: Learners have heard every big promise. Show them one small lesson instead.
+People who want to learn have usually given up once before. They do not need a bigger promise. They need a smaller first step.
+## Show the size of the step
+> One word of Turkish every morning, with a sentence you can use at lunch.
+> Learn to read a balance sheet. One small example a day, no jargon.
+> Maths for parents who want to help with homework again.
+Each ad tells you how long it takes and for whom it is.
+## Offer a taste, then the course
+If you sell a course, do not send people from the ad straight to the price. Send them to a channel where they can learn something in the first two minutes. Those who like your way of explaining will ask about the course themselves.
+## Audiences beyond "education"
+| You teach | Also think of |
+| Languages | Travel, moving abroad, career |
+| School maths | Parenting |
+| Design | Freelancers, small business |
+| Public speaking | Career, start-ups |
+| Music | Podcasts, hobbies |
+## Seasons for learners
+New year, the end of the holidays and the weeks before exams are natural moments. In between, small daily habits work better than big plans.
+## Words to avoid
+"Fluent in 30 days", "guaranteed certificate" and "secret method" make experienced learners run. Say what is true: how often, how long, for which level. More on that in [ad promises you can keep](blog/honest-ad-promises.html).
+## Prepare the channel
+Pin lesson one. Not lesson 212, not the price list. Someone who has just arrived wants to begin at the beginning.
+> I teach Turkish to adults. They have ten minutes a day and are afraid of grammar. Plan an audience and three kind, honest ads.
+Q: Can I advertise a paid course?
+A: Yes, if it follows Telegram's rules. Be clear about what costs money when people arrive.
+Q: What is a good first lesson to pin?
+A: One that a complete beginner can finish in five minutes and use the same day.
+
+=== advertise-trading-channel | Ideas by niche | chart | Advertising a trading or crypto channel, the careful way
+D: Finance ads face more doubt and stricter rules. How to describe your channel without promising profit.
+Readers of finance channels have seen every trick: screenshots of gains, rented cars, "only ten places left". A calm ad stands out simply by being calm.
+## Rule number one
+Do not promise profit. Not directly, not with a screenshot, not with "our members earn". Nobody can guarantee it. It misleads people, and it is a quick way to a declined ad.
+## What you can promise
+You control your work, not the market. So talk about your work.
+| Do not write | You can write |
+| 90% winning signals | Every idea is posted with its reason |
+| Get rich with us | One chart explained each morning |
+| Risk-free | We say where we would be wrong |
+| Join before it is too late | Weekly review, including the losses |
+The last line in the right column is powerful. Hardly anyone else shows their losses.
+## Example ads
+> One chart a day, explained in plain words. For people who want to understand, not to gamble.
+> Crypto news without the hype. What happened, and why it may matter.
+> We write down every trade idea and look at it again on Friday. Also the bad ones.
+## Before you advertise
+1. Read Telegram's current [ad guidelines](https://ads.telegram.org/guidelines) on financial topics.
+2. Check the law in your country and in the countries you target. Some require a licence or a warning.
+3. Put a clear risk note in your channel.
+4. Remove old posts with big promises. Reviewers and readers look at them too.
+## Audiences
+Economics, business news and technology often bring more patient readers than channels full of signals.
+> Here is my ad for a chart channel. Remove everything that sounds like a profit promise and keep it interesting.
+Q: Will Telegram accept my trading channel?
+A: Telegram decides for each ad. You can submit it, and following the guidelines gives you a better chance.
+Q: Does Ton'y give trading advice?
+A: No. Ton'y helps to plan ads. Nothing in this article is financial advice.
+
+=== advertise-local-business | Ideas by niche | wallet | Telegram ads for a local business: bakery, salon, repair shop
+D: A local business needs neighbours, not the whole internet. How to use a small channel and small ads.
+A bakery in Andheri does not need ten thousand readers in another country. It needs two hundred people who can smell the bread. Telegram can help, if you plan small.
+## Give people a reason to follow a shop
+"Follow our bakery" is not a reason. These are:
+- What comes out of the oven today, and at what time
+- Open appointments this week, first come, first served
+- Repair or replace? Send a photo, get an honest opinion
+- The menu of the day at eleven
+Useful, short, local. That is the whole idea.
+## The difficult part: distance
+Telegram Ads do not work like a flyer that you put into letterboxes around the corner. Choose your country and then look for places where locals read: city news, neighbourhood channels, local events. Put the name of the place into the ad, so that everyone else can ignore it.
+> Fresh bread in Andheri. See at 7 in the morning what is in the oven today.
+> Dubai Marina: open salon appointments for this week, posted every Monday.
+> Cracked phone in Pune? Send us a photo before you buy a new one.
+## Is your city big enough?
+Be honest. In a small town there may be few local channels with enough readers. Then a note at the till with your channel link, or a chat with a local channel owner, can do more than an ad.
+## Make the first visit easy
+Pin your address, opening hours, a map link and how to order. Check the hours before every holiday.
+## Count customers, not clicks
+Ask at the till: "How did you hear about us?" Or name a small word in the channel that people can mention. One line in a notebook tells you more than a chart.
+> I have a small bakery in Andheri. Which local places on Telegram would you try, and what should the ad say?
+Q: Can Ton'y target a single street?
+A: No. It suggests countries, languages, topics, channels and search keywords. Local channels are the way to get close.
+Q: I have no channel yet. Is that a problem?
+A: Start one and publish for a week first. Then advertise.
+
+=== advertise-online-shop | Ideas by niche | layers | Selling with Telegram: ads for an online shop
+D: A shop channel is a shop window, not a catalogue. How to choose one product and one honest ad.
+An online shop has 300 products. An ad has 160 characters. So the first question is not "how do we advertise the shop" but "which one thing makes people curious".
+## Choose the door
+Pick one product or one collection that
+- is easy to understand in a sentence
+- looks good on the first photo
+- you have in stock
+- leads to other things you sell
+It does not have to be the most expensive one. It has to open the door.
+## Channel or website?
+You can lead people to your channel, where they see new things again and again, or to a place where they can order. For a product people think about, the channel is often kinder: they can watch for a week and then decide.
+## Example ads
+> Second-hand cameras, checked by hand. Every Friday three new ones.
+> Notebooks from recycled cotton paper, made in Jaipur. See how.
+> Candles that smell of rain. New scents are shown here first.
+No discount, no countdown. A detail that makes you see it.
+## If you do offer a discount
+Say how much, on what and until when. "Up to 70%" with one item at 70% makes people angry. Check that the code works on a phone.
+## The shop side of the ad
+1. The product from the ad is the first thing people see.
+2. Price, delivery area and delivery time are easy to find.
+3. Someone answers questions during the campaign.
+4. Sold out? Stop the ad or change what the pinned post says.
+## Count to the end
+Follow the path from view to click to join to order. If many people join and nobody orders, that may still be fine for a month. After that, look at price, trust and delivery.
+> We sell handmade notebooks. Choose with me which product should open the door, then write three ads without a discount.
+Q: Does Ton'y connect to my shop system?
+A: No. Ton'y plans Telegram campaigns. You compare its report with your own orders.
+Q: Can I advertise every product?
+A: Check Telegram's ad guidelines first. Some goods are not allowed.
+
+=== advertise-events-and-jobs | Ideas by niche | calendar | Ads with a date: events, webinars and job posts
+D: Some offers expire. How to plan a Telegram campaign for an event or an open position.
+A channel can be advertised any day. A concert, a workshop or a job has a date, and the date changes everything.
+## Work backwards
+Write the last useful moment at the top: the evening of the event, or the final day for applications. Then plan backwards and leave space for review, for people to think, and for things that go wrong.
+## Events
+In the ad you need three facts: what, when, where. Everything else goes into the post.
+> Photo walk through old Sharjah, Friday at 7 in the morning. Beginners welcome.
+> Online workshop: your first budget in a spreadsheet. 20 January, one hour.
+The link should open the details, not the general channel. Put time zone, price, place and "how to sign up" in the first lines.
+**After the event:** change the pinned post. A finished event at the top looks sad.
+## Job posts
+A vacancy is an ad for a job, so write it for a person and not for a department.
+> A small design studio in Pune is looking for its second designer. Real projects, no unpaid tests.
+- Say what the work is on a normal day.
+- Say where, or if it is remote.
+- Say the pay or the range, if you can. It saves time for both sides.
+- Do not limit by age, gender or origin. In many countries that is against the law.
+## Audiences
+| You have | Try |
+| A workshop | The topic itself, plus career channels |
+| A concert or walk | City and culture channels |
+| A job | Professional channels, freelancers, local news |
+## What to do when it is too late
+If only two days are left, an ad may not be the best tool. Write to local channel owners and to your own readers instead.
+> The photo walk is on Friday in two weeks. Plan the days backwards and write an ad with what, when and where.
+Q: How early should an event ad start?
+A: Early enough for people to make plans. For a small local event one to two weeks is a reasonable start.
+Q: Can Ton'y collect sign-ups?
+A: No. Use a form, a bot or a contact, and link to it.
+

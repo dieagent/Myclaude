@@ -1,0 +1,234 @@
+=== promote-telegram-bot | Bots and products | chat | How to promote a Telegram bot with ads
+D: A bot is something people do, not something they read. How to advertise the first useful result.
+A channel can be scrolled. A bot has to be used. So an ad for a bot should not describe what the bot is, but what happens when you try it.
+## Describe the first result
+| About the bot | About the result |
+| An audio transcription bot | Send a voice message, get the text |
+| A smart expense manager | Take a photo of a receipt, see where your money goes |
+| A plant assistant | Ask why the leaves turn yellow |
+The right side also tells people what to do first. That is half of a good start.
+## Check the bot like a stranger
+Telegram expects a promoted bot to work, on phones and on computers. Open it from a second account and test:
+1. Does it answer after Start, at once?
+2. Is the first message short?
+3. Is there one obvious thing to do?
+4. What happens if I send something strange?
+5. Does it ask for data before it was useful? If yes, move that question to later.
+## Where to look for users
+- **Search** is strong for bots, because people look for a solution. Collect words like "voice to text" or "split bill".
+- **Channels** about the problem work better than channels about bots. People who read about saving money need the receipt bot.
+- **Other bots** can be a good place, when the tasks are close.
+## Two example ads
+> Too busy to listen? Forward a voice message and read it instead.
+> Photo of a receipt in, neat table out. Try it with the one in your pocket.
+## Count the second visit
+Starts show curiosity. The interesting number is how many people come back after a few days. Your own bot statistics can tell you that, an ad report cannot.
+> My bot turns voice messages into text. Plan a campaign for people who would use it every week, not only once.
+Q: Can Ton'y promote a bot that I did not build?
+A: Advertise only bots you own or are allowed to promote.
+Q: Should the ad say that it is a bot?
+A: It helps when people know what opens after the tap. The word "bot" is short enough to fit.
+
+=== bot-welcome-message | Bots and products | bell | The first message of your bot decides what the ad was worth
+D: People press Start and give you ten seconds. How to write a first message that leads to the first result.
+You paid for the view and the click. The person pressed Start. Now your bot says its first words, and quite often it says the wrong ones.
+## A typical first message
+> Welcome to ReceiptMaster! We are an innovative solution for expense management. Our features include scanning, categories, export, statistics, budgets and more. Please choose your language, currency, time zone and category to continue.
+Seven features, four questions, nothing useful yet.
+## A better one
+> Hi! Send me a photo of any receipt.
+> I will turn it into a table in a few seconds.
+One request, one promise. Language and currency can wait until they matter.
+## The rules behind it
+1. **Ask for one thing.** The smallest action that shows the value.
+2. **Say what comes back.** People are more willing to send something when they know why.
+3. **Make it possible right now.** Nobody has a receipt? Offer a button "Show me an example".
+4. **Continue the ad.** If the ad said "photo in, table out", the bot should say it too.
+5. **Be polite with errors.** "I could not read this one. Is there more light?" is better than "Error 4".
+## Questions you can move to later
+- Language, if you can guess it or offer a switch
+- Email address
+- Notifications
+- Payment
+## Test it with three people
+Give the phone to someone and say nothing. Watch where the thumb stops. That place is your next improvement, and it is cheaper to fix than an ad.
+> Here is the first message of my bot. Shorten it, keep one request, and check that it continues this ad: ...
+When the first message is right, the [bot campaign](blog/promote-telegram-bot.html) has something solid to lead to.
+Q: Should the bot say that it is automatic?
+A: Yes, be open about it, especially if it answers questions in full sentences.
+Q: How long can the first message be?
+A: Aim for what fits on a phone screen without scrolling, including the button.
+
+=== promote-telegram-mini-app | Bots and products | rocket | Promoting a Telegram mini app: from the ad to the first tap
+D: A mini app opens inside Telegram. Use that advantage and remove everything between the ad and the first use.
+A mini app has a gift that normal apps do not have: nothing to install. People tap and it opens inside Telegram. Your campaign should protect this gift.
+## Say what can be done in one minute
+People do not try "a platform". They try a thing they can finish.
+> Plan the week's meals in two minutes. Opens right here in Telegram.
+> Draw a floor plan with one finger. Nothing to install.
+> A small word puzzle for the bus. New one every morning.
+## Look at the way in
+Count the steps between the ad and the first useful moment. Each one costs you people.
+1. Tap on the ad
+2. Bot opens, press Start
+3. Press the button that opens the app
+4. Loading
+5. First screen
+Can the first message be so clear that step three is obvious? Does the app load quickly on a slow connection? Does the first screen show the task and not a tour?
+## Test on a cheap phone
+Your own phone is new and your internet is fast. Borrow an older one, switch to mobile data and open the app. This test is not fun, but it is honest.
+## Who could need it?
+Think about the moment of use. A meal planner fits food and family channels. A puzzle fits people who commute. "Mini apps" as a topic mostly brings other people who build mini apps.
+## Measure in two places
+The campaign shows views and clicks. Your app shows who finished the first task and who came back. Write both numbers next to each other each week.
+> My mini app plans weekly meals. Which audience would use it on Sunday, and what should the ad promise in one minute?
+Q: Is Ton'y a mini app too?
+A: Ton'y is a chat bot plus a mini app, all inside Telegram.
+Q: Should the ad mention that nothing has to be installed?
+A: If it is true and you have space, yes. It answers a worry people really have.
+
+=== product-launch-on-telegram | Bots and products | calendar | A product launch on Telegram: a plan for four weeks
+D: Launch day is one day. The four weeks around it decide how it goes. A simple plan for small teams.
+Most launches are planned like a firework: one big moment, then darkness. For a small team, a campfire is better. You light it early and keep it going.
+## Week 1: tell the story
+Open a channel and write about the problem. Show sketches and mistakes, and ask questions. You do not need many readers. You need the first twenty who answer.
+## Week 2: find the words
+Read what these twenty people write. How do they describe the problem? Their sentences are your advertising text. Prepare two short ads and the pinned post.
+## Week 3: light the fire
+Start a small campaign for the channel, not for the product. People who join now have a week to get to know you. Watch which of the two texts they prefer.
+## Week 4: launch
+| Day | What to do |
+| Monday | Say what is coming and when |
+| Tuesday | Show it in use, one minute |
+| Wednesday | Launch. Pin the link |
+| Thursday | Answer every question |
+| Friday | Tell what went wrong and what you fixed |
+Now the ad can point to the product itself, with the text that worked in week three.
+## After the launch
+Do not turn everything off. The second week brings the people who waited to see if it works. A small campaign with one honest sentence about the first users' questions can do more than the big day.
+## Keep a reserve
+Hold back a part of the budget and a free evening. On launch day something will break. It always does.
+> We launch a receipt bot in four weeks. We are two people with little money. Fill in the plan week by week.
+Q: What if I have only one week?
+A: Shorten the plan, but keep the order: story, words, small test, launch.
+Q: Can live campaigns be started in Ton'y today?
+A: Live campaign launch opens when Ton'y launches, planned for 25-28 December 2026. You can plan before that.
+
+=== promote-telegram-group | Bots and products | users | How to advertise a Telegram group or community
+D: Nobody joins an empty room. How to prepare a group for guests and write an ad about people, not features.
+A channel talks. A group talks back. That makes groups wonderful, and also harder to advertise: the content is made by the people who are already there.
+## Look at the room first
+Imagine opening the door at three in the afternoon. What do you see?
+- The last message is two days old: too early for ads.
+- Fifty messages about something else: tidy up first.
+- Two people help a third one: open the door.
+## Prepare the welcome
+1. Pin a message: what this group is about and one simple question to answer.
+2. Write three to five rules in friendly words.
+3. Ask two regular members to greet new people during the campaign.
+4. Decide what happens with spam, and who takes care of it at night.
+## A channel as the entrance
+Often it is easier to advertise a public channel and connect the group for discussion. People read first and talk later. Shy people like that, and most people are shy.
+## Write about the people
+> Freelance designers compare prices here, openly. Come and ask what you never dared to ask.
+> Training for your first marathon? So are we. Slow runners welcome.
+> For people who write in the evening. One exercise a week, kind feedback.
+You can hear who is in the room. That is the point.
+## Grow slowly on purpose
+Two hundred new members in one day can drown a group of eighty. The regulars feel like strangers in their own home. Several small campaigns with pauses in between are kinder to everyone.
+## A better number than members
+Count how many different people wrote something this week. If it grows with the group, the community is healthy.
+> Our group is about first marathons and has 80 active members. Plan a slow campaign and tell me what to prepare before.
+Q: Should I advertise a group or a channel?
+A: If your content comes from you, a channel. If it comes from the members, a group, ideally with a channel as the entrance.
+Q: Can Ton'y moderate my group?
+A: No. Ton'y plans ads. Moderation stays with you and your team.
+
+=== what-is-an-ai-ads-agent | Bots and products | star | What is an AI ads agent, and what should it never do alone?
+D: The difference between a chatbot, a tool and an agent, explained with one campaign.
+"AI agent" is on every website this year. For advertising, the idea can be explained with a simple comparison.
+## Tool, assistant, agent
+**A tool** waits for your settings. You choose the audience, write the text and press the button.
+**An assistant** answers questions. "Write me an ad" gives you a text. What you do with it is your job.
+**An agent** keeps the goal in mind. You say what you want to promote. It asks what is missing, suggests an audience, writes the text to match, and puts the plan in front of you.
+## The same task, three times
+| | Tool | Assistant | Agent |
+| Start | Empty form | Your question | Your goal |
+| Audience | You choose | Tips if you ask | Suggestions with reasons |
+| Text | You write | It writes | It writes to fit the audience |
+| Next step | Up to you | Up to you | Prepared for you to check |
+## What an agent should never do alone
+Spend your money. An agent can be wrong, and it does not know what you know about your readers, your cash or your bad experience last spring. So there has to be a moment where it stops and waits.
+In Ton'y this moment is the campaign card. The ad, targeting, budget and days are on it. Nothing launches until you approve exactly what you see.
+## What you still do better
+- You know what is true about your product.
+- You know what your readers would find embarrassing.
+- You decide how much risk is fine.
+## How to work with one
+Treat it like a new colleague who is quick and has read a lot, but started today. Give context, ask for reasons and correct it early.
+> Explain why you chose this audience. What do you not know that could change your mind?
+Q: Is Ton'y a chatbot or an agent?
+A: You talk to it in a chat, and it works as an ads agent: it plans the campaign with you and waits for your approval.
+Q: Can an AI agent guarantee good results?
+A: No. It can save work and catch mistakes. How people react is always open.
+
+=== promote-online-course | Bots and products | book | How to fill an online course with the help of Telegram ads
+D: Nobody buys a course from a stranger. A three-step path from the first ad to the first lesson.
+A course is a big decision. It costs money, evenings and a little pride. An ad of 160 characters cannot carry all that. It can start a path.
+## Step 1. The ad offers something small
+Do not advertise the course. Advertise the first useful thing people can learn from you.
+> Can you say these five Turkish words without a mistake? Try the first lesson.
+> Your spreadsheet has one mistake that everybody makes. We show you which one.
+## Step 2. The channel builds trust
+Here people see how you explain. Publish real lessons, answer questions and show the work of students who agreed to it. Say from the beginning that there is a paid course, so that nobody feels tricked later.
+## Step 3. The course gets its own moment
+Open the registration for a limited, real period, because groups start on a date. Describe:
+- who it is for, and who should not buy it
+- what people can do at the end
+- how many hours a week it takes
+- the price and the refund rules
+The line "who should not buy it" sells more than any adjective.
+## Plan the timing
+| Weeks before the start | What happens |
+| Six to four | Ads for the channel |
+| Four to two | Useful lessons, questions |
+| Two to one | Registration, answers |
+| Start | Thank everyone, close the door |
+## Do your sums before you begin
+If a course place brings 40 and it takes 50 readers to find one student, a new reader may cost you no more than 0.80. This is an example, with invented numbers. Use your own from the last course.
+> My spreadsheet course starts in six weeks. Plan the ads for the channel, and tell me when to stop them.
+Q: Can I advertise the course directly?
+A: You can, if it follows Telegram's rules. People who do not know you usually need the smaller step first.
+Q: What if I have no channel yet?
+A: Start with ten useful posts. They are also the best preparation for the course itself.
+
+=== telegram-ads-for-client-work | Bots and products | file | Running Telegram ads for a client: the first conversation
+D: Eleven questions for the briefing, what to put in writing and how to report without confusing anyone.
+The campaign for a client is rarely ruined by the ad. It is ruined by a sentence that nobody said at the beginning. "We thought you would also run the channel" is a classic.
+## Questions for the first call
+1. What should people do after they see the ad?
+2. Who is your best customer? Tell me about one.
+3. What have you tried, and what happened?
+4. What must we never write?
+5. Who owns the channel or bot, and who publishes there?
+6. Who approves texts, and how quickly?
+7. What is the budget, and who pays the ad costs?
+8. Is there a date we have to respect?
+9. Which countries and languages?
+10. What would make you say in a month: that was worth it?
+11. What would make you stop?
+Number ten is the most important one. If the answer is "sales", but the ad leads to a channel without a price, talk about it now.
+## Put it in writing
+One page is enough: goal, budget, days, who does what, when you report. Add this sentence: "We cannot promise a number of clicks, subscribers or sales." It is true, and it protects both of you.
+## Keep money separate
+Show the client three different things: your fee, the ad budget and the tool costs. In Ton'y, credits and TON are separate balances, which makes this easier.
+## Approve together
+Send the plan before it runs: text, audience, budget and days. Ask for a clear yes. A thumbs-up on a voice message from Tuesday is not an approval.
+## Report in human words
+Three sentences first, then the numbers. What happened, why we think so, what we do next. Our article on [client reports](blog/telegram-ads-client-report.html) has a template.
+> New client: a yoga studio in Dubai, small budget, wants trial lessons. Which questions should I still ask before we plan?
+Q: Can Ton'y prepare a report for my client?
+A: Yes. It creates campaign reports that you can export and share.
+Q: Can several people use one Ton'y account?
+A: Each person uses Ton'y from their own Telegram account. Agree on who approves campaigns.
+

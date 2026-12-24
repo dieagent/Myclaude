@@ -1,0 +1,227 @@
+=== telegram-channel-description | Channel growth | pen | How to write a Telegram channel description that makes people stay
+D: The description is the second thing visitors read. A simple formula, five examples and what to leave out.
+Someone tapped your ad and is looking at your channel. The name caught them, now they read the description. It has one job: to confirm that they are in the right place.
+## A formula that works
+> What you get + how often + what makes it different
+**Example:** "One 20-minute dinner every evening. Seven ingredients or fewer, cooked in a normal kitchen."
+That is all. You do not need your biography.
+## Five more examples
+- **Travel:** Budget routes through Asia with real prices. New route every Friday.
+- **Language:** One Turkish word a day, with a sentence and audio.
+- **City:** What to do in Dubai this weekend. List every Thursday.
+- **Shop:** New second-hand cameras, checked and photographed by us. Questions: write to the contact below.
+- **Bot channel:** News and tips for our receipt bot. Start it with the link below.
+## What to leave out
+- "Official channel of..." unless people could confuse you with others
+- A row of hashtags
+- Three different links
+- "The best", "number one", "unique"
+## Add one useful line
+Tell people how to reach you or where to begin. One link, one name, done. If advertisers write to you often, add a contact for them on a separate line.
+## Compare it with your ad
+Put your ad and your description next to each other. They should sound like the same person and make the same promise. If the ad says "five minutes" and the description says "in-depth analysis", one of them is wrong.
+> Read my channel and write three descriptions with the formula: what you get, how often, what is different.
+Q: How often should I change the description?
+A: When your channel changes. Also check it before each campaign.
+Q: Should I use keywords in it?
+A: Use the words your readers would use. That helps people understand you, and it reads naturally.
+
+=== telegram-channel-name-and-photo | Channel growth | image | Choosing a channel name and photo people remember
+D: In a chat list you are a small circle and a few words. How to make both work.
+Open Telegram and look at your chat list. Every channel is a small circle and a line of text. That is the stage on which you have to be recognised every day.
+## The name
+**Say the subject.** "Lena's Kitchen" is nice. "Lena's 20-minute dinners" is nice and useful.
+**Put the important word first.** Long names get cut off. In "The Official Community of Budget Travellers in Asia", the interesting part disappears.
+**Make it easy to say.** If you tell a friend about it, can they find it afterwards?
+**Check who else has it.** Search for the name. If five channels share it, you will be mistaken for them.
+## The photo
+Shrink it to the size of a fingernail. Can you still see what it is?
+| Works small | Gets lost small |
+| One letter | A full logo with a slogan |
+| One object | A landscape |
+| A face, close up | A group photo |
+| Two strong colours | Soft colours on white |
+## The link
+Keep the public link short and close to the name. Avoid numbers at the end and double underscores. You will say it out loud one day.
+## Changing an existing channel
+You can change the name and photo, but regular readers recognise you by them. Change one at a time and tell people in a post. Do it at least a few days before a campaign, not in the middle of one.
+## A quick test
+Show the circle and the name to someone who does not know your channel. Ask: "What do you think you get here?" If the answer is right, you are done. If they say "something with food?", you are close.
+> My channel is called "Lena's World". It is about quick dinners. Suggest ten clearer names.
+Q: Should my name be in the channel name?
+A: If people follow you as a person, yes. If they come for the subject, let the subject lead.
+Q: Can Ton'y design my channel photo?
+A: Ton'y is made for ads. Ad images in the Telegram Ads format are coming soon for everyone.
+
+=== pinned-post-for-new-readers | Channel growth | hash | The pinned post: a welcome for everyone who comes from an ad
+D: New visitors look for a place to begin. Build one pinned post that greets them and shows your best work.
+A channel is a stream. A new person jumps into the middle of it and sees post number 412. A pinned post gives them a place to stand.
+## What belongs in it
+1. **One line of welcome** that says what the channel is.
+2. **Three to five links** to your best posts.
+3. **The rhythm.** When something new appears.
+4. **One small request,** if you like: a question, a poll, a comment.
+## An example
+> New here? You get one 20-minute dinner every evening at 17:00.
+> Start with the five our readers cook most: lentil soup, lemon pasta, egg curry, tray vegetables, tomato rice.
+> What is always in your fridge? Tell us in the comments and we will cook with it.
+In your channel, each dish would be a link to its post.
+## How to choose the best posts
+Do not guess. Look for the posts that were forwarded often, that people commented on, or that they still ask about. Mix them: one easy, one useful, one with personality.
+## Match it to the ad
+If your ad promises quick dinners, the pinned post begins with quick dinners. During a campaign you can write a special version and change it back later.
+## Keep it alive
+- Check the links once a month.
+- Replace seasonal posts. A summer salad in December looks forgotten.
+- Remove old announcements from the pins.
+## Common mistakes
+A pinned post that lists rules sounds like a warning sign on a fence. A pinned advertisement for a partner sends new people away before they arrive.
+> Read my channel and suggest five posts for a pinned welcome message. Explain your choice in a few words.
+Q: How long should the pinned post be?
+A: Short enough to read without scrolling on a phone.
+Q: Can I pin more than one post?
+A: Yes, but new people mostly notice the first. Keep the welcome on top.
+
+=== content-plan-before-ads | Channel growth | calendar | A seven-day posting plan for the week your ad runs
+D: New readers judge you by the first week. A simple plan with seven posts, ready before the campaign starts.
+An ad brings guests. The first week shows them how you live. If the kitchen is dark, they go home. Prepare seven posts before the campaign begins, so that you can be calm while it runs.
+## The plan
+| Day | Post | Why |
+| 1 | Your most useful format | Shows what they came for |
+| 2 | A short story behind the channel | Gives you a face |
+| 3 | A quick tip | Easy to forward |
+| 4 | A question or poll | Invites people to speak |
+| 5 | The useful format again | Builds a habit |
+| 6 | Answers from the poll | Shows that you listen |
+| 7 | A look at next week | Gives a reason to stay |
+## Fill it in one evening
+Take each line and write only the first sentence. Seven sentences are easy. The rest follows much faster once the beginning exists.
+## Schedule what you can
+Telegram lets you plan posts ahead, so they appear at the time you choose. Schedule days one, three and five. Leave the others open for real life.
+## Keep your normal rhythm
+If you usually post three times a week, do not post five times a day because guests are here. They will expect it to continue, and your regular readers will be surprised.
+## Be there for comments
+New people ask simple questions that others answered months ago. Answer them as if they were the first. The way you reply is part of the content.
+## After the week
+Look at which of the seven posts was read and forwarded most. It might be the subject of your next ad.
+> My channel is about home workouts. Suggest one idea for each of the seven days, using the plan above.
+Q: Can Ton'y publish the posts for me?
+A: Ton'y plans ads. You publish in your channel yourself, and you can ask Ton'y for ideas in the chat.
+Q: What if I have nothing for day two?
+A: Tell people why you started. It takes five sentences and readers remember it.
+
+=== keep-new-subscribers | Channel growth | heart | How to keep the subscribers you paid for
+D: A join is a beginning. Six habits that turn new subscribers into regular readers.
+Getting someone to join costs money. Getting them to stay costs attention, mostly yours. These six habits help.
+## 1. Deliver on the first day
+The first post they see should be exactly what the ad promised. Not a general greeting, not a partner offer.
+## 2. Be predictable
+"Every evening at five" is easier to love than "sometimes". People keep what they can expect.
+## 3. Do not shout
+Too many posts are a common reason to mute or leave. If you have five small things to say, make one post out of them.
+## 4. Write for reading on a phone
+- First line: the point.
+- Short paragraphs.
+- One picture that helps.
+- One link, not six.
+## 5. Ask, then use the answer
+A poll without a result feels like a form. If you ask what to cook on Friday, cook it on Friday and thank the people who voted.
+## 6. Say goodbye to filler
+If you have nothing to say today, skip the day. Nobody has ever left a channel because of one quiet Tuesday.
+## Watch the right number
+The subscriber count tells you how many came. Views on normal posts tell you how many are still reading. Compare the average views before and after your campaign. If subscribers grew and views did not, the new readers are not at home yet.
+| Subscribers | Views per post | What it suggests |
+| Up | Up | The right people came |
+| Up | Same | They joined but do not read |
+| Same | Up | Your posts got better |
+> New subscribers joined last week but post views did not grow. What could be the reason, and what would you change first?
+Q: Is it normal that some people leave again?
+A: Yes. Every channel loses some. It becomes a sign when many leave right after joining.
+Q: Should I welcome new subscribers by name?
+A: In a channel you cannot do that well. A good pinned post does the job for everyone.
+
+=== cross-promotion-or-ads | Channel growth | users | Cross-promotion or ads: two ways to grow a channel
+D: Swapping mentions with another channel costs time, ads cost money. When each one is the better choice.
+You have a friend with a channel about sleep. You have one about home workouts. You recommend each other. That is cross-promotion, and it is one of the oldest ways to grow on Telegram.
+## What each one costs
+| | Cross-promotion | Ads |
+| Money | Usually none | Your ad budget |
+| Time | Finding and writing to partners | Planning and checking |
+| Trust | The partner's voice helps you | Your text must do the work |
+| Repeat | Each partner only now and then | Whenever you want |
+| Control | You agree on details | You choose audience, days and budget |
+## Choose cross-promotion when
+- your channel is small and you have more time than money
+- you know people in neighbouring fields
+- your subject needs a personal recommendation
+## Choose ads when
+- you have already asked all the partners you know
+- you want to reach people in another country or topic
+- you want to test which message works
+## How to ask a partner
+Write like a person, and make it easy to say yes:
+> Hi Sam, I run a channel with quiet 15-minute workouts. Your readers and mine both have little time in the evening. Would you like to recommend each other next week? I attach a text you could use, please change what you like.
+Look at the partner's last posts first. Similar views matter more than similar subscriber numbers.
+## Use them together
+A partner's recommendation shows you which words convince people. Use those words in the ad. And after a good campaign, your bigger channel is a more interesting partner.
+> I have three possible partner channels. Which kind of readers would each one bring, and what would you advertise instead?
+Q: Does Ton'y find cross-promotion partners?
+A: Ton'y is for Telegram Ads. It can suggest similar public channels, and you decide whom you want to write to.
+Q: Do I have to mark a recommendation as advertising?
+A: That depends on your country and on what you agreed. If money or goods change hands, usually yes.
+
+=== public-or-private-channel | Channel growth | eye | Public or private channel: what works better with ads?
+D: Private feels exclusive, public is easier to trust. What each choice means for your campaign.
+Some owners keep their channel private because it sounds special. For advertising, that often makes life harder.
+## What a stranger sees
+**Public channel:** the name, the description and the posts. People can look around before they join, and each post has its own link.
+**Private channel:** mostly a name and a button. People have to join before they know what they get.
+Most of us do not walk into a shop with covered windows.
+## Compare them
+| | Public | Private |
+| Found in search | Yes | No |
+| Look before joining | Yes | Hardly |
+| Links to single posts | For everyone | Only for members |
+| Ton'y can read it | Yes | No |
+| Feels exclusive | Less | More |
+## A good middle way
+Keep a public channel as the shop window and a private one for the special things. Advertise the public one. People who like it will find their way to the private one, and they already trust you.
+**Public:** one workout a week, tips, questions.
+**Private:** the full programme and personal answers.
+## If you go from private to public
+1. Read your old posts. Is there anything that was meant only for members?
+2. Tell your subscribers before you change it.
+3. Choose a short public link.
+4. Write a new description and pin a welcome post.
+## Paid channels
+If people pay for access, say so clearly in the place where the ad leads. Someone who expects a normal channel and meets a payment page leaves annoyed, and you paid for the visit.
+> My main channel is private. Suggest what I could show in a public one, without giving away the paid part.
+Q: Can Ton'y read my private channel if I invite it?
+A: Channel reading is made for public channels. You can describe a private one in your own words.
+Q: Is a public channel less safe?
+A: Everyone can read what you publish there. Do not post anything you would not say in public.
+
+=== telegram-ad-revenue-share | Channel growth | gem | How channel owners earn from ads shown in their channel
+D: Telegram shares ad revenue with owners of larger public channels. How it works and what to expect.
+There are two sides of Telegram Ads. Advertisers pay to be seen, and owners of channels where ads appear can receive a part of that money.
+## The basic rule
+In its [announcement](https://telegram.org/blog/monetization-for-channels), Telegram says that owners of public channels with at least 1,000 subscribers can receive 50% of the revenue from ads displayed in their channels.
+You can find the numbers in your channel settings, in the statistics under "Monetization".
+## What decides how much it is
+- **Views.** Only seen ads bring revenue.
+- **Your readers' countries.** Advertisers pay different prices for different places.
+- **Your topic.** Some subjects have many advertisers, others few.
+- **The season.** Demand changes during the year.
+Nobody can tell you an amount in advance, and you should be careful with anyone who does.
+## Should you plan with it?
+Treat it as a bonus. A channel that is written only to collect ad views gets boring quickly, and bored readers do not view anything.
+## Can you use it to grow?
+Some owners put a part of the reward back into advertising their channel. That is a nice circle: ads in your channel help you pay for ads elsewhere. Start small and check if the new readers stay.
+## If you are both sides
+As an owner, notice which ads in your own channel you would tap. You are looking at the work of other advertisers, for nothing more than your attention. Collect the good ones and ask yourself why they work.
+> I noticed an ad in my channel that I liked. Here is the text. What makes it work, and what can I learn for mine?
+Q: Is this part of Ton'y?
+A: No. Revenue sharing is a Telegram feature for channel owners. Ton'y helps you plan your own campaigns.
+Q: Where do I find the current rules?
+A: In Telegram itself and on telegram.org. Rules and amounts can change.
+

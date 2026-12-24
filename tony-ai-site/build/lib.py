@@ -2,12 +2,15 @@
 import html, json, os, re
 
 import compare
+import i18n
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BOT = "https://t.me/TonyadAi"
 SITE = ""  # The final address, e.g. "https://example.com". When set, canonical links and sitemap.xml are added.
 LIVE = False  # Set to True when live campaign launch is open. Changes the button and the wording of the comparison pages.
+BLOG_TRANSLATED = False  # Set to True when the blog texts are in build/i18n/*.txt. The blog is then built in every language.
+LEGAL = [("Privacy", "privacy.html"), ("Cookies", "cookies.html")]  # Links at the bottom of every page. Add new legal pages here.
 
 ICONS = json.load(open(HERE + "/icons.json"))
 LOGO = open(HERE + "/logo.svg").read()
@@ -15,6 +18,7 @@ LOGO = open(HERE + "/logo.svg").read()
 SOLUTIONS = []  # filled by content.py: (slug, icon, name, short, ...)
 FEATURES = []
 GUIDES = []
+POSTS = []  # filled by blog.py
 
 
 def live(s):
@@ -142,8 +146,10 @@ def tiles(eye="Features", title="Everything Ton'y can do", sub="Twelve features,
 
 
 def others(current=""):
-    li = "".join(f'<li><a href="@/solutions/{s["slug"]}.html"><span>{I(s["icon"])}</span><b>{s["name"]}<small>{s["tag"]}</small></b></a></li>' for s in SOLUTIONS if s["slug"] != current)
-    return sec(head("Other solutions", "Ton'y works for every kind of promoter", "Same agent, different goal. Pick the one closest to yours.") + f'<ul class="others">{li}</ul>')
+    at = next((n for n, s in enumerate(SOLUTIONS) if s["slug"] == current), 0)
+    near = [SOLUTIONS[(at + n) % len(SOLUTIONS)] for n in range(1, 7)]
+    li = "".join(f'<li><a href="@/solutions/{s["slug"]}.html"><span>{I(s["icon"])}</span><b>{s["name"]}<small>{s["tag"]}</small></b></a></li>' for s in near)
+    return sec(head("Other solutions", "Ton'y works for every kind of promoter", "Same agent, different goal. Pick the one closest to yours.") + f'<ul class="others">{li}</ul><p class="others__all"><a class="textlink" href="@/solutions.html">All solutions {I("arrow")}</a></p>')
 
 
 def crumbs(*items):
@@ -154,28 +160,31 @@ def crumbs(*items):
 
 
 # ---------- page shell ----------
+LANGS = "<!--langs-->"  # replaced for every page and language in finish()
+
+
 def nav():
     sol = "".join(f'<li><a href="@/solutions/{s["slug"]}.html">{s["name"]}</a></li>' for s in SOLUTIONS)
     fea = "".join(f'<li><a href="@/features/{f["slug"]}.html">{f["name"]}</a></li>' for f in FEATURES)
     drop = lambda name, inner, wide="": f'<li class="has-panel"><button class="site-nav__top" aria-expanded="false">{name}{I("chev")}</button><div class="panel{wide}"><ul>{inner}</ul></div></li>'
     return ("<ul>" + drop("Product", '<li><a href="@/product.html">How Ton\'y works</a></li><li><a href="@/compare.html">Compare</a></li>')
-            + drop("Solutions", sol + '<li><a class="more" href="@/solutions.html">All solutions</a></li>')
+            + drop("Solutions", sol + '<li><a class="more" href="@/solutions.html">All solutions</a></li>', " panel_wide")
             + drop("Features", fea + '<li><a class="more" href="@/features.html">All features</a></li>', " panel_wide")
-            + '<li><a class="site-nav__top" href="@/pricing.html">Pricing</a></li><li><a class="site-nav__top" href="@/guides.html">Guides</a></li></ul>')
+            + '<li><a class="site-nav__top" href="@/pricing.html">Pricing</a></li><li><a class="site-nav__top" href="@/guides.html">Guides</a></li><li><a class="site-nav__top" href="@/blog.html">Blog</a></li>' + LANGS + "</ul>")
 
 
 def footer():
     ul = lambda items, cls="": f"<ul{cls}>" + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in items) + "</ul>"
-    sol = [(s["name"], f'@/solutions/{s["slug"]}.html') for s in SOLUTIONS]
+    sol = [(s["name"], f'@/solutions/{s["slug"]}.html') for s in SOLUTIONS[:8]] + [("Show all", "@/solutions.html")]
     fea = [(f["name"], f'@/features/{f["slug"]}.html') for f in FEATURES[:8]] + [("Show all", "@/features.html")]
     com = [(f"Ton'y vs {compare.P[c].get('link', compare.P[c]['name'])}", f"@/compare/tony-vs-{c}.html") for c in compare.ORDER]
     return f'''<footer class="site-footer"><div class="container"><div class="site-footer__main">
 <div class="site-footer__brand"><a class="logo" href="@/index.html" aria-label="Ton'y Ai home">{LOGO.replace("eyes-h", "eyes-f").replace(" mark_live", "")}<span>Ton'y</span></a><p class="made">Made by <a href="https://telesads.org">Teles Ads</a></p><div class="social"><a href="{BOT}" aria-label="Open the Ton'y bot">{I("chat")}</a><a href="https://t.me/AiTeles">{I("tg")}Telegram channel</a></div></div>
 <nav class="site-footer__nav" aria-label="Footer">
-<div><h2>Product</h2>{ul([("How Ton'y works", "@/product.html"), ("Pricing", "@/pricing.html"), ("Guides", "@/guides.html")])}<h2><a href="@/compare.html">Compare</a></h2>{ul(com[:8])}{ul(com[8:], ' class="foot-more" id="foot-more"')}<button class="foot-btn" aria-expanded="false" aria-controls="foot-more"><span>Show more</span>{I("arrow")}</button></div>
+<div><h2>Product</h2>{ul([("How Ton'y works", "@/product.html"), ("Pricing", "@/pricing.html"), ("Guides", "@/guides.html"), ("Blog", "@/blog.html")])}<h2><a href="@/compare.html">Compare</a></h2>{ul(com[:8])}{ul(com[8:], ' class="foot-more" id="foot-more"')}<button class="foot-btn" aria-expanded="false" aria-controls="foot-more" data-more="Show more" data-less="Show less"><span>Show more</span>{I("arrow")}</button></div>
 <div><h2>Solutions</h2>{ul(sol)}<h2>Support</h2>{ul([("@Irugy", "https://t.me/Irugy"), ("@Teiead", "https://t.me/Teiead")])}<h2>Teles Ads</h2>{ul([("telesads.org", "https://telesads.org"), ("@TelesAds", "https://t.me/TelesAds"), ("@AiTeles", "https://t.me/AiTeles")])}</div>
 <div><h2>Features</h2>{ul(fea)}</div></nav></div>
-<p class="site-footer__copy"><a href="@/privacy.html">Privacy</a><span>© 2026 Teles Ads. Founded by Shah Tosif. Ton'y is in beta.</span></p></div></footer>'''
+<p class="site-footer__copy"><!--legal--><!--langlinks--><span>© 2026 Teles Ads. Founded by Shah Tosif. Ton'y is in beta.</span></p></div></footer>'''
 
 
 def clean(path):
@@ -186,11 +195,11 @@ def clean(path):
 written = []
 
 
-def page(path, title, desc, main, light=False, prefix=None, image="og.png"):
-    p = prefix if prefix is not None else "../" * path.count("/")
+def page(path, title, desc, main, light=False, prefix=None, image="og.png", extra_ld=None):
     esc = lambda s: html.escape(s, quote=True).replace("&#x27;", "'")
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ton'y Ai", "applicationCategory": "BusinessApplication", "operatingSystem": "Telegram", "url": BOT, "inLanguage": ["en", "hi"],
            "publisher": {"@type": "Organization", "name": "Teles Ads", "url": "https://telesads.org", "founder": {"@type": "Person", "name": "Shah Tosif"}, "sameAs": ["https://t.me/TelesAds", "https://t.me/AiTeles"]}}] if path == "index.html" else []
+    ld += extra_ld or []
     if page_faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in page_faq]})
     page_faq.clear()
@@ -204,10 +213,9 @@ def page(path, title, desc, main, light=False, prefix=None, image="og.png"):
 <div class="site-header__actions"><a class="site-header__cta" href="{BOT}"><span>Open Ton'y</span>{I("arrow")}</a><button class="burger" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">{I("menu")}{I("close")}</button></div></div></header>
 <main id="main">{main}</main>
 {footer()}'''
-    used = sorted(set(re.findall(r"#i-(\w+)", body)))
+    used = sorted(set(re.findall(r"#i-(\w+)", body)) | {"globe", "chev"})
     sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(ICONS[u] for u in used) + "</svg>"
-    og = (SITE or p.rstrip("/") or ".") + f"/assets/img/{image}"
-    url = f"{SITE}/{clean(path)}"
+    og = f"{SITE}/assets/img/{image}" if SITE else f"@/assets/img/{image}"
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,7 +230,7 @@ def page(path, title, desc, main, light=False, prefix=None, image="og.png"):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
-{f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">' if SITE else ""}
+<!--canonical-->
 <link rel="icon" href="@/assets/logo/tony-app.svg" type="image/svg+xml">
 <link rel="icon" href="@/assets/logo/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="@/assets/logo/apple-touch-icon.png">
@@ -238,10 +246,39 @@ def page(path, title, desc, main, light=False, prefix=None, image="og.png"):
 </body>
 </html>
 '''
-    out = out.replace('"@/', f'"{p}').replace("’", "'")
+    raw[path] = out
+    save(path, finish(out, path, prefix=prefix))
+    written.append(path)
+
+
+raw = {}
+NAMES = {"en": "English", "hi": "हिन्दी", "ru": "Русский", "tr": "Türkçe"}
+english_only = lambda path: path == "404.html" or path.startswith("blog") and not BLOG_TRANSLATED
+
+
+def finish(out, path, lang="en", prefix=None):
+    """Turns a page into its final form for one language: addresses, language menu, canonical links."""
+    p = prefix if prefix is not None else "../" * path.count("/")
+    root = p if lang == "en" else p + "../"  # assets and the blog are shared by all languages
+    # Pages that exist only in English link to the home page of the other languages.
+    to = lambda l: (root + ("" if l == "en" else l + "/")) + (path if not english_only(path) else "blog.html" if l == "en" and path != "404.html" else "index.html")
+    cur = lambda l: ' aria-current="true"' if l == lang else ""
+    items = "".join(f'<li><a href="{to(l)}" lang="{l}" hreflang="{l}"{cur(l)}>{n}</a></li>' for l, n in NAMES.items())
+    out = out.replace("<!--langs-->", f'<li class="has-panel lang"><button class="site-nav__top" aria-expanded="false" aria-label="{i18n.say("Language", lang)}: {NAMES[lang]}">{I("globe")}<span>{NAMES[lang]}</span>{I("chev")}</button><div class="panel"><ul>{items}</ul></div></li>')
+    out = out.replace("<!--legal-->", "".join(f'<a href="@/{u}">{i18n.say(t, lang)}</a>' for t, u in LEGAL))
+    out = out.replace("<!--langlinks-->", '<span class="langs">' + "".join(f'<a href="{to(l)}" lang="{l}" hreflang="{l}"{cur(l)}>{n}</a>' for l, n in NAMES.items()) + "</span>")
+    full = lambda l: f"{SITE}/" + ("" if l == "en" else l + ("/" if path != "index.html" else "")) + clean(path)
+    canon = f'<link rel="canonical" href="{full(lang)}"><meta property="og:url" content="{full(lang)}">' if SITE else ""
+    if SITE and not english_only(path):
+        canon += "".join(f'<link rel="alternate" hreflang="{l}" href="{full(l)}">' for l in NAMES) + f'<link rel="alternate" hreflang="x-default" href="{full("en")}">'
+    out = out.replace("<!--canonical-->", canon)
+    out = re.sub(r'"@/(assets|css|js' + ("" if BLOG_TRANSLATED else "|blog") + ")", lambda m: f'"{root}{m[1]}', out).replace('"@/', f'"{p}').replace("’", "'")
     if SITE:  # links without .html, the same as the canonical addresses
-        out = re.sub(r'href="((?:\.\./)*|/)([\w/-]+)\.html(#[^"]*)?"', lambda m: f'href="{(m[1] or "") + ("" if m[2] == "index" else m[2]) or "./"}{m[3] or ""}"', out)
+        out = re.sub(r'href="((?:\.\./)*|/)([\w/-]+)\.html(#[^"]*)?"', lambda m: f'href="{(m[1] or "") + re.sub("(^|/)index$", lambda k: k[1], m[2]) or "./"}{m[3] or ""}"', out)
+    return out
+
+
+def save(path, out):
     f = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w").write(out)
-    written.append(path)

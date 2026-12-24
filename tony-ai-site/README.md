@@ -1,7 +1,9 @@
 # Ton'y Ai website
 
-51 pages for Ton'y Ai, the AI ads agent for Telegram. The finished site is plain HTML, CSS and JavaScript with no libraries.
-All copy comes from `TONY-AI-INFO.md`. The chats are examples.
+310 pages for Ton'y Ai, the AI ads agent for Telegram: 127 in English and 61 each in Hindi, Russian and Turkish. The finished site is plain HTML, CSS and JavaScript with no libraries.
+Product facts come from `TONY-AI-INFO.md`. The chats are examples, not customer stories.
+
+**What is still open:** see `TODO-FOR-AGENT.md`.
 
 ## Pages
 
@@ -9,12 +11,15 @@ All copy comes from `TONY-AI-INFO.md`. The chats are examples.
 |---|---|
 | `index.html` | Home |
 | `product.html` | How Ton'y works |
-| `solutions.html`, `solutions/` | All solutions, plus channel owners, founders, traders, agencies, community managers, beginners |
+| `solutions.html`, `solutions/` | All solutions with a filter, plus 16 solution pages |
 | `features.html`, `features/` | Feature catalogue with search, plus one page for each of the 12 features |
 | `compare.html`, `compare/` | Comparison hub, plus 18 pages: Ton'y vs ChatGPT, Claude, Gemini and so on |
 | `pricing.html` | Credits, TON, coming soon |
 | `guides.html`, `guides/` | All guides, plus six articles |
+| `blog.html`, `blog/` | Blog with search and topics, plus 64 articles (English only) |
 | `privacy.html` | Privacy on this website only (not the app) |
+| `cookies.html` | Cookies on this website |
+| `hi/`, `ru/`, `tr/` | The same pages in Hindi, Russian and Turkish, without the blog |
 | `404.html` | Page not found |
 
 ## Change something
@@ -23,15 +28,18 @@ The header, footer and shared sections are written once. Edit the files in `buil
 
 | File | What it holds |
 |---|---|
-| `build/content.py` | Text of the solutions, features and guides |
+| `build/content.py` | Text of the first six solutions, the features and the guides |
+| `build/solutions_more.py` | Text of the other ten solutions |
+| `build/blog/*.txt`, `build/blog.py` | The articles, and the script that reads them |
+| `build/i18n/*.txt`, `build/i18n.py` | Translations (English line, translated line, empty line), and the script that uses them |
 | `build/compare.py` | Text, tables and prices of the comparison pages |
 | `build/build.py` | Page layouts, and the text of the other pages |
-| `build/lib.py` | Header, footer, shared sections, `SITE` address, `LIVE` switch |
+| `build/lib.py` | Header, footer, shared sections, `SITE` address, `LIVE` and `BLOG_TRANSLATED` switches, `LEGAL` links |
 | `build/home.html` | Home page content |
 | `css/style.css`, `css/pages.css` | Styles. Brand colours are at the top of `style.css` |
 | `js/main.js` | Menu, tabs, search, filters, sliders, FAQ, motion |
 | `assets/` | Logo, artwork (editable SVG in `assets/source/`), fonts with their licences |
-| `tony-site-code.txt` | All source code in one text file |
+| `tony-site-code.txt` | Source code in one text file (without the translations) |
 
 ## Put it online
 
@@ -48,8 +56,3 @@ The header, footer and shared sections are written once. Edit the files in `buil
 - Facts were checked on 24 December 2026. Check them again every 3 months in `build/compare.py`, and change the `CHECKED` date only after a real check.
 - Each page opens the bot with its own tag, for example `https://t.me/TonyadAi?start=cmp_chatgpt`. Test one in Telegram: the bot must still answer, and record the tag if you want to count visits.
 - No logos of other companies. Names in plain text only.
-
-## Still needed from the team
-
-- Terms of use, and a privacy policy for the app itself
-- Prices of the monthly plans, when they open

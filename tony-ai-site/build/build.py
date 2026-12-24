@@ -1,7 +1,9 @@
 """Builds every page of the Ton'y Ai website. Run: python3 build/build.py"""
-import re
+import json, os, re
 import compare
 import content
+import solutions_more
+import blog
 from lib import *
 import lib
 
@@ -74,10 +76,10 @@ page("product.html", "How Ton'y works: your AI ads agent in Telegram | Ton'y Ai"
 cats = list(dict.fromkeys(s["cat"] for s in S))
 filt = lambda names, label: f'<div class="tabs__menu filter" role="group" aria-label="{label}"><button class="tab" aria-pressed="true" data-filter="">All</button>' + "".join(f'<button class="tab" aria-pressed="false" data-filter="{c}">{c}</button>' for c in names) + "</div>"
 asks = [("Channel owner", "tv", "I want more subscribers", "I will read your channel first."), ("Founder", "rocket", "We launch a bot next week", "Who should try it first?"), ("Agency", "layers", "New client, new brief", "I will prepare a few texts."), ("Beginner", "book", "What is targeting?", "Choosing who sees your ad.")]
-main = hero("Your AI ads agent,<br>for whatever you promote", "Ton'y is an AI ads agent for channel owners, founders, traders, agencies, community managers and beginners. It plans Telegram ads with you in one chat.",
+main = hero("Your AI ads agent,<br>for whatever you promote", "Ton'y is an AI ads agent for channel owners, shops, creators, teachers, agencies and many others. It plans Telegram ads with you in one chat.",
             btn(cls="button_white") + btn("Find your role", "button_ghost", "#roles", ""), crumbs(("Solutions", "")),
             '<div class="asks">' + "".join(f'<div class="ask"><div class="ask__me"><b>{n}</b><p>{q}</p></div><span class="ask__ava">{I(ic)}</span><p class="ask__bot"><b>Ton\'y</b>{a}</p></div>' for n, ic, q, a in asks) + "</div>"
-            + facts([("12", "features in one chat"), ("2", "app languages"), ("1", "approval before a launch"), ("0", "new apps to install")]), "hero2_mid")
+            + facts([("12", "features in one chat"), (str(len(S)), "solutions to explore"), ("2", "app languages"), ("1", "approval before a launch"), ("0", "new apps to install")]), "hero2_mid")
 main += '\n<section class="section section_violet" id="roles"><div class="container rise">' + head("All solutions", "Pick what fits you", "The agent stays the same. The plan changes with your goal.") + f'<div data-filterable>{filt(cats, "Goal")}{sol_cards()}</div></div></section>'
 main += steps("How it works", "Any niche,<br>one chat", [("chat", "Say what you want to promote", "A channel, a product or a bot, in your own words."), ("target", "Talk it through", "Ton'y suggests the audience, writes the ad and discusses the budget."), ("shield", "Approve the card", "Check everything on one card. Nothing launches until you approve.")],
               "What you promote changes. The way you ask does not.")
@@ -88,7 +90,7 @@ main += sec(head("Why Ton'y", "It fits the way<br>you already work", "It lives i
     ("chat", "No new app to learn", "It works inside Telegram: a chat bot plus a mini app."), ("hash", "It learns your niche", "Ton'y reads your public channel instead of using one fixed template."), ("shield", "It asks, you decide", "No campaign starts without your approval."), ("users", "People behind it", "Made by Teles Ads, with human support on Telegram.")], 2))
 main += tiles() + guides(["first-campaign", "write-a-brief", "read-your-dashboard"])
 main += faq([("Does Ton'y work for my niche?", "Yes. It learns your channel first instead of using one fixed template."), Q.Q_INSTALL, Q.Q_XP, Q.Q_LANG, Q.Q_SPEND]) + cta_night()
-page("solutions.html", "Solutions: Telegram ads for every kind of promoter | Ton'y Ai", "Ton'y plans Telegram ads for channel owners, founders, traders, agencies, community managers and beginners. Find the page for you.", main)
+page("solutions.html", "Solutions: Telegram ads for every kind of promoter | Ton'y Ai", "Ton'y plans Telegram ads for channel owners, online shops, creators, teachers, agencies, events and beginners. 16 pages, find the one for you.", main)
 
 # ---------- solution pages ----------
 for s in S:
@@ -238,7 +240,22 @@ main += cta_star("Your AI ads agent inside<br>Telegram. Meet Ton'y.") + faq([Q.Q
 page("guides.html", "Guides: plan better Telegram ads | Ton'y Ai", "Short, practical guides to planning Telegram ads with Ton'y: first campaign, brief, targeting, approval, credits, TON and results.", main, light=True)
 
 
-def render(body):
+# ---------- blog ----------
+def post_card(b, tag="h3"):
+    return (f'<article class="post" data-cat="{b["cat"]}"><img src="@/assets/img/blog/{b["slug"]}.webp" width="1000" height="564" alt="" loading="lazy"><div class="post__body"><{tag}><a class="cover" href="@/blog/{b["slug"]}.html">{b["title"]}</a></{tag}>'
+            f'<p>{b["desc"]}</p><p class="post__meta">{b["cat"]}<span>{b["minutes"]} min read</span></p></div></article>')
+
+
+bc = list(dict.fromkeys(b["cat"] for b in POSTS))
+bchips = '<div class="chips filter" role="group" aria-label="Category"><button aria-pressed="true" data-filter="">All</button>' + "".join(f'<button aria-pressed="false" data-filter="{c}">{c}</button>' for c in bc) + "</div>"
+main = (f'<section class="blog"><div class="container"><h1>Blog</h1><p class="blog__sub">{len(POSTS)} short articles about Telegram ads: writing, targeting, budgets, channels, bots and results.</p><div data-filterable><div class="blog__bar">{bchips}'
+        f'<div class="catalog__search blog__search"><input type="search" placeholder="Search articles..." aria-label="Search articles" autocomplete="off">{I("search")}</div></div>'
+        f'<div class="posts posts_grey">{"".join(post_card(b, "h2") for b in POSTS)}</div><p class="catalog__none" hidden>Nothing found. Try another word.</p></div></div></section>')
+main += cta_star("Your AI ads agent inside<br>Telegram. Meet Ton'y.") + faq([("Who writes these articles?", "The team behind Ton'y at Teles Ads. They are general information, not legal or financial advice."), ("Are the numbers real results?", "No. Numbers in examples are invented to show the maths, and we say so."), Q.Q_XP, Q.Q_SPEND, Q.Q_FREE])
+page("blog.html", "Blog: Telegram ads explained in plain words | Ton'y Ai", "Short, practical articles about Telegram ads: ad copy, targeting, budgets, channel growth, bots and how to read your results.", main, light=True)
+
+
+def render(body, label="Example message"):
     out, toc = "", []
     for k, *v in body:
         if k in ("h2", "h3"):
@@ -249,7 +266,7 @@ def render(body):
         elif k in ("ul", "ol"):
             out += f"<{k}>" + "".join(f"<li>{t(x)}</li>" for x in v[0]) + f"</{k}>"
         elif k == "prompt":
-            out += f'<figure class="example"><figcaption>{I("chat")}Example message</figcaption><blockquote>{v[0]}</blockquote></figure>'
+            out += f'<figure class="example"><figcaption>{I("chat")}{label}</figcaption><blockquote>{v[0]}</blockquote></figure>'
         elif k == "table":
             out += '<div class="tablebox"><table><thead><tr>' + "".join(f'<th scope="col">{x}</th>' for x in v[0]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in v[1]) + "</tbody></table></div>"
     return out, '<nav class="toc" aria-label="Contents"><h2>Contents</h2><ul>' + "".join(f'<li class="toc_{k}"><a href="#{i}">{n}</a></li>' for k, i, n in toc) + "</ul></nav>"
@@ -262,24 +279,66 @@ for n, g in enumerate(G):
     main += faq(g["faq"]) + sec(head("", "More guides", left=True) + '<div class="posts posts_grey">' + "".join(guide_card(G[(n + k) % len(G)]) for k in (1, 2, 3)) + "</div>") + cta_star("Plan it with Ton'y,<br>one message at a time")
     page(f"guides/{g['slug']}.html", f"{g['title']} | Ton'y Ai", g["desc"], main, light=True)
 
-# ---------- privacy (this website only) ----------
-body, toc = render([
+for n, b in enumerate(POSTS):
+    body, toc = render(b["body"], "Example")
+    main = f'''<article class="article"><div class="container">{crumbs(("Blog", "blog.html"), (b["title"], ""))}<header><div><p>{b["cat"]} <span>{b["minutes"]} min read</span></p><h1>{b["title"]}</h1><p class="article__date">By the Teles Ads team, <time datetime="{blog.DATE}">{blog.DATE_TEXT}</time></p></div><img src="@/assets/img/blog/{b["slug"]}.webp" width="1000" height="564" alt=""></header>
+<div class="article__in">{toc}<div class="prose">{body}<p class="prose__cta">{btn()}</p></div><aside class="promo"><div>{APP}</div><h2>Your ads,<br>on autopilot.</h2><p>Tell Ton'y what you want to promote.</p><ul><li>{I("check")}Suggests targeting</li><li>{I("check")}Writes the ad</li><li>{I("check")}Waits for your approval</li></ul>{btn("Open Ton'y")}</aside></div></div></article>'''
+    same = [x for x in POSTS if x["cat"] == b["cat"]]
+    at = same.index(b)
+    main += faq(b["faq"], "Questions") + sec(head("", "Read next", left=True) + '<div class="posts posts_grey">' + "".join(post_card(same[(at + k) % len(same)]) for k in (1, 2, 3)) + "</div>") + cta_star("Plan it with Ton'y,<br>one message at a time")
+    image = f"{SITE}/assets/img/blog/{b['slug']}.webp"
+    org = {"@type": "Organization", "name": "Teles Ads", "url": "https://telesads.org"}
+    page(f"blog/{b['slug']}.html", f"{b['title']} | Ton'y Ai", b["desc"], main, light=True, image=f"blog/{b['slug']}.webp", extra_ld=[
+        {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["desc"], "datePublished": blog.DATE, "dateModified": blog.DATE, "inLanguage": "en", "author": org, "publisher": org, **({"image": image} if SITE else {})}])
+
+# ---------- legal pages: terms or an app privacy policy can use the same function (see TODO-FOR-AGENT.md) ----------
+def legal_page(path, h1, date, desc, blocks):
+    body, toc = render(blocks)
+    page(path, f"{h1} | Ton'y Ai", desc, f'<section class="legal"><div class="container legal__in"><div class="prose"><h1>{h1}</h1><p class="legal__date">Last updated: {date}</p>{body}</div>{toc}</div></section>', light=True)
+
+
+# privacy, for this website only
+body = [
     ("h2", "1. What this page covers"), ("p", "This page is about this website only. It does not cover the Ton'y app or the bot inside Telegram. If you have a question about data in the app, " + content.HUMAN[0].lower() + content.HUMAN[1:]),
     ("h2", "2. What this website collects"), ("p", "This website has no sign-up, no forms and no payment. It does not use analytics or advertising trackers."),
-    ("h2", "3. Cookies"), ("p", "This website does not set cookies."),
+    ("h2", "3. Cookies"), ("p", 'This website does not set cookies. The <a href="@/cookies.html">cookies page</a> explains what that means.'),
     ("h2", "4. Hosting"), ("p", "To show you a page, the company that hosts this website receives technical details from your browser, such as your IP address. That is how every website works."),
     ("h2", "5. Links to Telegram and other sites"), ("p", "Buttons on this website open Telegram and telesads.org. Those services have their own rules and privacy policies."),
-    ("h2", "6. Who is responsible"), ("p", "This website is made by Teles Ads. " + content.HUMAN)])
-page("privacy.html", "Privacy on this website | Ton'y Ai", "What this website collects and does not collect: no sign-up, no trackers and no cookies.",
-     f'<section class="legal"><div class="container legal__in"><div class="prose"><h1>Privacy on this website</h1><p class="legal__date">Last updated: December 23, 2026</p>{body}</div>{toc}</div></section>', light=True)
+    ("h2", "6. Who is responsible"), ("p", "This website is made by Teles Ads. " + content.HUMAN)]
+legal_page("privacy.html", "Privacy on this website", "December 23, 2026", "What this website collects and does not collect: no sign-up, no trackers and no cookies.", body)
+
+body = [
+    ("h2", "1. The short answer"), ("p", "This website does not set cookies. That is why you do not see a cookie banner here: there is nothing to accept or refuse."),
+    ("h2", "2. What cookies are"), ("p", "Cookies are small text files that a website can save in your browser. Some keep you signed in or remember a basket. Others follow visitors across several websites to measure them or show them ads."),
+    ("h2", "3. What we do not use"), ("ul", ["No analytics cookies", "No advertising or tracking cookies", "No cookies from social networks", "No other storage in your browser, such as local storage"]),
+    ("h2", "4. How the language menu works"), ("p", "Each language has its own address. When you choose a language, you open another page. We do not save your choice."),
+    ("h2", "5. When you leave this website"), ("p", "Our buttons open Telegram and telesads.org. These services may use cookies and have their own rules. Please read their policies there."),
+    ("h2", "6. Cookies in your browser"), ("p", "You can see, delete or block cookies from any website in the settings of your browser. This website works the same with cookies turned off."),
+    ("h2", "7. If this changes"), ("p", "If we ever add a tool that needs cookies, we will update this page first and ask for your consent where the law requires it."),
+    ("h2", "8. Questions"), ("p", content.HUMAN + ' You can also read about <a href="@/privacy.html">privacy on this website</a>.')]
+legal_page("cookies.html", "Cookies on this website", "December 24, 2026", "This website does not set cookies. Read what that means, what we do not use and what happens when you follow a link.", body)
 
 # ---------- 404: absolute addresses, because it can appear at any depth ----------
 page("404.html", "Page not found | Ton'y Ai", "This page does not exist.",
      f'<section class="section star-cta lost"><img class="blur-star" src="@/assets/img/star-blur.webp" alt="" width="700" height="700"><div class="container">{APP}<h1>Page not found</h1><div class="btns">{btn("Home", "button_light", "@/index.html", "")}{btn()}</div></div></section>', light=True, prefix="/")
 
+# ---------- other languages: every page except the blog and the 404 page ----------
+missing = {}
+for lang in i18n.LANGS:
+    for path in [p for p in written if not english_only(p)]:
+        out, gaps = i18n.translate(raw[path], lang)
+        for g in gaps:
+            missing.setdefault(lang, {}).setdefault(g, path)
+        save(f"{lang}/{path}", finish(out, path, lang))
+for lang, gaps in missing.items():
+    print(lang, len(gaps), "texts without a translation")
+json.dump({k: list(v) for k, v in missing.items()}, open(HERE + "/i18n/missing.json", "w"), ensure_ascii=False, indent=0) if missing else os.path.exists(HERE + "/i18n/missing.json") and os.remove(HERE + "/i18n/missing.json")
+
 if SITE:
-    day = lambda u: "2026-12-24" if u.startswith("compare") else "2026-12-23"  # change only when the page really changed
+    old = ("compare", "guides/", "features/")
+    day = lambda u: "2026-12-23" if u.startswith(old[1:]) else "2026-12-24"  # change only when the page really changed
     urls = "".join(f"<url><loc>{SITE}/{clean(u)}</loc><lastmod>{day(u)}</lastmod></url>" for u in written if u != "404.html")
+    urls += "".join(f"<url><loc>{SITE}/{lang}{'/' + clean(u) if clean(u) else ''}</loc><lastmod>2026-12-24</lastmod></url>" for lang in i18n.LANGS for u in written if not english_only(u))
     open(ROOT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(ROOT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-print(len(written), "pages")
+print(len(written), "English pages,", len(i18n.LANGS) * sum(not english_only(p) for p in written), "translated pages")

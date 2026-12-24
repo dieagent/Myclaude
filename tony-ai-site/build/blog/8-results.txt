@@ -1,0 +1,235 @@
+=== views-clicks-joins | Results | chart | Views, clicks, joins: how to read a Telegram ad report
+D: Three numbers tell the story of a campaign. Learn to read them as steps, and find the one that is stuck.
+A report looks like a table. It is easier to read as a staircase: some people see the ad, some of them tap, some of them stay.
+## The staircase
+1. **Views.** The ad was shown.
+2. **Clicks.** Someone wanted to know more.
+3. **Joins or starts.** Someone decided to stay.
+On every step you lose people. That is normal. The question is where you lose more than you should.
+## An example
+These numbers are invented:
+| | Campaign A | Campaign B |
+| Views | 20,000 | 20,000 |
+| Clicks | 200 | 60 |
+| Joins | 20 | 30 |
+Campaign A had a tempting ad, and nine out of ten visitors left. Campaign B was tapped less, but half of the visitors stayed. If both cost the same, B was better for the channel.
+## Find the step that is stuck
+**Few views:** the audience is small or the bid is low. The text is innocent, hardly anyone has read it.
+**Few clicks:** people see it and move on. Look at the first words and at the match between text and audience.
+**Few joins:** the ad did its job. Look at the channel: pinned post, last posts, description.
+Repair one step, then look again.
+## Numbers need neighbours
+"140 clicks" means nothing alone. Compare it with your last campaign, with the other text or with the week before. Your own history is the best measure you have.
+## Ask for the story
+In the [Dashboard](features/dashboard.html) you see results such as spend, views, clicks and joins. If the table feels cold, ask in the chat.
+> Tell me the story of this campaign in four sentences. Where did we lose the most people?
+Q: Why are there more clicks than visitors in my channel?
+A: One person can tap more than once, and different systems count differently. Small gaps are normal.
+Q: When should I look for the first time?
+A: On the day you chose before the start. Early numbers move a lot.
+
+=== what-is-ctr | Results | target | What is CTR, and when should you ignore it?
+D: The click rate is useful and easy to misunderstand. How to calculate it and three situations where it misleads you.
+CTR stands for click-through rate. It says how many of the views led to a click.
+> Clicks ÷ views × 100 = CTR in percent
+90 clicks from 15,000 views is a CTR of 0.6%. (An example, not a benchmark.)
+## What it is good for
+CTR compares texts. If two ads ran at the same time for the same audience, the one with the higher CTR made more people curious. That is a clean and useful comparison.
+## Three times it misleads you
+**1. When the ad promises too much.** "Earn while you sleep" may get many taps and no trust. High CTR, unhappy visitors.
+**2. When the audiences differ.** A small group of fans will always tap more than a big group of strangers. You cannot blame the text for that.
+**3. When there are few views.** Three clicks from 200 views is 1.5%, and one more curious person makes it 2%. Wait for more.
+## A better pair of numbers
+Look at CTR together with the join rate:
+> Joins ÷ clicks × 100 = join rate in percent
+| CTR | Join rate | What it suggests |
+| High | High | Ad and channel fit. Continue |
+| High | Low | The ad promises something else |
+| Low | High | Right people, weak opening |
+| Low | Low | Rethink the audience first |
+The third line is a hidden treasure. The few who come love it, so a better first sentence can change a lot.
+## "What is a normal CTR?"
+Everybody asks, and most answers on the internet are averages of very different campaigns. Use your own last three campaigns as the normal. Then try to beat them.
+> My CTR is lower than last time, but the join rate is higher. Is that good or bad for my goal?
+Q: Does a higher CTR make my ads cheaper?
+A: You pay per thousand views, so more clicks from the same views make each click cheaper.
+Q: Should I optimise for CTR?
+A: Only if clicks are your goal. For most channels, joins matter more.
+
+=== cost-per-subscriber | Results | gem | Cost per subscriber: how to calculate it and what it hides
+D: One simple division, one common mistake and a better question to ask after a week.
+How much did one new subscriber cost? It is the first question of every channel owner, and it has a short answer and a long one.
+## The short answer
+> Spend ÷ joins = cost per join
+You spent 12 TON and 60 people joined. One join cost 0.2 TON. (Example numbers.)
+## The common mistake
+People divide the spend by all the new subscribers of that week. But some would have come anyway, from a friend, from search or from a forwarded post. Look at a normal week without ads and subtract it.
+| | People |
+| New subscribers this week | 85 |
+| In a normal week | 25 |
+| Probably from the campaign | 60 |
+If your report shows joins from the ad directly, use that number.
+## The long answer: who is still there?
+Come back after a week or two. Suppose 45 of the 60 are still subscribed. Then one reader who stayed cost 12 ÷ 45 = 0.27 TON.
+This number is less pretty and more honest. It is also the only fair way to compare two campaigns, because a loud ad brings many joins and many goodbyes.
+## Is that expensive?
+It depends on what a reader means for you.
+- You sell a course and one of 50 readers buys it: you can calculate a limit.
+- You write for pleasure: the limit is what the hobby may cost.
+- You build a brand: decide on a monthly amount and look at the trend, not at each join.
+## How to bring the cost down
+Start with the step where most people are lost, as described in [views, clicks, joins](blog/views-clicks-joins.html). A better pinned post costs nothing and works for every campaign after it.
+> We spent 12 TON and got 60 joins, 45 are still here. Which number should I compare with the last campaign?
+Q: Can Ton'y tell me the cost before the campaign?
+A: Nobody can know it in advance. You can set a budget and a limit you are comfortable with.
+Q: Is a cheap subscriber a good subscriber?
+A: Only if they read. Compare the views on your posts before and after.
+
+=== daily-ad-briefing | Results | bell | Five minutes a day: what to look for in your daily briefing
+D: A summary is only useful if you know what to do with it. A small routine for busy people.
+Some people check a campaign forty times a day. Others forget it for two weeks. A daily briefing helps both: once a day, at a time you choose, and then it is done.
+## Choose the time
+Pick a moment when you can act. A message at 23:30 gives you a bad night and no solution. After breakfast or before lunch is better for most of us.
+> Send me a briefing every morning at 8.
+## Read it in this order
+1. **Is anything broken?** No views at all, or a sudden stop.
+2. **Is the spend as planned?** Not too quick, not standing still.
+3. **Did clicks or joins change a lot?** A lot means half or double, not five per cent.
+4. **Is there a question in the comments?** This one is not in the briefing. Look at the channel.
+Three times no and once yes: answer the comment and enjoy your day.
+## What not to do every day
+Do not change the text because of one weak Tuesday. Do not celebrate one strong Wednesday. Write down what you see and decide on the day you planned for it.
+## A tiny notebook
+Keep one line a day in your Saved Messages:
+| Day | Note |
+| Mon | Started, few views |
+| Tue | Views normal, 9 joins |
+| Wed | City holiday, quiet |
+| Thu | 14 joins, question about prices |
+After a week you see patterns that no chart explains, such as the holiday.
+## When the briefing is boring
+Wonderful. A boring briefing means the campaign does what you planned. Spend the time on your next post.
+Read more on the [daily briefing](features/daily-briefing.html) page.
+Q: Can I change the time later?
+A: Yes, tell Ton'y the new time in the chat.
+Q: Does the briefing change my campaign?
+A: No. It is a summary. Changes are your decision.
+
+=== weekly-campaign-review | Results | sliders | The weekly review: 20 minutes that improve your next campaign
+D: Four questions, one table and one decision. A calm routine for Friday afternoon.
+During the week you look. On Friday you think. Put twenty minutes in your calendar, open your notes and go through four questions.
+## 1. What did we want? (2 minutes)
+Read the goal you wrote before the start. Not the goal you wish you had written. "More joins from India" is the measure, even if the ad brought lovely comments from Brazil.
+## 2. What happened? (5 minutes)
+Fill in one small table.
+| | Last week | This week |
+| Spend | | |
+| Views | | |
+| Clicks | | |
+| Joins | | |
+| Views per post | | |
+The last line belongs to the channel, not to the ad. It shows if the new people read.
+## 3. Why do we think it happened? (8 minutes)
+Write two possible reasons, not one. The first idea is often the comfortable one. "The text was weak" and "there was a holiday" can both be true.
+Then ask which reason you could test.
+## 4. What will we change? (5 minutes)
+One thing. Write it as a sentence with a reason: "Next week we open with the time of day, because readers reacted to it in the comments."
+If there is no reason to change anything, write "continue". That is a decision too.
+## Do it with someone
+Explain your reasons aloud, to a colleague or in the chat. You notice weak logic when you have to say it.
+> Here are two weeks of results and my two explanations. Which one would you test first, and how?
+## Keep the reviews
+After two months you have eight short notes. Read them in one go before you plan something big. It is the most useful book about your audience, and you wrote it.
+Q: What if I run only one campaign a month?
+A: Do the review once, a week after the end. Then you can also see who stayed.
+Q: Can I export the numbers?
+A: Yes. Ton'y creates campaign reports you can export.
+
+=== telegram-ads-client-report | Results | file | A client report people read: one page, five parts
+D: Clients do not want more charts. They want to know if it worked. A template you can use today.
+You send eleven pages. The client opens page one, looks for a green number and writes "thanks!". Next month they ask what you actually do. Write one page instead.
+## The five parts
+**1. The answer.** One or two sentences. "The campaign brought 60 new readers, 45 of them stayed. That is within what we planned."
+**2. The numbers.** Five lines, compared with last time.
+| | This month | Last month |
+| Spend | | |
+| Views | | |
+| Clicks | | |
+| Joins | | |
+| Cost per join | | |
+**3. What we learned.** One thing about their customers. Clients love this part, because it is about their business and not about yours.
+**4. What did not work.** Say it before they find it. "The second text was hardly tapped. We stopped it on Thursday."
+**5. What happens next.** One suggestion and what you need from them, with a date.
+## Words to translate
+| Instead of | Write |
+| CTR increased by 0.2 points | More people tapped the ad |
+| Impressions | Times the ad was shown |
+| We optimised the creatives | We changed the first sentence |
+## Never do this
+- Hide a bad month behind a new chart.
+- Compare a holiday week with a normal one without saying so.
+- Promise next month's result.
+## Use the export
+Ton'y creates [reports](features/reports.html) that you can export. Take the numbers from there and write parts one, three and five yourself. That is the part a client pays you for.
+> Write the first two sentences of my client report. Honest, no technical words. Here are the numbers: ...
+Q: How often should I report?
+A: Agree on it before the start. For most small campaigns, once at the end and one short message in the middle is enough.
+Q: What if the result is bad?
+A: Say it in the first sentence, explain what you think happened and what you suggest. It builds more trust than a good month.
+
+=== clicks-but-no-joins | Results | minus | Many clicks but no new subscribers? Check these seven things
+D: Your ad works, and people still leave. How to find the leak between the tap and the join.
+This is one of the most common problems, and it is a good one to have. People are interested. Something on your side sends them away again.
+## Check in this order
+**1. The link.** Open it from another account. Does it lead to the right place?
+**2. The first screen.** What do people see without scrolling? If it is a birthday greeting or a partner post, there is your leak.
+**3. The match.** Put the ad and the last three posts next to each other. Do they talk about the same thing?
+**4. The date.** When was the last post? Three weeks of silence looks like a closed shop.
+**5. The language.** Ad and channel should speak the same one.
+**6. The amount.** Two posts are not enough to judge a channel. Publish more before you advertise.
+**7. The promise.** Read your ad again. Did it make people expect something that you do not really offer?
+## Which one is it?
+Ask a friend who does not know the channel. Show them the ad, let them tap, and ask them to think aloud. Two minutes, no explanations from you. They will usually stop exactly at the leak.
+## Repairs for the same day
+| Leak | Repair |
+| Wrong first impression | New pinned post that continues the ad |
+| Old last post | Publish today, plan the next three |
+| Ad and channel differ | Change the ad to describe what is really there |
+## Do not buy more clicks yet
+A bigger budget pours more water into a bucket with a hole. Close the hole, wait for a few normal days and then compare the join rate.
+> People tap my ad but do not join. Here is the ad, and the channel is public. What would confuse a visitor?
+Q: How many visitors should join?
+A: There is no fixed number. Compare with your last campaigns and see if the repair changes anything.
+Q: Could the audience be wrong?
+A: Yes. If the first screen is perfect and people still leave, the ad may attract people who want something else.
+
+=== after-the-campaign-ends | Results | check | The campaign is over. Now do these six things
+D: The days after a campaign are when most of the learning happens. A checklist for the first week.
+The budget is used, the ad has stopped and the channel is quiet again. Many people close the chapter here. Stay one more week, because now it gets interesting.
+## On the last day
+**1. Save the numbers.** Export the report or copy spend, views, clicks and joins into a note. In three months you will not remember them.
+**2. Save the texts.** Keep both, the winner and the loser. A text that failed for one audience can work for another.
+**3. Check your balance.** Money that a campaign did not use returns to your ad budget in Ton'y. You can see it in the [Wallet](features/wallet.html).
+## In the days after
+**4. Look after the new people.** Publish what the ad promised. Ask one easy question. Answer in the comments.
+**5. Change the pinned post back,** if you wrote a special one for the campaign.
+## After a week
+**6. Count again.** How many of the new readers are still there? Are the views per post higher than before? This is your real result.
+## Write three sentences
+> We tried...
+> We learned...
+> Next time we will...
+For example: "We tried two openings for busy parents. We learned that a time of day works better than a question. Next time we will use it for a second topic."
+Three sentences are easy to write and easy to find again. They are the start of the next brief.
+## Is it time for the next campaign?
+| If | Then |
+| New readers stay and read | Plan the next audience |
+| They joined and left | Work on the first week first |
+| Few people tapped | New text, same audience |
+| You learned nothing | Smaller question next time |
+> The campaign ended a week ago. Here are the numbers and my three sentences. Help me turn them into the brief for the next one.
+Q: How long should I wait before the next campaign?
+A: Until you have looked at the results after a week and know what you want to change.
+Q: Can I use an ad image again?
+A: My creatives keeps your ad images for 30 days. Ad images are coming soon for everyone.
+

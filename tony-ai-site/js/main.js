@@ -97,7 +97,7 @@
     b.addEventListener('click', function () {
       var open = list.classList.toggle('is-open');
       b.setAttribute('aria-expanded', open);
-      b.firstElementChild.textContent = open ? 'Show less' : 'Show more';
+      b.firstElementChild.textContent = open ? b.dataset.less : b.dataset.more;
     });
   });
 

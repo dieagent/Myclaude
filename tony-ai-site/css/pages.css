@@ -471,6 +471,21 @@
 .cmp-foot p { max-width: 51.4rem; margin: 0 auto; }
 @media (min-width: 992px) { .pairs-sec .pairs { display: flex; flex-wrap: wrap; } .pairs-sec .pairs__card { flex: 0 0 calc((100% - 2rem) / 3); } }
 
+/* Blog */
+.blog__sub { margin: 1rem 0 0; font-size: 1.25rem; font-weight: 500; color: var(--muted); }
+.blog__bar { display: flex; flex-direction: column-reverse; gap: 1.5rem; margin-top: 2rem; }
+.blog__bar .chips { margin-top: 0; min-width: 0; }
+.blog__search { width: min(26rem, 100%); margin: 0; }
+.blog .catalog__none { margin-top: 2rem; }
+.post__meta span::before, .article header p span::before { content: "·"; margin: 0 .4rem; }
+.article header .article__date { margin-top: 1.25rem; font-size: 1rem; }
+.others__all { margin-top: 1.75rem; text-align: center; }
+
+/* Languages */
+.langs { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.langs [aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
+.panel [aria-current] { font-weight: 600; }
+
 /* Footer */
 .site-footer h2 a { padding: 0; font-size: inherit; }
 .js .foot-more:not(.is-open), html:not(.js) .foot-btn { display: none; }
@@ -652,4 +667,21 @@
   .prose h3 { font-size: 1.375rem; }
   .prose { font-size: 1.0625rem; }
   .legal { padding-top: 7.5rem; }
+}
+
+/* Translated pages */
+:lang(hi) * { letter-spacing: 0 !important; }
+:lang(ru) .vs2__vs { font-size: 2rem; }
+:lang(tr) .vs2__vs { font-size: 1.75rem; }
+:lang(ru) .fan b { font-size: calc(17 * var(--u)); }
+:lang(tr) .fan b { font-size: calc(19 * var(--u)); }
+@media (max-width: 991px) { :lang(ru) .vs2__vs, :lang(tr) .vs2__vs { font-size: 1.75rem; } }
+@media (max-width: 767px) {
+  :lang(ru) .hero__title, :lang(ru) .hero__roll { font-size: 1.65rem; }
+  :lang(ru) .tablebox th { hyphens: auto; }
+}
+:lang(hi) .hero__roll { --h: 1.5em; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent); }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .tabs__menu.filter { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  :lang(ru) .post h2, :lang(ru) .post h3 { font-size: 1.2rem; overflow-wrap: anywhere; }
 }
